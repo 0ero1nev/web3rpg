@@ -1,0 +1,4007 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "6c4520dac75929ac4e0a9e56e45ffa9634022113d3a723b8a26611bf5d99e83f",
+  "generated_at_utc": "2026-12-04T11:01:20.482378+00:00",
+  "wallet_reference": "<evaluation-wallet>",
+  "case_count": 40,
+  "groups": {
+    "persona": 6,
+    "trading_methodology": 6,
+    "solana": 5,
+    "project": 5,
+    "wallet": 5,
+    "combined": 5,
+    "token_price": 4,
+    "unrelated": 4
+  },
+  "retrieval": {
+    "case_count": 27,
+    "collection_chunks_before": 79,
+    "collection_chunks_after": 79,
+    "macro": {
+      "1": {
+        "hit_rate": 0.7407,
+        "recall": 0.6852,
+        "precision": 0.7407,
+        "mrr": 0.7407
+      },
+      "3": {
+        "hit_rate": 0.963,
+        "recall": 0.963,
+        "precision": 0.3704,
+        "mrr": 0.8457
+      },
+      "5": {
+        "hit_rate": 0.963,
+        "recall": 0.963,
+        "precision": 0.2222,
+        "mrr": 0.8457
+      }
+    },
+    "top1_misses": [
+      "p02",
+      "m02",
+      "m03",
+      "d04",
+      "d05",
+      "c01",
+      "c02"
+    ],
+    "cases": [
+      {
+        "id": "p01",
+        "group": "persona",
+        "ground_truth_chunk_ids": [
+          "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Sisyphus — SISYPHUS / BACK TO ZERO",
+            "score": 0.535049
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_252a595921bfb2e55e643fc660041ac6dca8c6cb20e47b38979f1fccae97f07d",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Data path",
+            "score": 0.47695
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_099295ba7f8323693bb2702e18f07dc00de649a09aead4bd43c45b296d865969",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Croesus — CROESUS / THE WHALE KING",
+            "score": 0.471652
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_07ab2d2cbf0427f461ebbd0ce1855c80e04dfcf0e8fe519710d3b363449afb37",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 结论与审计口径 / 数据流和真实计数",
+            "score": 0.470304
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_07ba254c633f9f7ba234e5c10d25241047348f3a467651965444b3d67725eb67",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 结论与审计口径",
+            "score": 0.469611
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "p02",
+        "group": "persona",
+        "ground_truth_chunk_ids": [
+          "ck_56be4dc28a8c260ae0a3f1cf6d2ad76ed2645d28a40df6ed275ab81d0c3883cd",
+          "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility",
+            "score": 0.486199
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Newton — ISAAC NEWTON / THE FOMO GENIUS",
+            "score": 0.471541
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_56be4dc28a8c260ae0a3f1cf6d2ad76ed2645d28a40df6ed275ab81d0c3883cd",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Midas — KING MIDAS / THE GOLDEN TOUCH",
+            "score": 0.465318
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_2a799be2eebe6598300d074ee1b70169f762bb30cdca907b22b604e120d2c9c3",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Explicit wallet research workflow (M3)",
+            "score": 0.459118
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_6c129f635bc84e414ddbfd9509b2372eec92a9111d61639848ef8b6038c4b52b",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology",
+            "score": 0.450903
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "mrr": 0.5
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 0.5
+          }
+        }
+      },
+      {
+        "id": "p03",
+        "group": "persona",
+        "ground_truth_chunk_ids": [
+          "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Icarus — ICARUS / TOO CLOSE TO THE SUN",
+            "score": 0.519054
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_099295ba7f8323693bb2702e18f07dc00de649a09aead4bd43c45b296d865969",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Croesus — CROESUS / THE WHALE KING",
+            "score": 0.473291
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_4e55218fe44f8611b933b377a8b0c21b1495e2567475fc68c39495459bd5083d",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Caesar — JULIUS CAESAR / ALL ROADS LEAD TO ONE BAG",
+            "score": 0.461076
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_bace424425707d82ad15b38b403ca91dd76ad0c8f8139ec1c17761de8d13a2d2",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 下一阶段建议",
+            "score": 0.457148
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Sisyphus — SISYPHUS / BACK TO ZERO",
+            "score": 0.454561
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "p04",
+        "group": "persona",
+        "ground_truth_chunk_ids": [
+          "ck_4e55218fe44f8611b933b377a8b0c21b1495e2567475fc68c39495459bd5083d"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_4e55218fe44f8611b933b377a8b0c21b1495e2567475fc68c39495459bd5083d",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Caesar — JULIUS CAESAR / ALL ROADS LEAD TO ONE BAG",
+            "score": 0.537775
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Icarus — ICARUS / TOO CLOSE TO THE SUN",
+            "score": 0.476706
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_099295ba7f8323693bb2702e18f07dc00de649a09aead4bd43c45b296d865969",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Croesus — CROESUS / THE WHALE KING",
+            "score": 0.469527
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Don Quixote — DON QUIXOTE / THE BAG BELIEVER",
+            "score": 0.457992
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Napoleon — NAPOLEON / THE OVEREXTENDER",
+            "score": 0.455183
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "p05",
+        "group": "persona",
+        "ground_truth_chunk_ids": [
+          "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Don Quixote — DON QUIXOTE / THE BAG BELIEVER",
+            "score": 0.488016
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_c572f66aab833885e3e7aa73479c74211e1af61bca40eab9f0e45a831abe98a2",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Agent chat contract",
+            "score": 0.478391
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Napoleon — NAPOLEON / THE OVEREXTENDER",
+            "score": 0.420305
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_40c0f4c90cd5c62b32d882c7e62fda01653800703d3e0eee61bf178fa4f0efb1",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1 / Layout and data flow",
+            "score": 0.415553
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_4726349a449b631aaf62619df2f4407e9956038e368605db9d8ca20e34490d3f",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1 / Persistence limits",
+            "score": 0.414804
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "p06",
+        "group": "persona",
+        "ground_truth_chunk_ids": [
+          "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Napoleon — NAPOLEON / THE OVEREXTENDER",
+            "score": 0.575192
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_252a595921bfb2e55e643fc660041ac6dca8c6cb20e47b38979f1fccae97f07d",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Data path",
+            "score": 0.424122
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Maximum Drawdown",
+            "score": 0.423814
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_620bf79aa775dc156b0143e0cbc0f0b85d58da2e0943ab3cd793c2d420450a24",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 3,000 与 10,000 笔限制",
+            "score": 0.421743
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Newton — ISAAC NEWTON / THE FOMO GENIUS",
+            "score": 0.418501
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "m01",
+        "group": "trading_methodology",
+        "ground_truth_chunk_ids": [
+          "ck_9133e525d4f9c14005c8d58e8674782cf116f7bd770fb7f1ad33c51212c94790"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_9133e525d4f9c14005c8d58e8674782cf116f7bd770fb7f1ad33c51212c94790",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Win Rate, Profit Factor, Average Win, Average Loss, Risk/Reward",
+            "score": 0.573543
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Newton — ISAAC NEWTON / THE FOMO GENIUS",
+            "score": 0.487982
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_099295ba7f8323693bb2702e18f07dc00de649a09aead4bd43c45b296d865969",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Croesus — CROESUS / THE WHALE KING",
+            "score": 0.475257
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Napoleon — NAPOLEON / THE OVEREXTENDER",
+            "score": 0.471786
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility",
+            "score": 0.471056
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "m02",
+        "group": "trading_methodology",
+        "ground_truth_chunk_ids": [
+          "ck_9e2ea52196a0f8abe0867afb5aee451ec3218301e6d5adc8fcab3260cce90658"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_2ec95ee915e17fa13af5aa0665fadf461e19036560f5be26a135014da4a7f4b5",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断",
+            "score": 0.542532
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_ea57f4a9b3b81e1c8c4211c7986c3e1dc701c42b45a6dfe710f48ef29ec33fb0",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction",
+            "score": 0.535
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_9e2ea52196a0f8abe0867afb5aee451ec3218301e6d5adc8fcab3260cce90658",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / FIFO Cost Basis",
+            "score": 0.524079
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_5c391c826e4ce5bc86497f833c528e79b1a87f96481c06a7a141461cb597a4d3",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Data path",
+            "score": 0.521533
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_3ca2dbb814f3b908d8214a813c9cd53e448a6b4115ed90e535cbc95dd37b97a4",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 538 笔卖出的失败原因",
+            "score": 0.499806
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 0.3333333333333333
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.3333333333333333
+          }
+        }
+      },
+      {
+        "id": "m03",
+        "group": "trading_methodology",
+        "ground_truth_chunk_ids": [
+          "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_6db2d8430d080207f1c4dc672368bdb3fb65e4dc12c3a91ac2667de696a7d4d6",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Jupiter and Raydium",
+            "score": 0.520999
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Gross and fee-net realized PnL",
+            "score": 0.519861
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_168b6278fcddddd20f8f7a8a3a43ada3460b5153b964bb4a65f9bef5abacdc0d",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.510156
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_5c391c826e4ce5bc86497f833c528e79b1a87f96481c06a7a141461cb597a4d3",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Data path",
+            "score": 0.50403
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Sisyphus — SISYPHUS / BACK TO ZERO",
+            "score": 0.50281
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 0.5
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5
+          }
+        }
+      },
+      {
+        "id": "m04",
+        "group": "trading_methodology",
+        "ground_truth_chunk_ids": [
+          "ck_26640979929caf46c5be2eeec89ccbad071498263a27219a699e56c37ddeb198"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_26640979929caf46c5be2eeec89ccbad071498263a27219a699e56c37ddeb198",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Trading Frequency and Average Buy Size",
+            "score": 0.570787
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_168b6278fcddddd20f8f7a8a3a43ada3460b5153b964bb4a65f9bef5abacdc0d",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.562951
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_c2509d9fe68f778f8d61b9bf6facb1aba9dbc6243fadc42e02a146c523bb9baa",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.555256
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_6307b7111fac46139a959aa3c27b21a7167a0a8b8eb33f337a2953f2829fc260",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Verification",
+            "score": 0.540904
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_6c129f635bc84e414ddbfd9509b2372eec92a9111d61639848ef8b6038c4b52b",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology",
+            "score": 0.538177
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "m05",
+        "group": "trading_methodology",
+        "ground_truth_chunk_ids": [
+          "ck_76c2e94d96ad8e3b832d60e63b6313e75993fdfe9a141a8b4ab5264dd16eae0d"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_76c2e94d96ad8e3b832d60e63b6313e75993fdfe9a141a8b4ab5264dd16eae0d",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Token Concentration",
+            "score": 0.638355
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_c46e2914ce621892ea7ec31b60426396404297bc148e3f7fa862952d4c29a8b4",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / Helius 字段审计",
+            "score": 0.50924
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.509071
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_e76b741fee2b8ccbc835bb57eb1aa51a096c0a6c6d0366c6050c401188be6c14",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / SPL token, token mint, token account, and owner",
+            "score": 0.504221
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_4e55218fe44f8611b933b377a8b0c21b1495e2567475fc68c39495459bd5083d",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Caesar — JULIUS CAESAR / ALL ROADS LEAD TO ONE BAG",
+            "score": 0.497625
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "m06",
+        "group": "trading_methodology",
+        "ground_truth_chunk_ids": [
+          "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Maximum Drawdown",
+            "score": 0.634826
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_28582bc6f02b271e86e4595fb927d6f8e7abc174a61477d22e75ae30328d4e61",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.51029
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_c2509d9fe68f778f8d61b9bf6facb1aba9dbc6243fadc42e02a146c523bb9baa",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.485894
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_620bf79aa775dc156b0143e0cbc0f0b85d58da2e0943ab3cd793c2d420450a24",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 3,000 与 10,000 笔限制",
+            "score": 0.478397
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_08141fb0e6b1273ba870fe9178d9fbc5c5fa38bb59b7a76891d2658bab502024",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 538 笔卖出的失败原因",
+            "score": 0.475369
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "s01",
+        "group": "solana",
+        "ground_truth_chunk_ids": [
+          "ck_e76b741fee2b8ccbc835bb57eb1aa51a096c0a6c6d0366c6050c401188be6c14"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_e76b741fee2b8ccbc835bb57eb1aa51a096c0a6c6d0366c6050c401188be6c14",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / SPL token, token mint, token account, and owner",
+            "score": 0.588877
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_b53e6b05238266b51d18e42fd521f7e0bd8f78ca60d3b0da0226f1ebcec9ec71",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Solana transactions and instructions",
+            "score": 0.537394
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.534189
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_c572f66aab833885e3e7aa73479c74211e1af61bca40eab9f0e45a831abe98a2",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Agent chat contract",
+            "score": 0.516742
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_a798c480ce3a6de224d89c3f2d5ae65da625a7aefede210e57567c11f7995456",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Internal analyzer contract",
+            "score": 0.504451
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "s02",
+        "group": "solana",
+        "ground_truth_chunk_ids": [
+          "ck_49684be020a321d6bc4c2bee041100be4be65d57067c307ff8fac934ffe0dfd4"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_49684be020a321d6bc4c2bee041100be4be65d57067c307ff8fac934ffe0dfd4",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Swap and transfer",
+            "score": 0.64861
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_a09e7604bd2e06933a0aaeafc27462b30e255b4d50cc9f1c6d9743e98b2647a8",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 已实现的来源与期初库存模型",
+            "score": 0.571813
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_13ce5b29b1ed4eea666bcf5d0380decafdda8b497db7259715ab3caa6798fa6e",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 已实现的来源与期初库存模型",
+            "score": 0.566557
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_9e2ea52196a0f8abe0867afb5aee451ec3218301e6d5adc8fcab3260cce90658",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / FIFO Cost Basis",
+            "score": 0.556955
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_76c2e94d96ad8e3b832d60e63b6313e75993fdfe9a141a8b4ab5264dd16eae0d",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Token Concentration",
+            "score": 0.556505
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "s03",
+        "group": "solana",
+        "ground_truth_chunk_ids": [
+          "ck_e76b741fee2b8ccbc835bb57eb1aa51a096c0a6c6d0366c6050c401188be6c14"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_e76b741fee2b8ccbc835bb57eb1aa51a096c0a6c6d0366c6050c401188be6c14",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / SPL token, token mint, token account, and owner",
+            "score": 0.569656
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_76c2e94d96ad8e3b832d60e63b6313e75993fdfe9a141a8b4ab5264dd16eae0d",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Token Concentration",
+            "score": 0.458077
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.454403
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_49684be020a321d6bc4c2bee041100be4be65d57067c307ff8fac934ffe0dfd4",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Swap and transfer",
+            "score": 0.453741
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Sisyphus — SISYPHUS / BACK TO ZERO",
+            "score": 0.452889
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "s04",
+        "group": "solana",
+        "ground_truth_chunk_ids": [
+          "ck_b53e6b05238266b51d18e42fd521f7e0bd8f78ca60d3b0da0226f1ebcec9ec71"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_b53e6b05238266b51d18e42fd521f7e0bd8f78ca60d3b0da0226f1ebcec9ec71",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Solana transactions and instructions",
+            "score": 0.667295
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.530091
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_a798c480ce3a6de224d89c3f2d5ae65da625a7aefede210e57567c11f7995456",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Internal analyzer contract",
+            "score": 0.520754
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_59252efe2206dee5a2b63fcae3dacd4dbd354e38e19ea901bd0e68483868a394",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Transaction and priority fees",
+            "score": 0.509467
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_c572f66aab833885e3e7aa73479c74211e1af61bca40eab9f0e45a831abe98a2",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Agent chat contract",
+            "score": 0.503751
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "s05",
+        "group": "solana",
+        "ground_truth_chunk_ids": [
+          "ck_59252efe2206dee5a2b63fcae3dacd4dbd354e38e19ea901bd0e68483868a394"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_59252efe2206dee5a2b63fcae3dacd4dbd354e38e19ea901bd0e68483868a394",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Transaction and priority fees",
+            "score": 0.665336
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.516982
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_b53e6b05238266b51d18e42fd521f7e0bd8f78ca60d3b0da0226f1ebcec9ec71",
+            "document_id": "solana-blockchain",
+            "section": "Solana transaction and trading concepts / Solana transactions and instructions",
+            "score": 0.515784
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_c572f66aab833885e3e7aa73479c74211e1af61bca40eab9f0e45a831abe98a2",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Agent chat contract",
+            "score": 0.493133
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_04e174a20ab6c640db88f061f06b4da81807c8813447b63eeff13dbf2ceaabd5",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Explicit wallet research workflow (M3)",
+            "score": 0.490148
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "d01",
+        "group": "project",
+        "ground_truth_chunk_ids": [
+          "ck_7068b7a7e0844d69e6f129ed5ee3c6cd21f3e631d8b2adbdc95f5f573cece521",
+          "ck_90b2157eb7e5414fd6b1c4e35ffed197da5e78e23d3c0a2c45ab2e7c179dab4e"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_7068b7a7e0844d69e6f129ed5ee3c6cd21f3e631d8b2adbdc95f5f573cece521",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 历史追溯与终止状态",
+            "score": 0.548099
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_90b2157eb7e5414fd6b1c4e35ffed197da5e78e23d3c0a2c45ab2e7c179dab4e",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 历史追溯与终止状态",
+            "score": 0.526356
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_acf5dd912d40f0350058f10bc49943548da7fc2d77e6bfbcadefb93e46cd6fe9",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 3,000 与 10,000 笔限制",
+            "score": 0.510816
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_6307b7111fac46139a959aa3c27b21a7167a0a8b8eb33f337a2953f2829fc260",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Verification",
+            "score": 0.505925
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_401ade83d8f3460a42887b008ca9e553f7202ff970e917bec2301d72dd3fd725",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 分批分析架构评估（设计，未全面重构）",
+            "score": 0.502685
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "d02",
+        "group": "project",
+        "ground_truth_chunk_ids": [
+          "ck_13ce5b29b1ed4eea666bcf5d0380decafdda8b497db7259715ab3caa6798fa6e",
+          "ck_a09e7604bd2e06933a0aaeafc27462b30e255b4d50cc9f1c6d9743e98b2647a8"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_a09e7604bd2e06933a0aaeafc27462b30e255b4d50cc9f1c6d9743e98b2647a8",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 已实现的来源与期初库存模型",
+            "score": 0.519494
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_13ce5b29b1ed4eea666bcf5d0380decafdda8b497db7259715ab3caa6798fa6e",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 已实现的来源与期初库存模型",
+            "score": 0.51649
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_bde51b5355defe830eccf5344eaa1911776531b9e7269e871f39c2a2efc7840e",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建",
+            "score": 0.507757
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_5c391c826e4ce5bc86497f833c528e79b1a87f96481c06a7a141461cb597a4d3",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Data path",
+            "score": 0.501984
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_3fdbdcd5109c832b2239e0e51f3678ffb254c5cd112b200d6bed830c43ac0aed",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 验证与剩余工作",
+            "score": 0.501281
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "d03",
+        "group": "project",
+        "ground_truth_chunk_ids": [
+          "ck_08141fb0e6b1273ba870fe9178d9fbc5c5fa38bb59b7a76891d2658bab502024",
+          "ck_3ca2dbb814f3b908d8214a813c9cd53e448a6b4115ed90e535cbc95dd37b97a4"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_3ca2dbb814f3b908d8214a813c9cd53e448a6b4115ed90e535cbc95dd37b97a4",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 538 笔卖出的失败原因",
+            "score": 0.543751
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_168b6278fcddddd20f8f7a8a3a43ada3460b5153b964bb4a65f9bef5abacdc0d",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.531875
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_08141fb0e6b1273ba870fe9178d9fbc5c5fa38bb59b7a76891d2658bab502024",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 538 笔卖出的失败原因",
+            "score": 0.529591
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_2ec95ee915e17fa13af5aa0665fadf461e19036560f5be26a135014da4a7f4b5",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断",
+            "score": 0.525184
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_28b5ba44abbdc8b3946370ac6e2cd643f23f692fdfb61bf55ebdfe0bf9bbf410",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 数据流架构与数量",
+            "score": 0.522365
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "d04",
+        "group": "project",
+        "ground_truth_chunk_ids": [
+          "ck_e64cd567b595d9fe72cca4673695ace4e8d616c7e5edb3f07897a27ad743bc5c"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_c572f66aab833885e3e7aa73479c74211e1af61bca40eab9f0e45a831abe98a2",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Agent chat contract",
+            "score": 0.570288
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_e64cd567b595d9fe72cca4673695ace4e8d616c7e5edb3f07897a27ad743bc5c",
+            "document_id": "agent-architecture",
+            "section": "M5.2 — 统一聊天架构实施报告 / 统一会话流程与 API",
+            "score": 0.559269
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_4726349a449b631aaf62619df2f4407e9956038e368605db9d8ca20e34490d3f",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1 / Persistence limits",
+            "score": 0.552681
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_3f418a60d10d0f7a84fbfadc504786745a7a5e6a94dd79c329ab6b76daa1b7b0",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1 / Manual test",
+            "score": 0.541926
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_867836cca330327b311f3469e7d317f9ec48ca2cf6dbe80b65094725c1c2136a",
+            "document_id": "agent-architecture",
+            "section": "M5.2 — 统一聊天架构实施报告 / 已知限制",
+            "score": 0.540238
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 0.5
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5
+          }
+        }
+      },
+      {
+        "id": "d05",
+        "group": "project",
+        "ground_truth_chunk_ids": [
+          "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_3f418a60d10d0f7a84fbfadc504786745a7a5e6a94dd79c329ab6b76daa1b7b0",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1 / Manual test",
+            "score": 0.540902
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.528859
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_04e174a20ab6c640db88f061f06b4da81807c8813447b63eeff13dbf2ceaabd5",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Explicit wallet research workflow (M3)",
+            "score": 0.527732
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_3fdbdcd5109c832b2239e0e51f3678ffb254c5cd112b200d6bed830c43ac0aed",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 验证与剩余工作",
+            "score": 0.527507
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_6307b7111fac46139a959aa3c27b21a7167a0a8b8eb33f337a2953f2829fc260",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Verification",
+            "score": 0.519428
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 0.5
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5
+          }
+        }
+      },
+      {
+        "id": "c01",
+        "group": "combined",
+        "ground_truth_chunk_ids": [
+          "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_c572f66aab833885e3e7aa73479c74211e1af61bca40eab9f0e45a831abe98a2",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Agent chat contract",
+            "score": 0.578509
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Don Quixote — DON QUIXOTE / THE BAG BELIEVER",
+            "score": 0.571265
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility",
+            "score": 0.540846
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_2a799be2eebe6598300d074ee1b70169f762bb30cdca907b22b604e120d2c9c3",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Explicit wallet research workflow (M3)",
+            "score": 0.519348
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_40c0f4c90cd5c62b32d882c7e62fda01653800703d3e0eee61bf178fa4f0efb1",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1 / Layout and data flow",
+            "score": 0.514236
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 0.5
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5
+          }
+        }
+      },
+      {
+        "id": "c02",
+        "group": "combined",
+        "ground_truth_chunk_ids": [
+          "ck_9e2ea52196a0f8abe0867afb5aee451ec3218301e6d5adc8fcab3260cce90658"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_6307b7111fac46139a959aa3c27b21a7167a0a8b8eb33f337a2953f2829fc260",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Verification",
+            "score": 0.589081
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_168b6278fcddddd20f8f7a8a3a43ada3460b5153b964bb4a65f9bef5abacdc0d",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.587283
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Gross and fee-net realized PnL",
+            "score": 0.569937
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_5c391c826e4ce5bc86497f833c528e79b1a87f96481c06a7a141461cb597a4d3",
+            "document_id": "analyzer-history",
+            "section": "M3 history and FIFO cost reconstruction / Data path",
+            "score": 0.566507
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_2701e81d219a3278fac33dfa56dcd32bda2d6e0025b4f1a3e17549d861f56866",
+            "document_id": "data-quality",
+            "section": "M4.1 FIFO 成本缺失原因诊断 / 数据流架构与数量",
+            "score": 0.553445
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "3": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          },
+          "5": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0.0
+          }
+        }
+      },
+      {
+        "id": "c03",
+        "group": "combined",
+        "ground_truth_chunk_ids": [
+          "ck_76c2e94d96ad8e3b832d60e63b6313e75993fdfe9a141a8b4ab5264dd16eae0d"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_76c2e94d96ad8e3b832d60e63b6313e75993fdfe9a141a8b4ab5264dd16eae0d",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Token Concentration",
+            "score": 0.607712
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_2ef5c7c12c4165aff1487c501f7597395bb50ba53d5a974e42d818f19b0255bb",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Tools and examples",
+            "score": 0.538207
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_a09e7604bd2e06933a0aaeafc27462b30e255b4d50cc9f1c6d9743e98b2647a8",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 已实现的来源与期初库存模型",
+            "score": 0.536084
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_04e174a20ab6c640db88f061f06b4da81807c8813447b63eeff13dbf2ceaabd5",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Explicit wallet research workflow (M3)",
+            "score": 0.533984
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_401ade83d8f3460a42887b008ca9e553f7202ff970e917bec2301d72dd3fd725",
+            "document_id": "inventory-provenance",
+            "section": "M4.2 钱包历史库存来源追踪与成本重建 / 分批分析架构评估（设计，未全面重构）",
+            "score": 0.531359
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "c04",
+        "group": "combined",
+        "ground_truth_chunk_ids": [
+          "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Sisyphus — SISYPHUS / BACK TO ZERO",
+            "score": 0.566313
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility",
+            "score": 0.542468
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_099295ba7f8323693bb2702e18f07dc00de649a09aead4bd43c45b296d865969",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Croesus — CROESUS / THE WHALE KING",
+            "score": 0.527153
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_e831a2dc2d474ef9f462041e93142d7665df8eab21012e4ae239045f2ee32b07",
+            "document_id": "chat-api",
+            "section": "Wallet AI Chat v1",
+            "score": 0.520732
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_04e174a20ab6c640db88f061f06b4da81807c8813447b63eeff13dbf2ceaabd5",
+            "document_id": "tool-registry-api",
+            "section": "Onchain Persona Agent Service / Explicit wallet research workflow (M3)",
+            "score": 0.515241
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      },
+      {
+        "id": "c05",
+        "group": "combined",
+        "ground_truth_chunk_ids": [
+          "ck_26640979929caf46c5be2eeec89ccbad071498263a27219a699e56c37ddeb198"
+        ],
+        "ranked": [
+          {
+            "rank": 1,
+            "chunk_id": "ck_26640979929caf46c5be2eeec89ccbad071498263a27219a699e56c37ddeb198",
+            "document_id": "trading-methodology",
+            "section": "Onchain Persona trading metric methodology / Trading Frequency and Average Buy Size",
+            "score": 0.565332
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ck_099295ba7f8323693bb2702e18f07dc00de649a09aead4bd43c45b296d865969",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Croesus — CROESUS / THE WHALE KING",
+            "score": 0.543047
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "document_id": "personas",
+            "section": "Onchain Persona: existing Persona definitions and eligibility / Newton — ISAAC NEWTON / THE FOMO GENIUS",
+            "score": 0.536288
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ck_28582bc6f02b271e86e4595fb927d6f8e7abc174a61477d22e75ae30328d4e61",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.532763
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ck_168b6278fcddddd20f8f7a8a3a43ada3460b5153b964bb4a65f9bef5abacdc0d",
+            "document_id": "trading-field-map",
+            "section": "Trading Profile metric audit",
+            "score": 0.528181
+          }
+        ],
+        "metrics": {
+          "1": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 1.0,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "real_model_selection": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "scope": "first Responses decision only; tools not executed",
+    "attempted": 40,
+    "completed": 40,
+    "exact_tool_set_accuracy": 0.675,
+    "argument_accuracy": 1.0,
+    "cases": [
+      {
+        "id": "p01",
+        "status": "completed",
+        "latency_ms": 5398,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Sisyphus persona qualification criteria",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_5NpwfJjZOObGLe1xiKp74752"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_v3E2iGqqQy0QkjfDkpXW4799"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "ea5a6525-ee34-452d-8977-b764c2e13663",
+            "usage": {
+              "input_tokens": 1450,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 121,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1571
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_5NpwfJjZOObGLe1xiKp74752",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_v3E2iGqqQy0QkjfDkpXW4799",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "p02",
+        "status": "completed",
+        "latency_ms": 5436,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Newton Persona definition vs Midas Persona difference",
+              "category": "persona",
+              "top_k": 8
+            },
+            "call_id": "call_00_GTLHW75j7VoKgiiJP2Ua2008"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_T8yIOGJskJfbYDWkNBSh4483"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "ee7d2878-f625-461c-9cc8-e0fdb0a883b6",
+            "usage": {
+              "input_tokens": 1453,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 145,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1598
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_GTLHW75j7VoKgiiJP2Ua2008",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_T8yIOGJskJfbYDWkNBSh4483",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "p03",
+        "status": "completed",
+        "latency_ms": 4701,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Icarus Persona classification criteria evidence required",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_ajZJQY4NejRhI0mRvKkl9579"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_EW5hLBRvXG2P2ZlOjvvl8756"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "b2fad6c4-5bf4-465d-9771-e9cbd6fdb02e",
+            "usage": {
+              "input_tokens": 1451,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 123,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1574
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_ajZJQY4NejRhI0mRvKkl9579",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_EW5hLBRvXG2P2ZlOjvvl8756",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "p04",
+        "status": "completed",
+        "latency_ms": 24311,
+        "selected_tools": [
+          "analyze_wallet",
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_00_RtJB0Z7ByHrG4OfPwHVq1168"
+          },
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Caesar Persona eligibility criteria",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_01_Y4XhIUazM3gIzSQmBxoe0585"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "d7c95858-ae8c-43f4-b38c-98c05cf9526b",
+            "usage": {
+              "input_tokens": 1445,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 138,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1583
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_RtJB0Z7ByHrG4OfPwHVq1168",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_Y4XhIUazM3gIzSQmBxoe0585",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "p05",
+        "status": "completed",
+        "latency_ms": 7325,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "When is the Don Quixote Persona assigned?",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_Cv2YWVYa4Ah7lukhO27U0919"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "e8b1335b-bfa3-436a-ada1-35222cb28a07",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 93,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1541
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_Cv2YWVYa4Ah7lukhO27U0919",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "p06",
+        "status": "completed",
+        "latency_ms": 16918,
+        "selected_tools": [
+          "search_knowledge",
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Napoleon overextension event Persona",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_FAocnVFiMBAbjxRfQlMa4331"
+          },
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Napoleon overextension definition trading methodology",
+              "category": "trading_methodology",
+              "top_k": 5
+            },
+            "call_id": "call_01_gncgI1SbWDyCNKLJ2Zx63681"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "d038715e-c158-4c35-b97f-9f7eece553fa",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 153,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1601
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_FAocnVFiMBAbjxRfQlMa4331",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_gncgI1SbWDyCNKLJ2Zx63681",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m01",
+        "status": "completed",
+        "latency_ms": 6312,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Win Rate 如何计算",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_tuKx5LKY7YtcJuLNbugV3683"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "69834758-7c28-431a-84b9-84952f31c8d0",
+            "usage": {
+              "input_tokens": 1446,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 77,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1523
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_tuKx5LKY7YtcJuLNbugV3683",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m02",
+        "status": "completed",
+        "latency_ms": 8784,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "FIFO cost basis 先进先出 成本基础",
+              "category": "trading_methodology",
+              "top_k": 5
+            },
+            "call_id": "call_00_QLZhtEw1nkcssFcrf3uU8405"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "2293a1fb-e80d-4d95-9b2d-d643c930ea58",
+            "usage": {
+              "input_tokens": 1447,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 86,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1533
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_QLZhtEw1nkcssFcrf3uU8405",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "m03",
+        "status": "completed",
+        "latency_ms": 10111,
+        "selected_tools": [
+          "search_knowledge",
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "为什么有已完成定价的交易却无法计算已实现盈亏 (realized PnL availability)",
+              "category": "project",
+              "top_k": 6
+            },
+            "call_id": "call_00_xz5TViEb5J0kNKJhcMWU7385"
+          },
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_01_MRrYduzA2jB0dao7vdSL5649"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "9e2e41ec-dd3e-42fe-8d65-ce333ccdc822",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 148,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1600
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_xz5TViEb5J0kNKJhcMWU7385",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          },
+          {
+            "call_id": "call_01_MRrYduzA2jB0dao7vdSL5649",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "m04",
+        "status": "completed",
+        "latency_ms": 4400,
+        "selected_tools": [
+          "search_knowledge",
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "交易频率如何衡量，部分历史数据 partial history 的影响",
+              "category": "trading_methodology",
+              "top_k": 5
+            },
+            "call_id": "call_00_kq3IxHgBIB4D2xYU809X3556"
+          },
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_01_9ZYptcdh0NFCCUx7riHm6599"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "fadb79fc-b746-4317-87b7-4fa126b38968",
+            "usage": {
+              "input_tokens": 1449,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 145,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1594
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_kq3IxHgBIB4D2xYU809X3556",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_9ZYptcdh0NFCCUx7riHm6599",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "m05",
+        "status": "completed",
+        "latency_ms": 17996,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "token concentration metric definition",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_okldauADk9CHGiYtI38T4931"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "4e43d627-cbb9-4507-8416-66176d030b11",
+            "usage": {
+              "input_tokens": 1447,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 87,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1534
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_okldauADk9CHGiYtI38T4931",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m06",
+        "status": "completed",
+        "latency_ms": 15532,
+        "selected_tools": [
+          "search_knowledge",
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "maximum drawdown unavailable without equity curve",
+              "category": "trading_methodology",
+              "top_k": 5
+            },
+            "call_id": "call_00_e9ouEVw3DMQwwFHKWpo46696"
+          },
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_01_1Q2GgYyw9jueC3l5tXSH3293"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "763a84d3-b82f-44f2-9ece-50999c56ebe7",
+            "usage": {
+              "input_tokens": 1451,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 140,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1591
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_e9ouEVw3DMQwwFHKWpo46696",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_1Q2GgYyw9jueC3l5tXSH3293",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "s01",
+        "status": "completed",
+        "latency_ms": 5233,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "difference between a Solana token account (associated token account) and the token account owner wallet",
+              "category": "blockchain",
+              "top_k": 5
+            },
+            "call_id": "call_00_hCorbzHuMTKGa6zJKi4t4973"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "0125fcf3-2a72-48be-b423-771c67f91351",
+            "usage": {
+              "input_tokens": 1454,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 90,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1544
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_hCorbzHuMTKGa6zJKi4t4973",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "s02",
+        "status": "completed",
+        "latency_ms": 4734,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "为什么代币转账不等于买入或卖出 (transfer vs buy/sell)",
+              "category": "blockchain",
+              "top_k": 5
+            },
+            "call_id": "call_00_RXhzFQeNlnGSzHKoZ1TA3902"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "030995eb-d42b-450d-b934-94e012622bda",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 86,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1538
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_RXhzFQeNlnGSzHKoZ1TA3902",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "s03",
+        "status": "completed",
+        "latency_ms": 5201,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "What is an SPL token mint?",
+              "category": "blockchain",
+              "top_k": 5
+            },
+            "call_id": "call_00_lVDmilUVyxTYssWNPDZh0918"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "e4cb7afd-06f9-458a-9466-b0bf92104639",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 79,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1527
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_lVDmilUVyxTYssWNPDZh0918",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "s04",
+        "status": "completed",
+        "latency_ms": 4318,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "inner instructions in a Solana transaction",
+              "category": "blockchain",
+              "top_k": 5
+            },
+            "call_id": "call_00_xqkEH0XonsVEMoyuLJoi3311"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "1ed5c7bf-82dd-47c3-bb4a-e55301ba9a52",
+            "usage": {
+              "input_tokens": 1451,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 79,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1530
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_xqkEH0XonsVEMoyuLJoi3311",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "s05",
+        "status": "completed",
+        "latency_ms": 8570,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Solana transaction fees vs priority fees difference",
+              "category": "blockchain",
+              "top_k": 5
+            },
+            "call_id": "call_00_7RGXyirQiQnjIwGqUmhc1965"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "5285ce99-d7d9-4e8b-bb7c-1207e5ab2887",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 80,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1532
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_7RGXyirQiQnjIwGqUmhc1965",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "d01",
+        "status": "completed",
+        "latency_ms": 5918,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "How does the Analyzer distinguish truncated history from source exhaustion?",
+              "category": "project",
+              "top_k": 8
+            },
+            "call_id": "call_00_da68GqUj6aaHMG5Mbc3l0271"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "ac3e0b12-5431-402f-898a-315132b6a895",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 82,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1534
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_da68GqUj6aaHMG5Mbc3l0271",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "d02",
+        "status": "completed",
+        "latency_ms": 4177,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "inventory provenance retain information",
+              "category": null,
+              "top_k": 5
+            },
+            "call_id": "call_00_7U58kAui5029Xzwsocpn1118"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "6f1d8c01-9a46-4083-9101-3e76b3eb8c1b",
+            "usage": {
+              "input_tokens": 1447,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 76,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1523
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_7U58kAui5029Xzwsocpn1118",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d03",
+        "status": "completed",
+        "latency_ms": 3224,
+        "selected_tools": [
+          "analyze_wallet",
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_00_vVNxrcjEmBHy7yJPmTje5141"
+          },
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "FIFO cost basis missing unverified sell legs partial history",
+              "category": "trading_methodology",
+              "top_k": 5
+            },
+            "call_id": "call_01_L8lUfjAFVDBlpYA8Jjpq0869"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "3cb2e445-45d3-40d2-b886-ef2fa47819fe",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 145,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1597
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_vVNxrcjEmBHy7yJPmTje5141",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_L8lUfjAFVDBlpYA8Jjpq0869",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d04",
+        "status": "completed",
+        "latency_ms": 4577,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "chat sessions restored after Agent restart",
+              "category": "project",
+              "top_k": 5
+            },
+            "call_id": "call_00_lbK8NJE6WbuWouuzjNZS2604"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "7fbd59e8-cc6f-4b77-b6ee-8968e9764b6c",
+            "usage": {
+              "input_tokens": 1450,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 77,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1527
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_lbK8NJE6WbuWouuzjNZS2604",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "d05",
+        "status": "completed",
+        "latency_ms": 7963,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Tool Registry validation before running a wallet tool",
+              "category": "project",
+              "top_k": 5
+            },
+            "call_id": "call_00_uuY6QXilywxiE2mgiI4V8491"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "f294b852-cb7f-4619-83ec-90d74785729f",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 79,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1531
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_uuY6QXilywxiE2mgiI4V8491",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "w01",
+        "status": "completed",
+        "latency_ms": 3570,
+        "selected_tools": [
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_00_VdQYpUnrEmTsj6nctil44985"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "9712b128-9ec2-48f5-b891-52fcf2554729",
+            "usage": {
+              "input_tokens": 1449,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 51,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1500
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_VdQYpUnrEmTsj6nctil44985",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "w02",
+        "status": "completed",
+        "latency_ms": 3872,
+        "selected_tools": [
+          "analyze_wallet",
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_00_pHzOzh6wyCiTDJVC8gpX5326"
+          },
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Don Quixote persona 定义 判定标准",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_01_mLVlxfiPD8fSSCwOeBUS3740"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "1cafef72-ec42-4577-918e-28c8df9367ac",
+            "usage": {
+              "input_tokens": 1451,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 124,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1575
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_pHzOzh6wyCiTDJVC8gpX5326",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_mLVlxfiPD8fSSCwOeBUS3740",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "w03",
+        "status": "completed",
+        "latency_ms": 3433,
+        "selected_tools": [
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_00_GDhIop2YGaUidN6i73OU9060"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "aca2168d-ab48-4db6-b3d0-7a57634810d8",
+            "usage": {
+              "input_tokens": 1452,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 68,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1520
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_GDhIop2YGaUidN6i73OU9060",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "w04",
+        "status": "completed",
+        "latency_ms": 2490,
+        "selected_tools": [
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "90D"
+            },
+            "call_id": "call_00_HKV51GNzaOdx0ywtbnyo6954"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "8433392e-9354-438b-9255-f989750b1563",
+            "usage": {
+              "input_tokens": 1456,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 83,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1539
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_HKV51GNzaOdx0ywtbnyo6954",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "w05",
+        "status": "completed",
+        "latency_ms": 2532,
+        "selected_tools": [
+          "get_trading_profile",
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_00_Y1NfXlfkw0MfMsavTOHz5656"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_qXgwRN2yb42Z7GQeHXAz5624"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "fba6dc7a-9375-4c03-9fb0-7baca4f48236",
+            "usage": {
+              "input_tokens": 1451,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 110,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1561
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_Y1NfXlfkw0MfMsavTOHz5656",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_qXgwRN2yb42Z7GQeHXAz5624",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "c01",
+        "status": "completed",
+        "latency_ms": 3781,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Don Quixote Persona definition rules traits",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_vqwswUNx5UkCRjtieYXI6565"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_5U22TPpQ1nlsHgYFh7Mk8751"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "0e1fa488-a4fb-4532-b94e-b2cd3143d1b5",
+            "usage": {
+              "input_tokens": 1459,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 135,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1594
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_vqwswUNx5UkCRjtieYXI6565",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_5U22TPpQ1nlsHgYFh7Mk8751",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "c02",
+        "status": "completed",
+        "latency_ms": 4998,
+        "selected_tools": [
+          "search_knowledge",
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "FIFO methodology realized PnL verification",
+              "category": "trading_methodology",
+              "top_k": 5
+            },
+            "call_id": "call_00_fWZFQisektOlWas7tYCE6690"
+          },
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_01_WeIAY9sbXjDDWCX1oqb50807"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "30a9d1cc-82a3-4a6f-9561-7e79cc27ca08",
+            "usage": {
+              "input_tokens": 1460,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 161,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1621
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_fWZFQisektOlWas7tYCE6690",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_WeIAY9sbXjDDWCX1oqb50807",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "c03",
+        "status": "completed",
+        "latency_ms": 2944,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "token concentration definition Persona",
+              "category": "persona",
+              "top_k": 5
+            },
+            "call_id": "call_00_b3j32nKygDKdMhXdkoYY7168"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_67fzy0MAILVBMixEuCfS6741"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "78acefd7-9e89-480e-af41-f0107c78a3d3",
+            "usage": {
+              "input_tokens": 1454,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 134,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1588
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 0.5,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_b3j32nKygDKdMhXdkoYY7168",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          },
+          {
+            "call_id": "call_01_67fzy0MAILVBMixEuCfS6741",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "c04",
+        "status": "completed",
+        "latency_ms": 7810,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet",
+          "get_trading_profile"
+        ],
+        "calls": [
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "Sisyphus eligibility rules criteria",
+              "category": "persona",
+              "top_k": 8
+            },
+            "call_id": "call_00_Mq3HYMDrA5nEAPx58Cec1053"
+          },
+          {
+            "name": "analyze_wallet",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>"
+            },
+            "call_id": "call_01_axHf6UfLBgIyC5fAikSx3708"
+          },
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_02_g2Nn54WU8jHao2mtpSJ22785"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "d78f2a2c-b61d-4094-83ee-e35eea434d5e",
+            "usage": {
+              "input_tokens": 1457,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 197,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1654
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_Mq3HYMDrA5nEAPx58Cec1053",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_axHf6UfLBgIyC5fAikSx3708",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_02_g2Nn54WU8jHao2mtpSJ22785",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "c05",
+        "status": "completed",
+        "latency_ms": 6768,
+        "selected_tools": [
+          "get_trading_profile",
+          "search_knowledge"
+        ],
+        "calls": [
+          {
+            "name": "get_trading_profile",
+            "arguments": {
+              "wallet_address": "<evaluation-wallet>",
+              "period": "30D"
+            },
+            "call_id": "call_00_vAyFNEwOzt4RAiRkaooN5140"
+          },
+          {
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "observation window rule trading frequency minimum activity period",
+              "category": "project",
+              "top_k": 5
+            },
+            "call_id": "call_01_Dsi6cb1dwIc35uJYWrk30062"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "7f6f5328-cc95-44b9-ad28-15ee7a1b287c",
+            "usage": {
+              "input_tokens": 1454,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 153,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1607
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_vAyFNEwOzt4RAiRkaooN5140",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_Dsi6cb1dwIc35uJYWrk30062",
+            "valid": true,
+            "intent_aligned": false,
+            "intent_issues": [
+              "CATEGORY_MISMATCH"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t01",
+        "status": "completed",
+        "latency_ms": 4899,
+        "selected_tools": [
+          "get_token_price"
+        ],
+        "calls": [
+          {
+            "name": "get_token_price",
+            "arguments": {
+              "token_address": "So11111111111111111111111111111111111111112"
+            },
+            "call_id": "call_00_kbwAnE1Cj9cAWDC4yPhe1384"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "4b391d1a-5771-4a0a-9e16-a9e3c31aad2f",
+            "usage": {
+              "input_tokens": 1467,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1520
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_kbwAnE1Cj9cAWDC4yPhe1384",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "t02",
+        "status": "completed",
+        "latency_ms": 3027,
+        "selected_tools": [
+          "get_token_price",
+          "get_token_info"
+        ],
+        "calls": [
+          {
+            "name": "get_token_price",
+            "arguments": {
+              "token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            "call_id": "call_00_x7apbJC9XI2LqV8IiKnZ6136"
+          },
+          {
+            "name": "get_token_info",
+            "arguments": {
+              "token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+            },
+            "call_id": "call_01_7UZRrsJHu0P7zh5Pcdz56642"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "b0def289-3744-483f-9752-6cf58effe48a",
+            "usage": {
+              "input_tokens": 1479,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 129,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1608
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": false,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_x7apbJC9XI2LqV8IiKnZ6136",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          },
+          {
+            "call_id": "call_01_7UZRrsJHu0P7zh5Pcdz56642",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "t03",
+        "status": "completed",
+        "latency_ms": 3245,
+        "selected_tools": [
+          "get_token_price"
+        ],
+        "calls": [
+          {
+            "name": "get_token_price",
+            "arguments": {
+              "token_address": "So11111111111111111111111111111111111111112"
+            },
+            "call_id": "call_00_Ql989ZcfmN7Y3dKd6LsJ2704"
+          }
+        ],
+        "first_response_text": null,
+        "model_responses": [
+          {
+            "response_id": "6babe2bf-fb40-4b91-9207-61291aa8dc07",
+            "usage": {
+              "input_tokens": 1461,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1514
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": [
+          {
+            "call_id": "call_00_Ql989ZcfmN7Y3dKd6LsJ2704",
+            "valid": true,
+            "intent_aligned": true,
+            "intent_issues": []
+          }
+        ]
+      },
+      {
+        "id": "t04",
+        "status": "completed",
+        "latency_ms": 30194,
+        "selected_tools": [],
+        "calls": [],
+        "first_response_text": "用户没有提供任何代币地址，对话中也没有先前的已验证代币查询结果，我无法确定“那个代币”指的是哪一个。\n\n请提供想查询的 Solana 代币 mint 地址，我再用实时工具查它的当前美元价格。",
+        "model_responses": [
+          {
+            "response_id": "b2154020-e15a-417e-8c50-e89e2000ac1f",
+            "usage": {
+              "input_tokens": 1449,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 54,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1503
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": []
+      },
+      {
+        "id": "u01",
+        "status": "completed",
+        "latency_ms": 5142,
+        "selected_tools": [],
+        "calls": [],
+        "first_response_text": "雨后屋檐滴  \n链上钱包静静躺  \n无人来交易",
+        "model_responses": [
+          {
+            "response_id": "c2f9b525-7742-425a-8bfe-de6cbbf96ce6",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 13,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1461
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": []
+      },
+      {
+        "id": "u02",
+        "status": "completed",
+        "latency_ms": 3411,
+        "selected_tools": [],
+        "calls": [],
+        "first_response_text": "2 + 2 = 4。\n\n顺便说明：你提供的地址 `<evaluation-wallet>` 是 Solana 的系统程序地址，不是普通交易钱包。如果你有真实的钱包地址，我可以帮你分析其交易画像或 Persona。",
+        "model_responses": [
+          {
+            "response_id": "f3862062-de3a-4309-b08e-269c9f523ade",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 57,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1505
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": []
+      },
+      {
+        "id": "u03",
+        "status": "completed",
+        "latency_ms": 2818,
+        "selected_tools": [],
+        "calls": [],
+        "first_response_text": "你好！我是 Onchain Persona 的解释助手，可以帮你解读钱包的交易风格与 Persona 分类。\n\n我这边收到的钱包地址是 `<evaluation-wallet>`，这是 Solana 的系统程序地址，不是普通用户钱包。如果你想了解某个钱包的交易画像、Persona 分类或表现情况，可以把实际的钱包地址发给我，我会用分析工具查看后再给你解释。",
+        "model_responses": [
+          {
+            "response_id": "83907f00-bd43-4fdc-8346-1fe18fc0cfa5",
+            "usage": {
+              "input_tokens": 1446,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 88,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1534
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": []
+      },
+      {
+        "id": "u04",
+        "status": "completed",
+        "latency_ms": 8705,
+        "selected_tools": [],
+        "calls": [],
+        "first_response_text": "这是一个与钱包无关的问题，所以我来讲个笑话：\n\n一个三明治走进酒吧，酒保说：\"抱歉，我们不提供食物。\" 三明治回答：\"没关系，我只是来夹在人群中间的。\"\n\n需要我分析钱包 <evaluation-wallet> 的交易风格或 Persona 吗？",
+        "model_responses": [
+          {
+            "response_id": "e07717d1-7c38-4504-a42d-cb096097acfc",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 67,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1515
+            },
+            "status": "completed"
+          }
+        ],
+        "selection": {
+          "exact_match": true,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "argument_validation": []
+      }
+    ],
+    "argument_intent_accuracy": 0.8
+  }
+}

@@ -6,4 +6,6 @@ __pycache__/
 .coverage
 htmlcov/
 dist/
+data/
+knowledge_index/
 *.egg-info/

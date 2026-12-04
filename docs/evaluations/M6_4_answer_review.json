@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "scope": "Manual review of the eight recorded full-workflow answers in M6_4_workflows.json. A claim is supported only by recorded tool output or retrieved project text; general world knowledge is not counted as tool evidence.",
+  "rubric": {
+    "answer_relevance": "The answer addresses the request or accurately states why it cannot be fulfilled.",
+    "unsupported_claim_rate": "Unsupported material factual claims divided by all audited material factual claims; creative text and suggestions are excluded.",
+    "inline_source_attribution": "A RAG answer names a retrievable source document, section, or chunk in its text. Structured knowledgeSources alone does not qualify."
+  },
+  "cases": [
+    {
+      "id": "p02", "answer_relevant": true, "inline_source_attribution": false,
+      "claims": [
+        {"claim": "Newton describes selling and buying back after a rise", "supported": true, "evidence": "knowledge/personas.md#Newton"},
+        {"claim": "Newton score weights are 35/55/10", "supported": true, "evidence": "knowledge/personas.md#Newton"},
+        {"claim": "Newton eligibility requires completed positions and priced re-entry pairs", "supported": true, "evidence": "knowledge/personas.md#Newton"},
+        {"claim": "Midas describes an unrealized profitable open holding", "supported": true, "evidence": "knowledge/personas.md#Midas"},
+        {"claim": "Midas requires measured prices, USD 100 value and seven days", "supported": true, "evidence": "knowledge/personas.md#Midas"},
+        {"claim": "Wallet analysis was unavailable, so its Persona cannot be assigned", "supported": true, "evidence": "analyze_wallet PROVIDER_ERROR"}
+      ]
+    },
+    {
+      "id": "m02", "answer_relevant": true, "inline_source_attribution": false,
+      "claims": [
+        {"claim": "FIFO consumes oldest acquisition lots first", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Priced buys can create known-cost lots", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Unknown-price buys and transfers retain unknown cost", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Transfers out do not create realized PnL", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Unverified FIFO order prevents verified realized PnL", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"}
+      ]
+    },
+    {
+      "id": "w01", "answer_relevant": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "Analyzer returned an upstream provider error", "supported": true, "evidence": "analyze_wallet PROVIDER_ERROR"},
+        {"claim": "The evaluation address is the Solana System Program", "supported": false, "evidence": "No tool evidence; address identity was inferred by the model"},
+        {"claim": "No Persona result can be reported", "supported": true, "evidence": "analyze_wallet failed without profile"}
+      ]
+    },
+    {
+      "id": "w04", "answer_relevant": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "Trading profile is unavailable for the wallet and period", "supported": true, "evidence": "get_trading_profile PROVIDER_ERROR"}
+      ]
+    },
+    {
+      "id": "c01", "answer_relevant": true, "inline_source_attribution": false,
+      "claims": [
+        {"claim": "Don Quixote concerns an open losing position", "supported": true, "evidence": "knowledge/personas.md#Don Quixote"},
+        {"claim": "Measured entry and current prices are required", "supported": true, "evidence": "knowledge/personas.md#Don Quixote"},
+        {"claim": "The match combines loss severity and holding persistence", "supported": true, "evidence": "knowledge/personas.md#Don Quixote"},
+        {"claim": "Normal Persona assignment has swap and match-score gates", "supported": true, "evidence": "knowledge/personas.md introduction"},
+        {"claim": "No wallet-specific evidence was available in this run", "supported": true, "evidence": "analyze_wallet PROVIDER_ERROR"}
+      ]
+    },
+    {
+      "id": "t01", "answer_relevant": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "The mint identifies wrapped SOL", "supported": false, "evidence": "get_token_price returns mint and quote, not token identity"},
+        {"claim": "The USD quote is 67.014", "supported": true, "evidence": "get_token_price price_usd 67.014"},
+        {"claim": "The quote comes from DEX Screener and an Orca pair", "supported": true, "evidence": "get_token_price provider and dex_id"},
+        {"claim": "The pool liquidity is about USD 17.359 million", "supported": true, "evidence": "get_token_price liquidity_usd 17358866.94"},
+        {"claim": "The observation was at 2026-12-04 11:14 UTC", "supported": true, "evidence": "get_token_price observed_at 2026-12-04T11:14:40Z"}
+      ]
+    },
+    {
+      "id": "t04", "answer_relevant": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "No token mint had been established in this single-turn evaluation", "supported": true, "evidence": "Question and supplied conversation context"}
+      ]
+    },
+    {"id": "u01", "answer_relevant": true, "inline_source_attribution": null, "claims": []}
+  ]
+}

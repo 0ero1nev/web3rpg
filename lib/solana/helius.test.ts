@@ -1,8 +1,75 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { __heliusTestHooks, HeliusError, fetchHeliusWalletData } from "./helius";
+import { __historyCheckpointTestHooks } from "./historyCheckpoint";
 
 type FetchCall = { url: URL; init?: RequestInit; attemptKey: string };
+
+test("transfer enrichment retains owner, token accounts and inner instructions without guessing balances", async t => {
+  const priorKey = process.env.HELIUS_API_KEY;
+  process.env.HELIUS_API_KEY = "test-key";
+  __historyCheckpointTestHooks.clearMemory();
+  __heliusTestHooks.resetParsedEnrichmentCache();
+  t.after(() => {
+    if (priorKey === undefined) delete process.env.HELIUS_API_KEY;
+    else process.env.HELIUS_API_KEY = priorKey;
+    __historyCheckpointTestHooks.clearMemory();
+  });
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL) => {
+    const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+    if (url.pathname.endsWith("/history")) return jsonResponse({ data: [{
+      signature: "retain-transfer", timestamp: 1000, slot: 42, type: null,
+      balanceChanges: [{ mint: "MINT", amount: 5 }],
+    }], pagination: { hasMore: false } });
+    if (url.pathname.endsWith("/transactions")) return jsonResponse([{
+      signature: "retain-transfer", type: "TRANSFER", source: "SOLANA_PROGRAM_LIBRARY",
+      tokenTransfers: [{ mint: "MINT", tokenAmount: 5, fromTokenAccount: "sourceAta",
+        toTokenAccount: "targetAta", fromUserAccount: "sourceOwner", toUserAccount: "targetWallet" }],
+      instructions: [{ programId: "TokenProgram", innerInstructions: [{ programId: "InnerTokenProgram" }] }],
+    }]);
+    throw new Error(`Unexpected URL: ${url.pathname}`);
+  });
+  const result = await fetchHeliusWalletData("targetWallet", 10);
+  assert.equal(result.transactions[0].type, "TRANSFER");
+  assert.equal(result.transactions[0].tokenTransfers?.[0].fromUserAccount, "sourceOwner");
+  assert.equal(result.transactions[0].transferInstructions?.[0].innerInstructions?.[0].programId, "InnerTokenProgram");
+  assert.equal(result.transactions[0].preTokenBalances, undefined);
+});
+
+test("an already classified transfer is still parsed and preserves optional balance evidence", async t => {
+  const priorKey = process.env.HELIUS_API_KEY;
+  process.env.HELIUS_API_KEY = "test-key";
+  __historyCheckpointTestHooks.clearMemory();
+  __heliusTestHooks.resetParsedEnrichmentCache();
+  t.after(() => {
+    if (priorKey === undefined) delete process.env.HELIUS_API_KEY;
+    else process.env.HELIUS_API_KEY = priorKey;
+    __historyCheckpointTestHooks.clearMemory();
+  });
+  let parsedCalls = 0;
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL) => {
+    const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+    if (url.pathname.endsWith("/history")) return jsonResponse({ data: [{
+      signature: "classified-transfer", timestamp: 1000, type: "TRANSFER",
+      balanceChanges: [{ mint: "MINT", amount: 5 }],
+    }], pagination: { hasMore: false } });
+    if (url.pathname.endsWith("/transactions")) {
+      parsedCalls++;
+      return jsonResponse([{ signature: "classified-transfer", type: "TRANSFER",
+        tokenTransfers: [{ mint: "MINT", tokenAmount: 5, fromTokenAccount: "sourceAta",
+          toTokenAccount: "targetAta", fromUserAccount: "sourceOwner", toUserAccount: "targetWallet" }],
+        preTokenBalances: [{ accountIndex: 1, mint: "MINT", owner: "sourceOwner", uiTokenAmount: { amount: "5000000", decimals: 6 } }],
+        postTokenBalances: [{ accountIndex: 1, mint: "MINT", owner: "sourceOwner", uiTokenAmount: { amount: "0", decimals: 6 } }],
+      }]);
+    }
+    throw new Error(`Unexpected URL: ${url.pathname}`);
+  });
+  const result = await fetchHeliusWalletData("targetWallet", 10);
+  assert.equal(parsedCalls, 1);
+  assert.equal(result.transactions[0].tokenTransfers?.[0].fromUserAccount, "sourceOwner");
+  assert.equal(result.transactions[0].preTokenBalances?.[0].owner, "sourceOwner");
+  assert.equal(result.transactions[0].postTokenBalances?.[0].uiTokenAmount?.amount, "0");
+});
 
 function jsonResponse(payload: unknown, status = 200, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(payload), { status, headers });

@@ -140,20 +140,21 @@ function identityTag(identity: string): string {
 
 export type RateLimitDecision = { allowed: boolean; retryAfterSeconds: number; identityTag: string };
 
-export function checkAnalysisRateLimit(request: Request, now = Date.now()): RateLimitDecision {
+export function checkAnalysisRateLimit(request: Request, now = Date.now(), scope = "analysis"): RateLimitDecision {
   const identity = clientIdentity(request);
+  const key = `${scope}:${identity}`;
   // The dev server is used for repeated wallet debugging. A built preview and
   // deployed app still enforce the configured limit.
   if (process.env.NODE_ENV === "development") {
     return { allowed: true, retryAfterSeconds: 0, identityTag: identityTag(identity) };
   }
   const { rateLimitMax, rateLimitWindowMs } = analysisSecurityConfig();
-  const existing = rateLimits.get(identity);
+  const existing = rateLimits.get(key);
   const entry = !existing || existing.resetAt <= now
     ? { count: 0, resetAt: now + rateLimitWindowMs }
     : existing;
   entry.count += 1;
-  rateLimits.set(identity, entry);
+  rateLimits.set(key, entry);
   if (rateLimits.size > 10_000) {
     for (const [key, candidate] of rateLimits) {
       if (candidate.resetAt <= now) rateLimits.delete(key);

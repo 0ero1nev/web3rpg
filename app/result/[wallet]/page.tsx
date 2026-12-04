@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { PersonaResultView } from "@/components/PersonaResultView";
+import { TradingProfileView } from "@/components/TradingProfileView";
+import { InlineAgentChat } from "@/components/copilot/AgentChat";
+import type { WalletProfile } from "@/lib/analysis/types";
+import type { TradingProfiles } from "@/lib/analysis/tradingProfileTypes";
 import type { PersonaResult } from "@/lib/persona/personaResult";
+import { personaText } from "@/lib/persona/zhDisplay";
 import { readCachedPersonaResult, writeCachedPersonaResult } from "@/lib/persona/personaResultCache";
 
 const BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
@@ -32,7 +37,7 @@ function isValidSolanaPublicKey(value: string) {
 type State =
   | { status: "LOADING" }
   | { status: "ERROR"; message: string }
-  | { status: "DONE"; result: PersonaResult; partialHistory: boolean };
+  | { status: "DONE"; result: PersonaResult; partialHistory: boolean; tradingProfiles?: TradingProfiles };
 
 /**
  * Shareable wallet result. Analysis is requested from the browser against the
@@ -47,13 +52,13 @@ export default function WalletResultPage() {
 
   useEffect(() => {
     if (!isValidSolanaPublicKey(wallet)) {
-      setState({ status: "ERROR", message: "THAT IS NOT A SOLANA WALLET." });
+      setState({ status: "ERROR", message: "请输入有效的 Solana 钱包地址。" });
       return;
     }
     let cancelled = false;
     const cached = readCachedPersonaResult(wallet);
     if (cached) {
-      setState({ status: "DONE", result: cached.result, partialHistory: cached.partialHistory });
+      setState({ status: "DONE", ...cached });
       return;
     }
     setState({ status: "LOADING" });
@@ -64,27 +69,24 @@ export default function WalletResultPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ address: wallet }),
         });
-        type AnalyzePayload = {
-          message?: string;
-          personaResult?: PersonaResult;
-          profile?: { personaResult?: PersonaResult };
-        };
+        type AnalyzePayload = Partial<WalletProfile> & { message?: string; profile?: WalletProfile };
         const payload = await response.json() as AnalyzePayload;
         if (!response.ok && response.status !== 206) {
           if (!cancelled) setState({ status: "ERROR", message: payload.message ?? `HTTP ${response.status}` });
           return;
         }
-        const result = payload.personaResult ?? payload.profile?.personaResult;
+        const profile = payload.profile ?? payload;
+        const result = profile.personaResult;
         if (!result) {
-          if (!cancelled) setState({ status: "ERROR", message: "Analysis returned no persona result." });
+          if (!cancelled) setState({ status: "ERROR", message: "分析未返回人格结果。" });
           return;
         }
         if (!cancelled) {
-          writeCachedPersonaResult(wallet, result, response.status === 206);
-          setState({ status: "DONE", result, partialHistory: response.status === 206 });
+          writeCachedPersonaResult(wallet, result, response.status === 206, profile.tradingProfiles);
+          setState({ status: "DONE", result, partialHistory: response.status === 206, tradingProfiles: profile.tradingProfiles });
         }
       } catch (error) {
-        if (!cancelled) setState({ status: "ERROR", message: error instanceof Error ? error.message : "Request failed." });
+        if (!cancelled) setState({ status: "ERROR", message: error instanceof Error ? error.message : "请求失败。" });
       }
     })();
     return () => { cancelled = true; };
@@ -93,24 +95,27 @@ export default function WalletResultPage() {
   return <main className="result-shell">
     <p className="result-meta">{wallet}</p>
     {state.status === "LOADING" && <section className="result-loading">
-      <p>ANALYZING WALLET</p>
-      <h1>THIS TAKES 1–2 MINUTES.</h1>
-      <p className="result-loading-note">Full history pagination plus historical pricing. Results are cached for 10 minutes.</p>
+      <p>正在分析钱包</p>
+      <h1>正在读取交易历史</h1>
+      <p className="result-loading-note">首次分析需要读取交易历史和价格，通常约 1–2 分钟。结果会缓存 10 分钟。</p>
     </section>}
     {state.status === "ERROR" && <section className="result-error">
-      <p>{isValidSolanaPublicKey(wallet) ? "ANALYSIS FAILED" : "INVALID ADDRESS"}</p>
-      <h1>{state.message}</h1>
-      <Link className="result-cta" href="/dev/persona-results">TRY ANOTHER WALLET</Link>
+      <p>{isValidSolanaPublicKey(wallet) ? "分析失败" : "钱包地址无效"}</p>
+      <h1>{personaText(state.message)}</h1>
+      <Link className="result-cta" href="/dev/persona-results">换一个钱包</Link>
     </section>}
     {state.status === "DONE" && <>
       <p className="result-meta">
-        {state.result.kind}{state.partialHistory ? " · PARTIAL HISTORY (1,000-tx cap)" : ""}
+        {personaText(state.result.kind)}{state.partialHistory ? " · 交易历史不完整，仅覆盖已读取的记录" : ""}
       </p>
       <PersonaResultView
         result={state.result}
         onRetry={() => setRetryKey((value) => value + 1)}
       />
-      <p className="result-links"><Link href="/dev/persona-results">ANALYZE ANOTHER WALLET</Link></p>
+      <InlineAgentChat wallet={wallet} persona={state.result} tradingProfiles={state.tradingProfiles} />
+      <p className="result-links"><Link href={`/copilot/${encodeURIComponent(wallet)}`}>打开完整 AI 对话与分析报告 →</Link></p>
+      <TradingProfileView profiles={state.tradingProfiles} />
+      <p className="result-links"><Link href="/dev/persona-results">分析另一个钱包</Link></p>
     </>}
   </main>;
 }

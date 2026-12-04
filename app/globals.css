@@ -454,3 +454,10 @@ body:not(.debug-ui-visible) .pack-material-controls{display:none!important}
 .result-error h1{font-size:1.5rem;line-height:1.1;margin:0}
 .result-cta{display:inline-block;margin-top:1.2rem;border:2px solid #f5e9ce;border-radius:4px;background:#f6c945;color:#12285b;font-weight:900;font-size:.85rem;letter-spacing:.08em;padding:.65rem 1.2rem;text-decoration:none;box-shadow:2px 2px 0 rgba(18,40,91,.35)}
 .result-loading-note{color:#9fb6e8;font-size:.75rem;margin-top:.8rem}
+.interactive-logo .interactive-letter-row {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: .96;
+}
+.interactive-logo .orbit-front {
+  mask-image: linear-gradient(to right, #000 0 23%, transparent 32% 68%, #000 77% 100%);
+}

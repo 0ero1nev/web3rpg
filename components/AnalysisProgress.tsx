@@ -2,27 +2,28 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WALLET_ANALYSIS_STAGES, type WalletAnalysisStage } from "@/lib/analysis/progress";
+import { personaText } from "@/lib/persona/zhDisplay";
 
 const STAGES: Record<WalletAnalysisStage, { floor: number; ceiling: number; message: string }> = {
-  PREPARING: { floor: 5, ceiling: 9.4, message: "PREPARING WALLET..." },
-  FETCHING_TRANSACTIONS: { floor: 10, ceiling: 34, message: "FETCHING TRANSACTIONS..." },
-  READING_SWAPS: { floor: 35, ceiling: 47, message: "READING SWAPS..." },
-  RECONSTRUCTING_POSITIONS: { floor: 48, ceiling: 61, message: "RECONSTRUCTING POSITIONS..." },
-  VALUING_TRADES: { floor: 62, ceiling: 77, message: "VALUING TRADES..." },
-  MATCHING_PERSONA: { floor: 78, ceiling: 93, message: "MATCHING PERSONA..." },
-  PACKING_RESULT: { floor: 94, ceiling: 99, message: "PACKING YOUR RESULT..." },
-  COMPLETE: { floor: 100, ceiling: 100, message: "PERSONA FOUND." },
+  PREPARING: { floor: 5, ceiling: 9.4, message: "正在准备钱包分析…" },
+  FETCHING_TRANSACTIONS: { floor: 10, ceiling: 34, message: "正在读取交易记录…" },
+  READING_SWAPS: { floor: 35, ceiling: 47, message: "正在识别代币兑换…" },
+  RECONSTRUCTING_POSITIONS: { floor: 48, ceiling: 61, message: "正在还原持仓…" },
+  VALUING_TRADES: { floor: 62, ceiling: 77, message: "正在估算交易价值…" },
+  MATCHING_PERSONA: { floor: 78, ceiling: 93, message: "正在匹配链上人格…" },
+  PACKING_RESULT: { floor: 94, ceiling: 99, message: "正在打包分析结果…" },
+  COMPLETE: { floor: 100, ceiling: 100, message: "已找到你的链上人格" },
 };
 
 const STAGE_ACTIVITY: Record<WalletAnalysisStage, string> = {
-  PREPARING: "CONNECTING TO WALLET HISTORY...",
-  FETCHING_TRANSACTIONS: "SCANNING TRANSACTION PAGES...",
-  READING_SWAPS: "CLASSIFYING SWAP ACTIVITY...",
-  RECONSTRUCTING_POSITIONS: "REBUILDING POSITION TIMELINES...",
-  VALUING_TRADES: "CHECKING TRADE VALUES...",
-  MATCHING_PERSONA: "COMPARING BEHAVIOR PATTERNS...",
-  PACKING_RESULT: "ASSEMBLING YOUR PERSONA CARD...",
-  COMPLETE: "ANALYSIS COMPLETE",
+  PREPARING: "正在连接交易历史…",
+  FETCHING_TRANSACTIONS: "正在扫描交易记录…",
+  READING_SWAPS: "正在对兑换行为分类…",
+  RECONSTRUCTING_POSITIONS: "正在还原持仓时间线…",
+  VALUING_TRADES: "正在核对交易价值…",
+  MATCHING_PERSONA: "正在比较交易模式…",
+  PACKING_RESULT: "正在制作人格卡片…",
+  COMPLETE: "分析完成",
 };
 
 function shortWallet(wallet: string) {
@@ -116,18 +117,18 @@ export function AnalysisProgress({ wallet, stage, events, previewPercent = null,
   const feedMessages = visibleEvents.length > 0 ? visibleEvents : [STAGE_ACTIVITY[visibleStage]];
 
   return <section className={`wallet-analysis-progress ${visibleStage === "COMPLETE" ? "is-complete" : ""}`} role="status" aria-live="polite">
-    <div className="analysis-progress__heading"><strong>ANALYZING WALLET</strong><b>{rounded}%</b></div>
-    <div className="analysis-progress__track" role="progressbar" aria-label="Wallet analysis progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={rounded}>
+    <div className="analysis-progress__heading"><strong>正在分析钱包</strong><b>{rounded}%</b></div>
+    <div className="analysis-progress__track" role="progressbar" aria-label="钱包分析进度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={rounded}>
       {segments.map((filled, index) => <i className={filled ? "is-filled" : ""} key={index} />)}
       <span style={{ width: `${visibleProgress}%` }} />
     </div>
     <p>{STAGES[visibleStage].message}</p>
-    <div className="analysis-event-feed" aria-label="Live analysis events">
+    <div className="analysis-event-feed" aria-label="实时分析动态">
       <div className="analysis-event-feed__items" key={renderedEventCount}>
         {feedMessages.map((message, index) => {
           const active = index === feedMessages.length - 1;
           return <div className={`analysis-event-feed__item ${active ? "is-active" : "is-complete"}`} key={`${renderedEventCount - feedMessages.length + index}-${message}`}>
-            <b aria-hidden="true">{active ? "→" : "✓"}</b><span>{message}</span>
+            <b aria-hidden="true">{active ? "→" : "✓"}</b><span>{personaText(message)}</span>
           </div>;
         })}
       </div>

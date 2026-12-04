@@ -3,6 +3,8 @@ import "server-only";
 import { normalizeTransactions } from "@/lib/analysis/normalizeTransactions";
 import { reconstructPositions } from "@/lib/analysis/reconstructPositions";
 import { mapWithConcurrency } from "./concurrency";
+import type { HistoryPaginationDiagnostics, HistoryStopReason } from "./historyPagination";
+import { clearHistoryCheckpoint, readHistoryCheckpoint, writeHistoryCheckpoint } from "./historyCheckpoint";
 import {
   normalizeSolWsolEconomicFlows,
   WSOL_MINT,
@@ -11,7 +13,10 @@ import {
   type SolWsolTokenTransfer,
 } from "./solWsolFlows";
 
-export const MAX_TRANSACTIONS = 1000;
+export const MAX_TRANSACTIONS = 10_000;
+const DEFAULT_HISTORY_PAGES = 120;
+const HARD_TRANSACTION_LIMIT = 50_000;
+const HARD_PAGE_LIMIT = 500;
 export const HELIUS_BALANCES_ENDPOINT = "/v1/wallet/{address}/balances";
 export const HELIUS_HISTORY_ENDPOINT = "/v1/wallet/{address}/history";
 export const HELIUS_PARSED_TRANSACTIONS_ENDPOINT = "/v0/transactions";
@@ -54,6 +59,7 @@ export type HeliusBalanceChange = {
 export type HeliusHistoryTransaction = {
   signature: string;
   timestamp: number | null;
+  slot?: number;
   type?: string | null;
   fee?: number | null;
   feePayer?: string | null;
@@ -62,6 +68,25 @@ export type HeliusHistoryTransaction = {
   source?: string | null;
   programIds?: string[];
   solWsolNormalization?: SolWsolNormalization;
+  /** Retained for transfer candidates; unrelated swap CPI transfers are not exposed here. */
+  tokenTransfers?: SolWsolTokenTransfer[];
+  transferInstructions?: HeliusParsedInstruction[];
+  preTokenBalances?: HeliusTokenBalanceEvidence[];
+  postTokenBalances?: HeliusTokenBalanceEvidence[];
+};
+
+export type HeliusParsedInstruction = {
+  programId?: string;
+  accounts?: string[];
+  data?: string;
+  innerInstructions?: HeliusParsedInstruction[];
+};
+
+export type HeliusTokenBalanceEvidence = {
+  accountIndex?: number;
+  mint?: string;
+  owner?: string;
+  uiTokenAmount?: { amount?: string; decimals?: number };
 };
 
 type HeliusHistoryPage = {
@@ -76,7 +101,7 @@ type HeliusParsedTransaction = {
   signature?: string;
   type?: string | null;
   source?: string | null;
-  instructions?: Array<{ programId?: string }>;
+  instructions?: HeliusParsedInstruction[];
   events?: {
     swap?: {
       nativeInput?: { account?: string; amount?: string | number } | null;
@@ -88,6 +113,8 @@ type HeliusParsedTransaction = {
   nativeTransfers?: SolWsolNativeTransfer[];
   tokenTransfers?: SolWsolTokenTransfer[];
   fee?: number | null;
+  preTokenBalances?: HeliusTokenBalanceEvidence[];
+  postTokenBalances?: HeliusTokenBalanceEvidence[];
 };
 
 type HeliusParsedSwapToken = {
@@ -105,6 +132,10 @@ type HeliusParsedEnrichment = {
   source?: string;
   programIds?: string[];
   solWsolNormalization?: SolWsolNormalization;
+  tokenTransfers?: SolWsolTokenTransfer[];
+  transferInstructions?: HeliusParsedInstruction[];
+  preTokenBalances?: HeliusTokenBalanceEvidence[];
+  postTokenBalances?: HeliusTokenBalanceEvidence[];
 };
 
 type ParsedEnrichmentCacheEntry = {
@@ -116,6 +147,8 @@ export type HeliusWalletData = {
   balances: HeliusBalance[];
   transactions: HeliusHistoryTransaction[];
   historyComplete: boolean;
+  historyLimit: number;
+  historyPagination: HistoryPaginationDiagnostics;
   /**
    * True when the balance request was skipped because the COMPLETE analysis
    * window proves fewer than the general history minimum of qualifying swaps:
@@ -153,6 +186,11 @@ function readParsedEnrichment(address: string, signature: string) {
   const cached = parsedEnrichmentCache.get(key);
   if (!cached) return undefined;
   if (cached.expiresAt <= Date.now()) {
+    parsedEnrichmentCache.delete(key);
+    return undefined;
+  }
+  // Entries created before transfer provenance did not retain counterparties.
+  if (cached.enrichment.type === "TRANSFER" && !cached.enrichment.tokenTransfers) {
     parsedEnrichmentCache.delete(key);
     return undefined;
   }
@@ -256,18 +294,36 @@ async function heliusRequest<T>(
           ...init?.headers,
         },
         cache: "no-store",
-        signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
+        signal: init?.signal
+          ? AbortSignal.any([init.signal, AbortSignal.timeout(PROVIDER_TIMEOUT_MS)])
+          : AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
       });
     } catch {
+      if (init?.signal?.aborted) throw new HeliusError("PROVIDER_ERROR", "History fetch was cancelled.");
+      if (init?.method !== "POST" && attempt < MAX_RATE_LIMIT_RETRIES) {
+        await delay(500 * (2 ** attempt) + Math.floor(Math.random() * 250));
+        continue;
+      }
       throw new HeliusError("PROVIDER_ERROR", "Unable to reach the Helius API.");
     }
 
-    if (response.status !== 429) break;
+    if (response.status !== 429) {
+      if (init?.method !== "POST" && [500, 502, 503, 504].includes(response.status)
+        && attempt < MAX_RATE_LIMIT_RETRIES) {
+        await response.body?.cancel().catch(() => {});
+        await delay(500 * (2 ** attempt) + Math.floor(Math.random() * 250));
+        continue;
+      }
+      break;
+    }
     if (attempt === MAX_RATE_LIMIT_RETRIES) {
       throw new HeliusError("RATE_LIMITED", "Helius rate limit exceeded after retries.", 429);
     }
 
-    const retryAfterSeconds = Number(response.headers.get("retry-after"));
+    const retryAfter = response.headers.get("retry-after");
+    const retryAfterSeconds = retryAfter && !/^\d+(\.\d+)?$/.test(retryAfter)
+      ? (Date.parse(retryAfter) - Date.now()) / 1000 : Number(retryAfter);
+    await response.body?.cancel().catch(() => {});
     const backoffMs = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
       ? Math.min(retryAfterSeconds * 1000, 5000)
       : Math.min(500 * (2 ** attempt), 5000);
@@ -295,8 +351,8 @@ async function heliusRequest<T>(
   }
 }
 
-function heliusGet<T>(path: string, searchParams: URLSearchParams): Promise<T> {
-  return heliusRequest<T>(path, searchParams);
+function heliusGet<T>(path: string, searchParams: URLSearchParams, signal?: AbortSignal): Promise<T> {
+  return heliusRequest<T>(path, searchParams, signal ? { signal } : undefined);
 }
 
 function decimalAmount(value: string | number | undefined, decimals: number): number | undefined {
@@ -357,13 +413,14 @@ const PARSED_BATCH_CONCURRENCY = (() => {
 async function fetchParsedTransactionEnrichments(
   transactions: HeliusHistoryTransaction[],
   address: string,
+  signal?: AbortSignal,
 ): Promise<Map<string, HeliusParsedEnrichment>> {
   const enrichments = new Map<string, HeliusParsedEnrichment>();
   const originalBySignature = new Map(
     transactions.map((transaction) => [transaction.signature, transaction]),
   );
   const signatures = transactions
-    .filter((transaction) => !transaction.type || (
+    .filter((transaction) => !transaction.type || transaction.type === "TRANSFER" || (
       transaction.balanceChanges?.some((change) => change.mint === WSOL_MINT)
       && transaction.balanceChanges.some((change) => change.mint === "SOL")
     ))
@@ -389,6 +446,7 @@ async function fetchParsedTransactionEnrichments(
   // was gathered and lets the analysis continue on history data alone.
   let enrichmentAborted = false;
   await mapWithConcurrency(batches, PARSED_BATCH_CONCURRENCY, async (batch) => {
+    if (signal?.aborted) throw new HeliusError("PROVIDER_ERROR", "History fetch was cancelled.");
     if (enrichmentAborted) return;
     let parsed: HeliusParsedTransaction[];
     try {
@@ -399,10 +457,12 @@ async function fetchParsedTransactionEnrichments(
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ transactions: batch }),
+          signal,
         },
         true,
       );
     } catch (error) {
+      if (signal?.aborted) throw new HeliusError("PROVIDER_ERROR", "History fetch was cancelled.");
       // Transaction classification is an enrichment. A deprecated/plan-limited
       // parser must not turn valid balance history into invented classifications.
       if (error instanceof HeliusError && error.kind === "RATE_LIMITED") throw error;
@@ -452,6 +512,13 @@ async function fetchParsedTransactionEnrichments(
           ...(normalizedFlows.normalization
             ? { solWsolNormalization: normalizedFlows.normalization }
             : {}),
+          ...(transaction.type === "TRANSFER" || original?.type === "TRANSFER" ||
+            (!transaction.type && (transaction.tokenTransfers?.length ?? 0) > 0) ? {
+            tokenTransfers: transaction.tokenTransfers ?? [],
+            transferInstructions: transaction.instructions ?? [],
+            ...(transaction.preTokenBalances ? { preTokenBalances: transaction.preTokenBalances } : {}),
+            ...(transaction.postTokenBalances ? { postTokenBalances: transaction.postTokenBalances } : {}),
+          } : {}),
         };
         enrichments.set(transaction.signature, enrichment);
         writeParsedEnrichment(address, transaction.signature, enrichment);
@@ -459,10 +526,13 @@ async function fetchParsedTransactionEnrichments(
     }
   });
   return enrichments;
-}async function fetchAllBalances(address: string): Promise<HeliusBalance[]> {
+}
+
+async function fetchAllBalances(address: string, signal?: AbortSignal): Promise<HeliusBalance[]> {
   const balances: HeliusBalance[] = [];
 
   for (let page = 1; page <= MAX_BALANCE_PAGES; page += 1) {
+    if (signal?.aborted) throw new HeliusError("PROVIDER_ERROR", "History fetch was cancelled.");
     const result = await heliusGet<HeliusBalancesPage>(
       `/v1/wallet/${encodeURIComponent(address)}/balances`,
       new URLSearchParams({
@@ -472,6 +542,7 @@ async function fetchParsedTransactionEnrichments(
         showNative: "true",
         showNfts: "false",
       }),
+      signal,
     );
 
     if (!Array.isArray(result.balances)) {
@@ -485,52 +556,263 @@ async function fetchParsedTransactionEnrichments(
   throw new HeliusError("PROVIDER_ERROR", "Wallet holdings exceeded the supported pagination guard.");
 }
 
-async function fetchTransactionHistory(
-  address: string,
-  maxTransactions: number,
-): Promise<Pick<HeliusWalletData, "transactions" | "historyComplete">> {
-  const transactions: HeliusHistoryTransaction[] = [];
-  let before: string | undefined;
+function historyBound(name: string, end = false): number | null {
+  const value = process.env[name]?.trim();
+  if (!value) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(date.valueOf())
+    || date.toISOString().slice(0, 10) !== value) {
+    throw new HeliusError("PROVIDER_ERROR", `${name} must be a valid UTC date (YYYY-MM-DD).`);
+  }
+  return date.valueOf() / 1000 + (end ? 86_399 : 0);
+}
 
-  while (transactions.length < maxTransactions) {
-    const limit = Math.min(PAGE_SIZE, maxTransactions - transactions.length);
+function historyLimit(value: number, fallback: number, hardLimit: number) {
+  return Number.isSafeInteger(value) && value > 0 ? Math.min(value, hardLimit) : fallback;
+}
+
+export async function fetchTransactionHistory(
+  address: string, requestedMax?: number, options: { signal?: AbortSignal } = {},
+): Promise<Pick<HeliusWalletData, "transactions" | "historyComplete" | "historyLimit" | "historyPagination">> {
+  const maxTransactions = historyLimit(requestedMax ?? Number(process.env.ANALYSIS_HISTORY_MAX_TRANSACTIONS),
+    MAX_TRANSACTIONS, HARD_TRANSACTION_LIMIT);
+  const maxPages = historyLimit(Number(process.env.ANALYSIS_HISTORY_MAX_PAGES), DEFAULT_HISTORY_PAGES, HARD_PAGE_LIMIT);
+  const start = historyBound("ANALYSIS_HISTORY_START_DATE");
+  const end = historyBound("ANALYSIS_HISTORY_END_DATE", true);
+  if (start !== null && end !== null && start > end) {
+    throw new HeliusError("PROVIDER_ERROR", "Wallet history start date is after the end date.");
+  }
+  const saved = await readHistoryCheckpoint(address, start, end);
+  const transactions: HeliusHistoryTransaction[] = saved ? [...saved.transactions] : [];
+  const signatures = new Set(transactions.map(item => item.signature));
+  const cursors = new Set(saved?.seenCursors ?? []);
+  let totalTransactionsFetched = saved?.totalTransactionsFetched ?? 0;
+  let totalPagesFetched = saved?.totalPagesFetched ?? 0;
+  let duplicateTransactions = saved?.duplicateTransactions ?? 0;
+  let failedTransactionFetches = saved?.failedTransactionFetches ?? 0;
+  let missingTransactionData = saved?.missingTransactionData ?? 0;
+  let oldest: number | null = saved?.oldest ?? null;
+  let newest: number | null = saved?.newest ?? null;
+  let before: string | undefined = saved?.nextCursor ?? undefined;
+  let stop: HistoryStopReason = "MAX_PAGES";
+  let paginationComplete = false;
+  const pageSize = historyLimit(Number(process.env.ANALYSIS_HISTORY_PAGE_SIZE), PAGE_SIZE, PAGE_SIZE);
+  let headRefreshBlocked = false;
+
+  async function checkpoint() {
+    await writeHistoryCheckpoint({
+      version: 1, address, start, end, transactions: [...transactions],
+      seenCursors: [...cursors], nextCursor: before ?? null,
+      totalTransactionsFetched, totalPagesFetched, duplicateTransactions,
+      failedTransactionFetches, missingTransactionData, oldest, newest,
+    });
+  }
+
+  // A checkpoint's older cursor does not include transactions that arrived
+  // after the interrupted fetch. Bridge from the live head to the saved head
+  // before following the old cursor; never merge an unbridged segment.
+  if (saved?.transactions.length && transactions.length < maxTransactions && totalPagesFetched < maxPages) {
+    const anchor = saved.transactions[0].signature;
+    const fresh: HeliusHistoryTransaction[] = [];
+    const freshSignatures = new Set<string>();
+    const headCursors = new Set<string>();
+    let headBefore: string | undefined;
+    let headPages = 0;
+    let headRows = 0;
+    let bridged = false;
+    while (totalPagesFetched + headPages < maxPages) {
+      if (options.signal?.aborted) { stop = "CANCELLED"; headRefreshBlocked = true; break; }
+      const params = new URLSearchParams({ limit: String(pageSize), tokenAccounts: "balanceChanged" });
+      if (headBefore) params.set("before", headBefore);
+      let result: HeliusHistoryPage;
+      try {
+        result = await heliusGet<HeliusHistoryPage>(`/v1/wallet/${encodeURIComponent(address)}/history`, params, options.signal);
+        if (!Array.isArray(result?.data)) throw new HeliusError("PROVIDER_ERROR", "Helius history response is missing transaction data.");
+      } catch (error) {
+        failedTransactionFetches++;
+        stop = options.signal?.aborted ? "CANCELLED" : error instanceof HeliusError && error.kind === "RATE_LIMITED"
+          ? "PROVIDER_RATE_LIMITED" : "PROVIDER_ERROR";
+        headRefreshBlocked = true;
+        break;
+      }
+      headPages++;
+      headRows += result.data!.length;
+      for (const transaction of result.data!) {
+        if (transaction?.signature === anchor) { bridged = true; break; }
+        if (!transaction || typeof transaction.signature !== "string" || !transaction.signature.trim()
+          || typeof transaction.timestamp !== "number" || !Number.isFinite(transaction.timestamp)) {
+          missingTransactionData++;
+          continue;
+        }
+        if (freshSignatures.has(transaction.signature)) continue;
+        freshSignatures.add(transaction.signature);
+        if (signatures.has(transaction.signature)) continue;
+        if ((start !== null && transaction.timestamp < start) || (end !== null && transaction.timestamp > end)) continue;
+        fresh.push(transaction);
+      }
+      if (bridged) break;
+      if (fresh.length + transactions.length >= maxTransactions) {
+        stop = "MAX_TRANSACTIONS"; headRefreshBlocked = true; break;
+      }
+      if (typeof result.pagination?.hasMore !== "boolean") {
+        stop = "INVALID_PAGINATION"; headRefreshBlocked = true; break;
+      }
+      if (!result.pagination.hasMore || result.data!.length === 0) {
+        stop = "MISSING_TRANSACTION_DATA"; headRefreshBlocked = true; break;
+      }
+      const next = result.pagination.nextCursor;
+      if (typeof next !== "string" || !next.trim() || headCursors.has(next)) {
+        stop = "CURSOR_STALLED"; headRefreshBlocked = true; break;
+      }
+      headCursors.add(next);
+      headBefore = next;
+    }
+    totalPagesFetched += headPages;
+    totalTransactionsFetched += headRows;
+    if (!headRefreshBlocked && bridged && fresh.length + transactions.length <= maxTransactions) {
+      transactions.unshift(...fresh);
+      for (const transaction of fresh) {
+        signatures.add(transaction.signature);
+        oldest = oldest === null ? transaction.timestamp : Math.min(oldest, transaction.timestamp!);
+        newest = newest === null ? transaction.timestamp : Math.max(newest, transaction.timestamp!);
+      }
+      await checkpoint();
+    } else if (!headRefreshBlocked) {
+      stop = fresh.length + transactions.length > maxTransactions ? "MAX_TRANSACTIONS" : "MAX_PAGES";
+      headRefreshBlocked = true;
+    }
+  }
+
+  while (!headRefreshBlocked && totalPagesFetched < maxPages) {
+    if (options.signal?.aborted) { stop = "CANCELLED"; break; }
+    if (transactions.length >= maxTransactions) { stop = "MAX_TRANSACTIONS"; break; }
+    const limit = Math.min(pageSize, maxTransactions - transactions.length);
     const params = new URLSearchParams({
       limit: String(limit),
       tokenAccounts: "balanceChanged",
     });
     if (before) params.set("before", before);
 
-    const result = await heliusGet<HeliusHistoryPage>(
-      `/v1/wallet/${encodeURIComponent(address)}/history`,
-      params,
-    );
-
-    if (!Array.isArray(result.data)) {
-      throw new HeliusError("PROVIDER_ERROR", "Helius history response is missing transaction data.");
+    let result: HeliusHistoryPage;
+    try {
+      result = await heliusGet<HeliusHistoryPage>(`/v1/wallet/${encodeURIComponent(address)}/history`, params, options.signal);
+      if (!Array.isArray(result?.data)) {
+        throw new HeliusError("PROVIDER_ERROR", "Helius history response is missing transaction data.");
+      }
+    } catch (error) {
+      if (options.signal?.aborted) { stop = "CANCELLED"; break; }
+      if (transactions.length === 0) throw error;
+      failedTransactionFetches++;
+      stop = error instanceof HeliusError && error.kind === "RATE_LIMITED"
+        ? "PROVIDER_RATE_LIMITED" : "PROVIDER_ERROR";
+      break;
+    }
+    const page = result.data!;
+    totalPagesFetched++;
+    totalTransactionsFetched += page.length;
+    const hasMore = result.pagination?.hasMore;
+    let discardedInWindow = false;
+    let allBeforeWindow = start !== null && page.length > 0;
+    for (const transaction of page) {
+      const timestamp = transaction?.timestamp;
+      const dated = typeof timestamp === "number" && Number.isFinite(timestamp);
+      if (!dated || start === null || timestamp >= start) allBeforeWindow = false;
+      if (!transaction || typeof transaction.signature !== "string" || !transaction.signature.trim()) {
+        missingTransactionData++;
+        continue;
+      }
+      if (signatures.has(transaction.signature)) {
+        duplicateTransactions++;
+        continue;
+      }
+      if (!dated) {
+        missingTransactionData++;
+        if (start !== null || end !== null) continue;
+      } else if ((start !== null && timestamp < start) || (end !== null && timestamp > end)) continue;
+      if (transactions.length >= maxTransactions) {
+        discardedInWindow = true;
+        continue;
+      }
+      signatures.add(transaction.signature);
+      transactions.push(transaction);
+      if (dated) {
+        oldest = oldest === null ? timestamp : Math.min(oldest, timestamp);
+        newest = newest === null ? timestamp : Math.max(newest, timestamp);
+      }
     }
 
-    transactions.push(...result.data.slice(0, limit));
-
-    if (!result.pagination?.hasMore) {
-      return { transactions, historyComplete: true };
+    if (typeof hasMore !== "boolean") {
+      stop = "INVALID_PAGINATION";
+      break;
     }
-
-    const nextCursor = result.pagination.nextCursor;
-    if (!nextCursor || nextCursor === before || result.data.length === 0) {
-      throw new HeliusError("PROVIDER_ERROR", "Helius history pagination did not advance.");
+    if (page.length === 0 && (hasMore || before !== undefined)) {
+      stop = "EMPTY_PAGE";
+      break;
     }
-    before = nextCursor;
+    if (discardedInWindow) {
+      stop = "MAX_TRANSACTIONS";
+      break;
+    }
+    if (!hasMore || allBeforeWindow) {
+      paginationComplete = missingTransactionData === 0;
+      stop = paginationComplete ? (!hasMore ? "PROVIDER_EXHAUSTED" : "WINDOW_START_REACHED") : "MISSING_TRANSACTION_DATA";
+      break;
+    }
+    if (transactions.length >= maxTransactions) {
+      stop = "MAX_TRANSACTIONS";
+      if (!discardedInWindow && typeof result.pagination?.nextCursor === "string") {
+        before = result.pagination.nextCursor;
+      }
+      break;
+    }
+    const next = result.pagination?.nextCursor;
+    if (typeof next !== "string" || !next.trim() || cursors.has(next)) {
+      stop = "CURSOR_STALLED";
+      break;
+    }
+    cursors.add(next);
+    before = next;
+    await checkpoint();
   }
 
-  return { transactions, historyComplete: false };
+  if (paginationComplete) await clearHistoryCheckpoint(address, start, end);
+  else await checkpoint();
+  const sorted = [...transactions].sort((a, b) => (a.timestamp ?? Infinity) - (b.timestamp ?? Infinity)
+    || (a.slot ?? Infinity) - (b.slot ?? Infinity) || a.signature.localeCompare(b.signature));
+  // A larger saved checkpoint can serve a smaller audit window, but never let
+  // its retained row count silently override the caller's requested cap.
+  const selected = sorted.length > maxTransactions ? sorted.slice(-maxTransactions) : sorted;
+  const selectedFromLargerCheckpoint = selected.length < sorted.length;
+  if (selectedFromLargerCheckpoint) stop = "MAX_TRANSACTIONS";
+  const datedSelected = selected.flatMap(item => typeof item.timestamp === "number" && Number.isFinite(item.timestamp)
+    ? [item.timestamp] : []);
+  return {
+    transactions: selected,
+    historyLimit: maxTransactions,
+    historyComplete: !selectedFromLargerCheckpoint && paginationComplete && stop === "PROVIDER_EXHAUSTED" && start === null && end === null,
+    historyPagination: {
+      totalSignaturesAvailable: stop === "PROVIDER_EXHAUSTED" ? signatures.size : null,
+      totalTransactionsFetched, totalPagesFetched, paginationComplete, paginationStopReason: stop,
+      oldestTransactionTimestamp: datedSelected.length ? Math.min(...datedSelected) : oldest,
+      newestTransactionTimestamp: datedSelected.length ? Math.max(...datedSelected) : newest,
+      duplicateTransactions,
+      failedTransactionFetches, historyWindowStart: start, historyWindowEnd: end, missingTransactionData,
+      nextCursor: paginationComplete || selectedFromLargerCheckpoint ? null : before ?? null,
+      isTruncated: stop === "MAX_TRANSACTIONS" || stop === "MAX_PAGES",
+      hasGaps: paginationComplete ? false : missingTransactionData > 0 || failedTransactionFetches > 0
+        || ["EMPTY_PAGE", "INVALID_PAGINATION", "CURSOR_STALLED", "MISSING_TRANSACTION_DATA"].includes(stop) ? true : null,
+      fetchStatus: stop === "CANCELLED" ? "cancelled" : paginationComplete ? "complete" : "partial",
+    },
+  };
 }
 
 export async function fetchHeliusWalletData(
   address: string,
-  maxTransactions = MAX_TRANSACTIONS,
+  maxTransactions?: number,
+  options: { signal?: AbortSignal } = {},
 ): Promise<HeliusWalletData> {
-  const safeLimit = Math.max(1, Math.min(Math.trunc(maxTransactions), MAX_TRANSACTIONS));
-  const history = await fetchTransactionHistory(address, safeLimit);
+  const history = await fetchTransactionHistory(address, maxTransactions, options);
+  if (options.signal?.aborted) throw new HeliusError("PROVIDER_ERROR", "History fetch was cancelled.");
 
   // Most active wallets are already unambiguously above the threshold in the
   // history response. Keep their balance load concurrent with parsed
@@ -541,11 +823,11 @@ export async function fetchHeliusWalletData(
   let parsedEnrichments: Map<string, HeliusParsedEnrichment>;
   if (preliminaryQualifyingSwaps >= LOW_ACTIVITY_BALANCE_SKIP_THRESHOLD) {
     [parsedEnrichments, balances] = await Promise.all([
-      fetchParsedTransactionEnrichments(history.transactions, address),
-      fetchAllBalances(address),
+      fetchParsedTransactionEnrichments(history.transactions, address, options.signal),
+      fetchAllBalances(address, options.signal),
     ]);
   } else {
-    parsedEnrichments = await fetchParsedTransactionEnrichments(history.transactions, address);
+    parsedEnrichments = await fetchParsedTransactionEnrichments(history.transactions, address, options.signal);
   }
   const transactions = history.transactions.map((transaction) => {
     const enrichment = parsedEnrichments.get(transaction.signature);
@@ -562,6 +844,10 @@ export async function fetchHeliusWalletData(
       source: enrichment?.source ?? transaction.source,
       programIds: enrichment?.programIds ?? transaction.programIds,
       solWsolNormalization: enrichment?.solWsolNormalization ?? transaction.solWsolNormalization,
+      tokenTransfers: enrichment?.tokenTransfers ?? transaction.tokenTransfers,
+      transferInstructions: enrichment?.transferInstructions ?? transaction.transferInstructions,
+      preTokenBalances: enrichment?.preTokenBalances ?? transaction.preTokenBalances,
+      postTokenBalances: enrichment?.postTokenBalances ?? transaction.postTokenBalances,
     };
   });
 
@@ -571,17 +857,18 @@ export async function fetchHeliusWalletData(
   // balances cannot change any outcome, so the (heavily paginated) balance
   // request is skipped.
   const qualifyingSwapCount = countQualifyingSwaps(transactions);
+  if (options.signal?.aborted) throw new HeliusError("PROVIDER_ERROR", "History fetch was cancelled.");
   if (qualifyingSwapCount < LOW_ACTIVITY_BALANCE_SKIP_THRESHOLD) {
     return {
+      ...history,
       balances: [],
       transactions,
-      historyComplete: history.historyComplete,
       balancesSkippedForLowActivity: true,
     };
   }
   return {
-    balances: balances ?? await fetchAllBalances(address),
+    ...history,
+    balances: balances ?? await fetchAllBalances(address, options.signal),
     transactions,
-    historyComplete: history.historyComplete,
   };
 }

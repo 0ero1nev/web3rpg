@@ -117,6 +117,7 @@ export async function POST(request: Request) {
         void (async () => {
           try {
             const profile = await buildWalletProfile(address, {
+              signal: request.signal,
               onProgress: (stage) => send({ type: "progress", stage } satisfies WalletAnalysisProgressEvent),
               onEvent: (message) => send({ type: "analysis_event", message } satisfies WalletAnalysisFeedEvent),
             });
@@ -145,12 +146,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    const profile = await buildWalletProfile(address);
+    const profile = await buildWalletProfile(address, { signal: request.signal });
     if (!profile.dataQuality.historyComplete) {
       return NextResponse.json<WalletAnalysisErrorResponse>(
         {
           code: "PARTIAL_HISTORY",
-          message: `History reached the configured limit of ${profile.analyzedTransactionCount} transactions.`,
+          message: "交易历史不完整，指标仅覆盖已读取的记录。",
           profile,
         },
         { status: 206, headers: { ...analysisCorsHeaders(origin), "Cache-Control": "no-store" } },

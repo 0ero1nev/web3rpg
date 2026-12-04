@@ -1,0 +1,12 @@
+[
+  {"document_id":"personas","category":"persona","path":"knowledge/personas.md","source":"lib/persona/personaScoring.ts; data/personaDefinitions.ts"},
+  {"document_id":"trading-methodology","category":"trading_methodology","path":"knowledge/trading-methodology.md","source":"lib/analysis/tradingProfile.ts; lib/analysis/fifoCostLedger.ts"},
+  {"document_id":"solana-blockchain","category":"blockchain","path":"knowledge/blockchain.md","source":"Solana, Jupiter, and Raydium official documentation (links in document)"},
+  {"document_id":"analyzer-history","category":"project","path":"docs/M3_HISTORY_FIFO.md","source":"docs/M3_HISTORY_FIFO.md"},
+  {"document_id":"inventory-provenance","category":"project","path":"docs/M4_2_INVENTORY_PROVENANCE.md","source":"docs/M4_2_INVENTORY_PROVENANCE.md"},
+  {"document_id":"data-quality","category":"project","path":"docs/M4_COST_DIAGNOSTICS.md","source":"docs/M4_COST_DIAGNOSTICS.md"},
+  {"document_id":"trading-field-map","category":"project","path":"docs/TRADING_PROFILE_FIELD_MAP.md","source":"docs/TRADING_PROFILE_FIELD_MAP.md"},
+  {"document_id":"agent-architecture","category":"project","path":"docs/M5_2_UNIFIED_CHAT_REPORT.md","source":"docs/M5_2_UNIFIED_CHAT_REPORT.md"},
+  {"document_id":"tool-registry-api","category":"project","path":"agent-service/README.md","source":"agent-service/README.md"},
+  {"document_id":"chat-api","category":"project","path":"docs/AI_CHAT_V1.md","source":"docs/AI_CHAT_V1.md"}
+]

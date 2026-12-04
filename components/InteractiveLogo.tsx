@@ -5,11 +5,11 @@ import { useState } from "react";
 type LogoRow = "onchain" | "persona";
 type HoveredLetter = { row: LogoRow; index: number } | null;
 
-const ONCHAIN = "ONCHAIN".split("");
-const PERSONA = "PERSONA!".split("");
+const ONCHAIN = "链上".split("");
+const PERSONA = "人格！".split("");
 const ROTATIONS = [-1.3, 0.8, -0.6, 1.15, -0.9, 0.55, -0.4, 1.25];
-const ONCHAIN_ARCH = [8, 2, -3, -6, -4, 0, 6];
-const PERSONA_ARCH = [9, 3, -3, -7, -6, -1, 5, 11];
+const ONCHAIN_ARCH = [3, -2];
+const PERSONA_ARCH = [4, -2, 2];
 
 function pullFor(hovered: HoveredLetter, row: LogoRow, index: number) {
   if (!hovered || hovered.row !== row) return 0;
@@ -54,7 +54,7 @@ export function InteractiveLogo() {
   const [showOrbitPath, setShowOrbitPath] = useState(false);
 
   return <div className={`interactive-logo ${showHitAreas ? "show-hit-areas" : ""} ${showOrbitPath ? "show-orbit-path" : ""}`} onPointerLeave={() => setHovered(null)}>
-    <span className="sr-only">ONCHAIN PERSONA!</span>
+    <span className="sr-only">链上人格！</span>
     <OrbitLayer layer="back" />
     <div className="logo-letter-stack">
       <LetterRow row="onchain" letters={ONCHAIN} arch={ONCHAIN_ARCH} hovered={hovered} setHovered={setHovered} />
@@ -65,7 +65,7 @@ export function InteractiveLogo() {
     <div className="logo-sparkle sparkle-one" aria-hidden="true">✦</div>
     <div className="logo-sparkle sparkle-two" aria-hidden="true">✦</div>
     <div className="logo-sparkle sparkle-three" aria-hidden="true">✦</div>
-    <button className="logo-debug-toggle" type="button" aria-pressed={showHitAreas} onClick={() => setShowHitAreas((value) => !value)}><span aria-hidden="true">{showHitAreas ? "■" : "□"}</span> SHOW LOGO HIT AREAS</button>
-    <button className="orbit-debug-toggle" type="button" aria-pressed={showOrbitPath} onClick={() => setShowOrbitPath((value) => !value)}><span aria-hidden="true">{showOrbitPath ? "■" : "□"}</span> SHOW ORBIT PATH</button>
+    <button className="logo-debug-toggle" type="button" aria-pressed={showHitAreas} onClick={() => setShowHitAreas((value) => !value)}><span aria-hidden="true">{showHitAreas ? "■" : "□"}</span> 显示标志交互区域</button>
+    <button className="orbit-debug-toggle" type="button" aria-pressed={showOrbitPath} onClick={() => setShowOrbitPath((value) => !value)}><span aria-hidden="true">{showOrbitPath ? "■" : "□"}</span> 显示轨道路径</button>
   </div>;
 }

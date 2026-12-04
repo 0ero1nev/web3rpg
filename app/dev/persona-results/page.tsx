@@ -47,8 +47,7 @@ export default function PersonaResultsPage() {
         body: JSON.stringify({ address }),
       });
       const payload = await response.json() as { message?: string; personaResult?: PersonaResult; profile?: { personaResult?: PersonaResult } };
-      // 206 carries a complete analysis over a capped 1,000-transaction window —
-      // a successful partial-history result, not an error.
+      // 206 carries a successful analysis of the observed partial history.
       if (!response.ok && response.status !== 206) {
         setLoaded({ status: "ERROR", message: payload.message ?? `HTTP ${response.status}` });
         return;
@@ -93,7 +92,7 @@ export default function PersonaResultsPage() {
       {loaded.status === "DONE" && <>
         <p className={styles.intro}>
           {loaded.address} → {loaded.result.kind}
-          {loaded.partialHistory ? " · PARTIAL HISTORY (1,000-tx cap — metrics cover the analyzed window only)" : ""}
+          {loaded.partialHistory ? " · 交易历史不完整，仅覆盖已读取的记录" : ""}
         </p>
         <PersonaResultView
           result={loaded.result}

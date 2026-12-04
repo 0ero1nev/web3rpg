@@ -1,0 +1,122 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "6c4520dac75929ac4e0a9e56e45ffa9634022113d3a723b8a26611bf5d99e83f",
+  "generated_at_utc": "2026-12-04T11:21:45.903497+00:00",
+  "wallet_reference": "<evaluation-wallet>",
+  "case_count": 40,
+  "groups": {
+    "persona": 6,
+    "trading_methodology": 6,
+    "solana": 5,
+    "project": 5,
+    "wallet": 5,
+    "combined": 5,
+    "token_price": 4,
+    "unrelated": 4
+  },
+  "sequential_market_probe": {
+    "scope": "real model + existing LangGraph + configured local Analyzer, Chroma, and market clients",
+    "attempted": 1,
+    "completed": 1,
+    "cases": [
+      {
+        "id": "sequential_market_probe",
+        "status": "completed",
+        "latency_ms": 25284,
+        "selected_tools": [
+          "get_token_info",
+          "get_token_price"
+        ],
+        "answer": "**结果（来自实时工具）**\n\n- `get_token_info` 确认存在匹配的 Solana 交易对：代币为 **Wrapped SOL**，符号 **SOL**，mint 为 `So11111111111111111111111111111111111111112`，主交易对在 Orca，流动性约 1,736.96 万美元。\n- 随后使用该返回的 `tokenAddress` 调用 `get_token_price`：当前报价 **67.071 USD**（同一 Orca 交易对，观测时间 2026-12-04T11:22:07Z）。\n\n说明：这只是单次实时快照，不含历史价格，无法据此判断涨跌趋势。你提供的钱包 `1111…1112` 属于系统程序地址，与本次价格查询无关，未做钱包分析。",
+        "model_responses": [
+          {
+            "response_id": "38c946e2-922e-4de7-98b9-ff0d17f2434a",
+            "usage": {
+              "input_tokens": 1506,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1559
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "243b4435-9887-4249-ad76-fd0650c2509e",
+            "usage": {
+              "input_tokens": 1688,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1536
+              },
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1741
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "b77854f2-5773-4cba-be1a-bc9d9af6d909",
+            "usage": {
+              "input_tokens": 1868,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1664
+              },
+              "output_tokens": 178,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 2046
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_DGf2ZwMFNkGaoiLAbSrE4172",
+              "name": "get_token_info",
+              "arguments": {
+                "token_address": "So11111111111111111111111111111111111111112"
+              },
+              "status": "completed",
+              "available": true,
+              "token_address": "So11111111111111111111111111111111111111112",
+              "symbol": "SOL",
+              "token_name": "Wrapped SOL"
+            },
+            {
+              "call_id": "call_00_hqEigo8ONXGoMhEgMyx61558",
+              "name": "get_token_price",
+              "arguments": {
+                "token_address": "So11111111111111111111111111111111111111112"
+              },
+              "status": "completed",
+              "available": true,
+              "provider": "DEX Screener",
+              "price_usd": 67.071,
+              "observed_at": "2026-12-04T11:22:07.428727+00:00",
+              "pair_address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+              "dex_id": "orca",
+              "liquidity_usd": 17369564.35
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      }
+    ]
+  }
+}

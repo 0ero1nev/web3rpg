@@ -6,30 +6,43 @@ from fastapi import FastAPI
 
 from app.api.routes.chat import router as chat_router
 from app.api.routes.health import router as health_router
+from app.api.routes.research import router as research_router
+from app.api.routes.conversations import router as conversations_router
 from app.clients.analyzer_client import AnalyzerClient
 from app.clients.openai_client import OpenAIWalletReasoningModel
 from app.core.config import get_settings
+from app.core.chat_history import ChatHistoryStore
 from app.core.logging import configure_logging
 from app.graph.workflow import build_workflow
+from app.graph.wallet_research import build_wallet_research_workflow
+from app.tools.market_data import DexScreenerClient
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
     configure_logging(settings.log_level)
-    analyzer = AnalyzerClient(settings)
     model = OpenAIWalletReasoningModel(settings)
+    analyzer = AnalyzerClient(settings)
+    market = DexScreenerClient()
     app.state.settings = settings
     app.state.analyzer = analyzer
+    app.state.chat_history = ChatHistoryStore(settings.chat_db_path)
     app.state.workflow = build_workflow(
         model=model,
         analyzer=analyzer,
         settings=settings,
+        market=market,
+    )
+    app.state.research_workflow = build_wallet_research_workflow(
+        analyzer=analyzer, market=market, settings=settings,
     )
     try:
         yield
     finally:
         await analyzer.aclose()
+        await market.aclose()
+        await model.aclose()
 
 
 def create_app() -> FastAPI:
@@ -40,6 +53,8 @@ def create_app() -> FastAPI:
     )
     application.include_router(health_router)
     application.include_router(chat_router)
+    application.include_router(research_router)
+    application.include_router(conversations_router)
     return application
 
 

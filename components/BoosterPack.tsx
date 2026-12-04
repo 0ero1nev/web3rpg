@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CardBackArtwork } from "@/components/CardBackArtwork";
 import { PersonaCard } from "@/components/PersonaCard";
+import { personaText } from "@/lib/persona/zhDisplay";
 import type { PersonaCardData } from "@/types/persona";
 
 export type CardRevealState =
@@ -407,7 +408,7 @@ export function BoosterPack({ entering, wallet, experience, card, onTearStart, o
                 className="pack-pull-card"
                 role={card && experience === "CARD_REVEALED" ? "button" : "img"}
                 tabIndex={card && experience === "CARD_REVEALED" && resultEnabled ? 0 : -1}
-                aria-label={!card ? "Card back inside the opened pack" : experience === "CARD_REVEALED" ? `View ${card.name} Persona` : `${card.name} card revealing automatically`}
+                aria-label={!card ? "已打开卡包中的卡背" : experience === "CARD_REVEALED" ? `查看${personaText(card.name)}人格` : `正在翻开${personaText(card.name)}的卡片`}
                 onClick={() => experience === "CARD_REVEALED" && resultEnabled && onViewPersona()}
                 onKeyDown={(event) => { if ((event.key === "Enter" || event.key === " ") && experience === "CARD_REVEALED" && resultEnabled) onViewPersona(); }}
               >
@@ -458,37 +459,37 @@ export function BoosterPack({ entering, wallet, experience, card, onTearStart, o
 
             {stripReleased && <div className="pack-snap-details" aria-hidden="true"><i>✦</i><i>✦</i><i>◆</i></div>}
 
-            <div className="pack-interaction-layer" onPointerMove={moveLight} onPointerLeave={resetLight} aria-label={`Sealed Onchain Persona wallet edition pack for ${shortPackWallet(wallet)}`} />
-            {!cardState && <button className="pack-tear-hit" type="button" aria-label="Grab and tear the pack from right to left" onPointerEnter={() => setTearHover(true)} onPointerLeave={() => !dragging && setTearHover(false)} onPointerDown={startTear} onPointerMove={moveTear} onPointerUp={releaseTear} onPointerCancel={releaseTear} />}
+            <div className="pack-interaction-layer" onPointerMove={moveLight} onPointerLeave={resetLight} aria-label={`${shortPackWallet(wallet)} 的链上人格卡包`} />
+            {!cardState && <button className="pack-tear-hit" type="button" aria-label="按住卡包封口，从右向左撕开" onPointerEnter={() => setTearHover(true)} onPointerLeave={() => !dragging && setTearHover(false)} onPointerDown={startTear} onPointerMove={moveTear} onPointerUp={releaseTear} onPointerCancel={releaseTear} />}
           </div>
-          {!entering && !dragging && tearProgress === 0 && <div className="pack-ready-instruction"><i aria-hidden="true" /><span>TEAR HERE</span></div>}
+          {!entering && !dragging && tearProgress === 0 && <div className="pack-ready-instruction"><i aria-hidden="true" /><span>从这里撕开</span></div>}
         </div>
       </div>
-      {experience === "CARD_REVEALED" && <button className="pack-view-persona" type="button" disabled={!resultEnabled} onClick={onViewPersona}>VIEW YOUR PERSONA</button>}
+      {experience === "CARD_REVEALED" && <button className="pack-view-persona" type="button" disabled={!resultEnabled} onClick={onViewPersona}>查看我的链上人格</button>}
       {CARD_STATES.includes(experience as CardRevealState) && <div className="pack-reveal-backdrop" aria-hidden="true" />}
     </div>
 
-    <aside className="pack-material-controls" aria-label="Pack material developer controls">
-      <strong>PACK MATERIAL</strong>
+    <aside className="pack-material-controls" aria-label="卡包材质调试">
+      <strong>卡包材质</strong>
       <div className="pack-layer-toggles">
-        {(["base", "wrinkles", "specular", "shine", "shadow", "text"] as const).map((layer) => <button type="button" className={layers[layer] ? "active" : ""} onClick={() => toggleLayer(layer)} key={layer}>[{layer === "shine" ? "DYNAMIC SHINE" : layer === "text" ? "DYNAMIC TEXT" : layer.toUpperCase()}]</button>)}
+        {(["base", "wrinkles", "specular", "shine", "shadow", "text"] as const).map((layer) => <button type="button" className={layers[layer] ? "active" : ""} onClick={() => toggleLayer(layer)} key={layer}>[{layer === "shine" ? "动态高光" : layer === "text" ? "动态文字" : personaText(layer.toUpperCase())}]</button>)}
       </div>
-      <label>LIGHT X<input type="range" min="0" max="100" value={lightX} onChange={(event) => setLightX(Number(event.target.value))} /></label>
-      <label>LIGHT Y<input type="range" min="0" max="100" value={lightY} onChange={(event) => setLightY(Number(event.target.value))} /></label>
-      <label>SPECULAR<input type="range" min="0" max="100" value={specularStrength} onChange={(event) => setSpecularStrength(Number(event.target.value))} /></label>
-      <label>WRINKLES<input type="range" min="0" max="100" value={wrinkleStrength} onChange={(event) => setWrinkleStrength(Number(event.target.value))} /></label>
-      <label>TILT<input type="range" min="0" max="100" value={tiltStrength} onChange={(event) => setTiltStrength(Number(event.target.value))} /></label>
+      <label>灯光横向<input type="range" min="0" max="100" value={lightX} onChange={(event) => setLightX(Number(event.target.value))} /></label>
+      <label>灯光纵向<input type="range" min="0" max="100" value={lightY} onChange={(event) => setLightY(Number(event.target.value))} /></label>
+      <label>反光<input type="range" min="0" max="100" value={specularStrength} onChange={(event) => setSpecularStrength(Number(event.target.value))} /></label>
+      <label>褶皱<input type="range" min="0" max="100" value={wrinkleStrength} onChange={(event) => setWrinkleStrength(Number(event.target.value))} /></label>
+      <label>倾斜<input type="range" min="0" max="100" value={tiltStrength} onChange={(event) => setTiltStrength(Number(event.target.value))} /></label>
       <hr />
-      <label>TEAR PROGRESS<input type="range" min="0" max="1" step=".01" value={tearProgress} onChange={(event) => { snapping.current = false; setStripReleased(false); setProgress(Number(event.target.value)); }} /></label>
-      <label>SEPARATION<input type="range" min="0" max="100" value={tearSeparation} onChange={(event) => setTearSeparation(Number(event.target.value))} /></label>
+      <label>撕开进度<input type="range" min="0" max="1" step=".01" value={tearProgress} onChange={(event) => { snapping.current = false; setStripReleased(false); setProgress(Number(event.target.value)); }} /></label>
+      <label>分离距离<input type="range" min="0" max="100" value={tearSeparation} onChange={(event) => setTearSeparation(Number(event.target.value))} /></label>
       <div className="pack-layer-toggles tear-debug-buttons">
-        <button type="button" className={showTearPath ? "active" : ""} onClick={() => setShowTearPath((value) => !value)}>[TEAR PATH]</button>
-        <button type="button" className={showTearFront ? "active" : ""} onClick={() => setShowTearFront((value) => !value)}>[TEAR FRONT]</button>
-        <button type="button" className={freezeTear ? "active" : ""} onClick={() => setFreezeTear((value) => !value)}>[FREEZE TEAR]</button>
+        <button type="button" className={showTearPath ? "active" : ""} onClick={() => setShowTearPath((value) => !value)}>撕开路径</button>
+        <button type="button" className={showTearFront ? "active" : ""} onClick={() => setShowTearFront((value) => !value)}>撕开前沿</button>
+        <button type="button" className={freezeTear ? "active" : ""} onClick={() => setFreezeTear((value) => !value)}>暂停撕开</button>
         <button type="button" className={showHitArea ? "active" : ""} onClick={() => setShowHitArea((value) => !value)}>[HIT AREA]</button>
-        <button type="button" onClick={resetTear}>[RESET TEAR]</button>
-        <button type="button" onClick={() => { if (experience === "PACK_READY") onTearStart(); completeTear(); }}>[AUTO TEAR]</button>
-        <button type="button" className={tearSlow ? "active" : ""} onClick={() => setTearSlow((value) => !value)}>[SLOW .25×]</button>
+        <button type="button" onClick={resetTear}>重置卡包</button>
+        <button type="button" onClick={() => { if (experience === "PACK_READY") onTearStart(); completeTear(); }}>自动撕开</button>
+        <button type="button" className={tearSlow ? "active" : ""} onClick={() => setTearSlow((value) => !value)}>慢速 .25×</button>
       </div>
     </aside>
   </>;

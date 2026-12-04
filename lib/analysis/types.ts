@@ -1,4 +1,5 @@
 import type { PositionPerformanceSummary } from "./positionPerformance";
+import type { TradingProfiles } from "./tradingProfileTypes";
 import type { TradeSequenceAnalysis } from "./tradeSequences";
 import type { PriceCoverageValidation } from "./priceCoverageValidation";
 import type { SwapValuation, SwapValuationSummary } from "./valuationTypes";
@@ -11,6 +12,35 @@ import type {
 import type { PersonaOutcome, PersonaRanking } from "../persona/personaTypes";
 import type { PersonaResult } from "../persona/personaResult";
 import type { SolWsolNormalization } from "../solana/solWsolFlows";
+import type { HistoryPaginationDiagnostics } from "../solana/historyPagination";
+import type { LedgerDiagnostics } from "./fifoCostLedger";
+import type { HeliusParsedInstruction, HeliusTokenBalanceEvidence } from "../solana/helius";
+import type { SolWsolTokenTransfer } from "../solana/solWsolFlows";
+import type { InventoryProvenance, OpeningInventory, TransferEvent } from "./inventoryProvenance";
+
+export type AnalysisDataFlow = {
+  fetchedTransactions: number;
+  deduplicatedTransactions: number;
+  normalizedTransactions: number;
+  normalizedEvents: number;
+  swapEvents: number;
+  analyzedEvents: number;
+  ledgerEvents: number;
+  buyEvents: number;
+  sellEvents: number;
+  transferEvents: number;
+  unclassifiedEvents: number;
+  qualifyingSwapEvents: number;
+  filtered: {
+    invalidOrUndatedTransactions: number;
+    nonSwapTransactions: number;
+    swapsWithoutNonQuoteEvents: number;
+  };
+  ordering: {
+    sameTimestampDifferentSlotPairs: number;
+    slotSignatureInversions: number;
+  };
+};
 
 export type NormalizedTransactionType = "SWAP" | "TRANSFER" | "OTHER";
 
@@ -37,6 +67,12 @@ export type NormalizedTransaction = {
   tokenChanges: NormalizedTokenChange[];
   valuation?: SwapValuation;
   solWsolNormalization?: SolWsolNormalization;
+  slot?: number;
+  ambiguousTokenMints?: string[];
+  tokenTransfers?: SolWsolTokenTransfer[];
+  transferInstructions?: HeliusParsedInstruction[];
+  preTokenBalances?: HeliusTokenBalanceEvidence[];
+  postTokenBalances?: HeliusTokenBalanceEvidence[];
 };
 
 export type TokenHolding = {
@@ -48,6 +84,35 @@ export type TokenHolding = {
 
 export type WalletProfile = {
   address: string;
+  transfer_events?: TransferEvent[];
+  inventory_provenance?: InventoryProvenance[];
+  opening_inventory?: OpeningInventory[];
+  ledger_diagnostics?: LedgerDiagnostics;
+  history_diagnostics?: {
+    total_transactions: number;
+    pages_fetched: number;
+    earliest_timestamp: number | null;
+    latest_timestamp: number | null;
+    is_complete: boolean;
+    is_truncated: boolean;
+    has_gaps: boolean | null;
+    fetch_status: "complete" | "partial" | "cancelled";
+    termination?: "source_exhausted" | "truncated" | "window_start" | "cancelled" | "error";
+  };
+  analysis_diagnostics?: HistoryPaginationDiagnostics & {
+    dataFlow?: AnalysisDataFlow;
+    historyLimit: number;
+    historyComplete: boolean;
+    stages: {
+      fetched: number;
+      normalized: number;
+      classifiedSwap: number;
+      qualifyingSwap: number;
+      valuedSwap: number;
+    };
+    failureReasons: Record<string, number>;
+  };
+  tradingProfiles?: TradingProfiles;
   walletValueUsd?: number;
   transactionCount: number;
   analyzedTransactionCount: number;

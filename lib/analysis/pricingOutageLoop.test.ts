@@ -140,3 +140,25 @@ test("same-wallet in-flight requests share one cold build", async () => {
   assert.equal(builds, 1);
   assert.equal(left, right);
 });
+
+test("one cancelled requester does not abort another wallet analysis subscriber", async () => {
+  const address = `abort-isolation-${Date.now()}-${Math.random()}`;
+  const controller = new AbortController();
+  const result = profile({ kind: "INCONCLUSIVE", reason: "NO_STRONG_MATCH", qualifyingSwaps: 444 }, "PARTIAL", 250);
+  let builds = 0;
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const build = async (signal: AbortSignal) => {
+    builds++;
+    await gate;
+    assert.equal(signal.aborted, false);
+    return result;
+  };
+  const cancelled = resolveWalletProfileWithCache(address, build, {}, controller.signal);
+  const continued = resolveWalletProfileWithCache(address, build);
+  controller.abort();
+  await assert.rejects(cancelled, /cancelled/);
+  release();
+  assert.equal(await continued, result);
+  assert.equal(builds, 1);
+});

@@ -1,5 +1,7 @@
 "use client";
 
+import { storyText } from "@/lib/persona/zhDisplay";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./NewtonStoryReport.css";
 
@@ -28,9 +30,9 @@ type NewtonStoryReportProps = {
 
 function shareText(story: PersonaStoryReportData, personaName: string, shareTagline: string): string {
   return [
-    `I trade like ${personaName} — ${Math.round(story.match)}% match.`,
+    `我的交易像${personaName}，匹配度 ${Math.round(story.match)}%。`,
     shareTagline,
-    "ONCHAIN PERSONA",
+    "链上人格",
   ].join("\n");
 }
 
@@ -133,7 +135,7 @@ export function NewtonStoryReport({
     const text = shareText(story, personaName, shareTagline);
     if (navigator.share) {
       try {
-        await navigator.share({ title: "My Onchain Persona", text });
+        await navigator.share({ title: "我的链上人格", text });
         setShareStatus("SHARED");
         return;
       } catch (error) {
@@ -167,10 +169,10 @@ export function NewtonStoryReport({
   >
     <div className="newton-story__motif" aria-hidden="true" />
     <header className="newton-story__topline">
-      <span>ONCHAIN PERSONA</span>
-      <span aria-label={`Story screen ${index + 1} of ${screens.length}`}>{index + 1} / {screens.length}</span>
+      <span>链上人格</span>
+      <span aria-label={`故事第 ${index + 1} 页，共 ${screens.length} 页`}>{index + 1} / {screens.length}</span>
       {onExit
-        ? <button type="button" onClick={onExit} aria-label="Back to Persona card">BACK TO CARD</button>
+        ? <button type="button" onClick={onExit} aria-label="返回人格卡片">返回卡片</button>
         : <span aria-hidden="true" />}
     </header>
 
@@ -188,39 +190,39 @@ export function NewtonStoryReport({
         }
       } : undefined}
     >
-      <p className="newton-story__chapter-label">{screen.chapter}</p>
-      {screen.eyebrow && <p className="newton-story__eyebrow">{screen.eyebrow}</p>}
+      <p className="newton-story__chapter-label">{storyText(screen.chapter)}</p>
+      {screen.eyebrow && <p className="newton-story__eyebrow">{storyText(screen.eyebrow)}</p>}
       {screen.id === "verdict" ? <>
         <div className="newton-story__body">
-          {screen.body.map((line) => <p key={line}>{line}</p>)}
+          {screen.body.map((line) => <p key={line}>{storyText(line)}</p>)}
         </div>
         {screen.footer && <footer className="newton-story__footer">
-          {screen.footer.map((line) => <p key={line}>{line}</p>)}
+          {screen.footer.map((line) => <p key={line}>{storyText(line)}</p>)}
         </footer>}
-        <h1>{screen.headline.map((line) => <span key={line}>{line}</span>)}</h1>
+        <h1>{screen.headline.map((line) => <span key={line}>{storyText(line)}</span>)}</h1>
       </> : <>
-        <h1>{screen.headline.map((line) => <span key={line}>{line}</span>)}</h1>
+        <h1>{screen.headline.map((line) => <span key={line}>{storyText(line)}</span>)}</h1>
         {screen.body.length > 0 && <div className="newton-story__body">
-          {screen.body.map((line) => <p key={line}>{line}</p>)}
+          {screen.body.map((line) => <p key={line}>{storyText(line)}</p>)}
         </div>}
         {screen.fact && <p className="newton-story__fact">
-          {screen.fact.split("\n").map((line) => <span key={line}>{line}</span>)}
+          {screen.fact.split("\n").map((line) => <span key={line}>{storyText(line)}</span>)}
         </p>}
         {screen.footer && <footer className="newton-story__footer">
-          {screen.footer.map((line) => <p key={line}>{line}</p>)}
+          {screen.footer.map((line) => <p key={line}>{storyText(line)}</p>)}
         </footer>}
       </>}
     </article>
 
-    <nav className="newton-story__nav" aria-label="Story navigation">
-      <button className="newton-story__previous" type="button" onClick={previous} disabled={index === 0} aria-label="Previous chapter">←</button>
+    <nav className="newton-story__nav" aria-label="故事导航">
+      <button className="newton-story__previous" type="button" onClick={previous} disabled={index === 0} aria-label="上一章">←</button>
       <div className="newton-story__ticks" aria-hidden="true">
         {screens.map((item, itemIndex) => <i className={itemIndex === index ? "is-active" : ""} key={item.id} />)}
       </div>
       {index < lastIndex
-        ? <button className="newton-story__continue" type="button" onClick={next}>CONTINUE <span>→</span></button>
+        ? <button className="newton-story__continue" type="button" onClick={next}>继续 <span>→</span></button>
         : <button className="newton-story__continue" type="button" onClick={share}>
-            {shareStatus === "SHARED" ? "STORY SHARED" : shareStatus === "COPIED" ? "STORY COPIED" : "SHARE MY STORY"}
+            {shareStatus === "SHARED" ? "已分享" : shareStatus === "COPIED" ? "已复制" : "分享我的故事"}
           </button>}
     </nav>
   </section>;

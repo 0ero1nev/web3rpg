@@ -53,6 +53,12 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 
 ### Public wallet-analysis controls
 
+History pagination, diagnostic fields, FIFO cost reconstruction and the 13
+trading metric dependencies are described in [the M3 implementation note](docs/M3_HISTORY_FIFO.md)
+and [the metric field map](docs/TRADING_PROFILE_FIELD_MAP.md).
+The real-wallet FIFO failure audit and data-flow counts are in
+[the M4.1 cost diagnostics report](docs/M4_COST_DIAGNOSTICS.md).
+
 `POST /api/analyze-wallet` accepts only JSON containing a Solana public key and
 an optional boolean progress flag. The route is same-origin by default. Add
 exact browser origins to `ANALYSIS_ALLOWED_ORIGINS` only when a separate trusted

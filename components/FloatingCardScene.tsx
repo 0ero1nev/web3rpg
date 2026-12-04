@@ -280,7 +280,7 @@ export function FloatingCardScene({ mode = "FLOATING", revealPhase = "IDLE", rev
       </div>)}
       <div className="active-card-sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>•</i><i>✦</i><i>•</i><i>✦</i><i>✦</i></div>
       <div className="vortex-core-glow" aria-hidden="true" />
-      <div className="card-safe-zone"><span>CENTRAL SAFE ZONE</span></div>
+      <div className="card-safe-zone"><span>中央安全区域</span></div>
     </div>
 
     <div ref={wipeRef} className="foreground-card-wipe" aria-hidden="true">
@@ -289,14 +289,14 @@ export function FloatingCardScene({ mode = "FLOATING", revealPhase = "IDLE", rev
       <CardBackArtwork idPrefix="foreground-wipe" />
     </div>
 
-    <aside className="card-scene-controls" aria-label="Floating card developer controls">
-      <strong>CARD SCENE</strong>
-      <label><span>CARD OPACITY</span><input type="range" min="35" max="120" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} /></label>
-      <label><span>FLOAT SPEED</span><input type="range" min="40" max="180" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} /></label>
-      <label><span>PARALLAX</span><input type="range" min="0" max="150" value={parallax} onChange={(event) => setParallax(Number(event.target.value))} /></label>
-      <label><span>ACTIVE SPEED</span><input type="range" min="65" max="165" value={searchSpeed} onChange={(event) => setSearchSpeed(Number(event.target.value))} /></label>
-      <button type="button" aria-pressed={showSafeZone} onClick={() => setShowSafeZone((value) => !value)}><span>{showSafeZone ? "■" : "□"}</span> SHOW SAFE ZONE</button>
-      <button type="button" aria-pressed={freeze} onClick={() => setFreeze((value) => !value)}><span>{freeze ? "■" : "□"}</span> FREEZE CARDS</button>
+    <aside className="card-scene-controls" aria-label="浮动卡片调试工具">
+      <strong>卡片场景</strong>
+      <label><span>卡片不透明度</span><input type="range" min="35" max="120" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} /></label>
+      <label><span>浮动速度</span><input type="range" min="40" max="180" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} /></label>
+      <label><span>视差</span><input type="range" min="0" max="150" value={parallax} onChange={(event) => setParallax(Number(event.target.value))} /></label>
+      <label><span>动画速度</span><input type="range" min="65" max="165" value={searchSpeed} onChange={(event) => setSearchSpeed(Number(event.target.value))} /></label>
+      <button type="button" aria-pressed={showSafeZone} onClick={() => setShowSafeZone((value) => !value)}><span>{showSafeZone ? "■" : "□"}</span> 显示安全区域</button>
+      <button type="button" aria-pressed={freeze} onClick={() => setFreeze((value) => !value)}><span>{freeze ? "■" : "□"}</span> 冻结卡片</button>
     </aside>
   </>;
 }

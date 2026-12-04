@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from app.schemas.trading import TradingPeriod, TradingProfile
 
 
 def to_camel(value: str) -> str:
@@ -105,6 +106,7 @@ class DataQuality(CamelModel):
 
 class WalletProfile(CamelModel):
     address: str
+    trading_profiles: dict[TradingPeriod, TradingProfile] | None = None
     wallet_value_usd: float | None = None
     transaction_count: int = Field(ge=0)
     analyzed_transaction_count: int = Field(ge=0)
@@ -143,6 +145,7 @@ class WalletToolResult(CamelModel):
 
     contract_version: Literal["v1"] = "v1"
     wallet_address: str
+    token_addresses: list[str] = Field(default_factory=list)
     wallet_value_usd: float | None = None
     persona_result: PersonaResult | None = None
     persona_ranking: dict[str, Any] | None = None

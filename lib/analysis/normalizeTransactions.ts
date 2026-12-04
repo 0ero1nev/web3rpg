@@ -71,10 +71,14 @@ export function normalizeTransactions(
     if (!transaction.signature || !finiteNumber(transaction.timestamp)) return [];
 
     const netChanges = new Map<string, number>();
+    const directions = new Map<string, Set<"IN" | "OUT">>();
     for (const change of transaction.balanceChanges ?? []) {
       if (!change.mint || !finiteNumber(change.amount) || change.amount === 0) continue;
       const mint = normalizeMint(change.mint);
       netChanges.set(mint, (netChanges.get(mint) ?? 0) + change.amount);
+      const seen = directions.get(mint) ?? new Set<"IN" | "OUT">();
+      seen.add(change.amount > 0 ? "IN" : "OUT");
+      directions.set(mint, seen);
     }
 
     const tokenChanges = Array.from(netChanges.entries()).flatMap(([mint, amount]) => {
@@ -101,6 +105,9 @@ export function normalizeTransactions(
     return [{
       signature: transaction.signature,
       timestamp: transaction.timestamp,
+      ...(Number.isSafeInteger(transaction.slot) ? { slot: transaction.slot } : {}),
+      ...(Array.from(directions).some(([, seen]) => seen.size > 1)
+        ? { ambiguousTokenMints: Array.from(directions).filter(([, seen]) => seen.size > 1).map(([mint]) => mint) } : {}),
       type,
       // The provider reports fees in SOL, not historical USD, so feeUsd stays absent.
       ...(finiteNumber(transaction.fee) && transaction.fee >= 0
@@ -112,6 +119,10 @@ export function normalizeTransactions(
       ...(transaction.solWsolNormalization
         ? { solWsolNormalization: { ...transaction.solWsolNormalization } }
         : {}),
+      ...(transaction.tokenTransfers ? { tokenTransfers: transaction.tokenTransfers.map(item => ({ ...item })) } : {}),
+      ...(transaction.transferInstructions ? { transferInstructions: transaction.transferInstructions } : {}),
+      ...(transaction.preTokenBalances ? { preTokenBalances: transaction.preTokenBalances } : {}),
+      ...(transaction.postTokenBalances ? { postTokenBalances: transaction.postTokenBalances } : {}),
     }];
   });
 }

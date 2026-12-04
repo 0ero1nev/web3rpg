@@ -1,0 +1,8 @@
+[
+  {"id":"fifo","query":"What is FIFO cost basis?","expected_document_ids":["trading-methodology","analyzer-history"],"expected_section_terms":["FIFO"]},
+  {"id":"priced-swaps-pnl","query":"Why can a wallet have priced swaps but unavailable realized PnL?","expected_document_ids":["trading-methodology","trading-field-map","analyzer-history"],"expected_section_terms":[]},
+  {"id":"token-account-owner","query":"What is the difference between Token Account and Owner?","expected_document_ids":["solana-blockchain"],"expected_section_terms":["token account"]},
+  {"id":"win-rate","query":"How is Win Rate calculated?","expected_document_ids":["trading-methodology","trading-field-map"],"expected_section_terms":["Win Rate"]},
+  {"id":"newton-midas","query":"What distinguishes Newton from Midas?","expected_document_ids":["personas"],"expected_section_terms":["Newton","Midas"]},
+  {"id":"transfer-buy","query":"Why are external token transfers not automatically classified as buys?","expected_document_ids":["solana-blockchain","inventory-provenance","trading-methodology"],"expected_section_terms":["transfer"]}
+]

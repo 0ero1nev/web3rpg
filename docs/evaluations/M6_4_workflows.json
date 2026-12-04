@@ -1,0 +1,513 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "6c4520dac75929ac4e0a9e56e45ffa9634022113d3a723b8a26611bf5d99e83f",
+  "generated_at_utc": "2026-12-04T11:04:57.548523+00:00",
+  "wallet_reference": "<evaluation-wallet>",
+  "case_count": 40,
+  "groups": {
+    "persona": 6,
+    "trading_methodology": 6,
+    "solana": 5,
+    "project": 5,
+    "wallet": 5,
+    "combined": 5,
+    "token_price": 4,
+    "unrelated": 4
+  },
+  "real_workflows": {
+    "scope": "real model + existing LangGraph + configured local Analyzer, Chroma, and market clients",
+    "attempted": 8,
+    "completed": 8,
+    "cases": [
+      {
+        "id": "p02",
+        "status": "completed",
+        "latency_ms": 7790,
+        "selected_tools": [
+          "search_knowledge",
+          "analyze_wallet"
+        ],
+        "answer": "先说结论：这两个 Persona 的方向几乎相反——Newton 描述的是**卖出后价格上涨又追回**的反复行为，Midas 描述的是**持有并浮盈、尚未兑现**。\n\n**Newton（ISAAC NEWTON / THE FOMO GENIUS）**\n- 行为主题：卖出后价格又涨，于是回补（FOMO 式再进场）。\n- 评分构成：REENTRY 35% + FOMO_REENTRY 55% + ACTIVITY 10%（知识库文档记载，非钱包数据）。\n- 资格门槛：至少 10 笔合格 swap、有过已完成的仓位、至少 2 次再进场机会、至少 2 组有定价的出场/再进场配对。\n\n**Midas（KING MIDAS / THE GOLDEN TOUCH）**\n- 行为主题：一笔**尚未实现**的浮盈持仓。\n- 合格开放仓位要求：有可测的入场价与当前价、未实现收益 > 0、当前市值 ≥ 100 美元、持有 ≥ 7 天。\n- 评分构成：未实现收益 45% + 持有时间 30% + 该钱包\"倾向于不卖出\"的程度 25%（知识库文档记载）。\n- 重点：文档明确说明未实现盈利**不等于已实现 PnL**。\n\n**核心差别**\n| 维度 | Newton | Midas |\n|---|---|---|\n| 关注对象 | 交易节奏（反复出场再回补） | 单个持仓的浮盈状态 |\n| 时间视角 | 多笔交易序列 | 单笔仓位的持有期 |\n| 盈利状态 | 不要求盈利 | 必须未实现收益为正 |\n| 经济含义 | 追涨的再进场行为 | 账面盈利，未兑现 |\n\n关于当前钱包 `<evaluation-wallet>`：钱包分析工具返回\"Wallet analysis is temporarily unavailable\"，因此我**无法**给出该地址的实际 Persona 归属或支撑证据。需要的话我可以重试，或用 30D/90D 交易画像看是否至少有可用的行为数据。以上仅为 Persona 定义解释，不构成投资建议。",
+        "model_responses": [
+          {
+            "response_id": "b6fed204-7802-4f25-95da-1b161f4828ef",
+            "usage": {
+              "input_tokens": 1453,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 137,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1590
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "f96714a6-6ad2-4a64-ab73-077992d99ad3",
+            "usage": {
+              "input_tokens": 2979,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1408
+              },
+              "output_tokens": 460,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3439
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [
+            "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+            "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+            "ck_56be4dc28a8c260ae0a3f1cf6d2ad76ed2645d28a40df6ed275ab81d0c3883cd",
+            "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4"
+          ],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_z3t1C5XENsaQs3v42iGj0257",
+              "name": "search_knowledge",
+              "status": "completed",
+              "chunk_ids": [
+                "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+                "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+                "ck_56be4dc28a8c260ae0a3f1cf6d2ad76ed2645d28a40df6ed275ab81d0c3883cd",
+                "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+                "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+                "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af"
+              ]
+            },
+            {
+              "call_id": "call_01_pcosBRBvrzm2sxkfNKRV4534",
+              "name": "analyze_wallet",
+              "status": "failed",
+              "error_code": "PROVIDER_ERROR"
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "m02",
+        "status": "completed",
+        "latency_ms": 9447,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "answer": "# FIFO 成本基准（先进先出）\n\n这是 Onchain Persona 计算成本与已实现盈亏时使用的会计方法。知识库检索到了该项目的方法论文档，要点如下：\n\n**核心机制**\n- 系统先把链上活动整理成非报价币种的事件：买入、卖出、转入、转出、未知流向。\n- 每个代币维护一组「买入批次」记录。发生卖出时，**优先消耗最早买入的批次**作为成本，这就是「先进先出」。\n- 因此同一种代币在不同时间买入、价格不同时，卖出的成本取决于当时仍「在账上」的最早那批，而不取决于最新一次买入价。\n\n**批次成本的确定**\n- 有 USD 价值的买入 → 生成有明确成本的批次。\n- 转入的币，或价格无法确定的买入 → 生成「成本不明」的批次。\n- 转出只减少持仓数量，**不实现盈亏**（不产生盈亏）。\n\n**「已验证」盈亏的条件**\n一次卖出的已实现盈亏会被视为已验证，需要同时具备：完整的历史、期初持仓、正确的批次顺序、批次成本，以及卖出所得。任何一环缺失都不能用 0 去填补。\n\n**局限（重要）**\n- 如果历史不完整，期初的 FIFO 批次顺序就是未知的，相关成本基准与盈亏会被标记为「不可用」或「部分可用」，不能当作该钱包的完整业绩。\n- 项目因此用状态标记区分「可用／部分／不可用」，而毛已实现盈亏也需明确标注为「扣费前」；费后盈亏需扣除可归属的 USD 手续费。\n\n**与其他指标的关系**：胜率、盈亏比、盈亏因子等都是在「已验证的 FIFO 卖出腿」上计算的，所以 FIFO 成本基准是这些指标的底层。\n\n⚠️ 关于当前钱包 `<evaluation-wallet>`：这看起来是系统程序地址（全 1 的公钥），不是普通交易钱包，因此我没有对它做交易画像分析。如果你想看某个真实钱包的 FIFO 相关指标可用性，请提供该钱包地址。以上为方法论说明，不构成投资建议。",
+        "model_responses": [
+          {
+            "response_id": "e15d237e-2c4b-4dd5-a9e1-4db6f792a850",
+            "usage": {
+              "input_tokens": 1447,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 86,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1533
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "9d3c5e06-fb5e-4b6a-af22-578fb97ce02f",
+            "usage": {
+              "input_tokens": 2723,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1408
+              },
+              "output_tokens": 464,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3187
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [
+            "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f",
+            "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf",
+            "ck_6c129f635bc84e414ddbfd9509b2372eec92a9111d61639848ef8b6038c4b52b",
+            "ck_9133e525d4f9c14005c8d58e8674782cf116f7bd770fb7f1ad33c51212c94790",
+            "ck_9e2ea52196a0f8abe0867afb5aee451ec3218301e6d5adc8fcab3260cce90658"
+          ],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_Ajr9vUVgYWKvJhAefGfE9301",
+              "name": "search_knowledge",
+              "status": "completed",
+              "chunk_ids": [
+                "ck_9e2ea52196a0f8abe0867afb5aee451ec3218301e6d5adc8fcab3260cce90658",
+                "ck_9133e525d4f9c14005c8d58e8674782cf116f7bd770fb7f1ad33c51212c94790",
+                "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf",
+                "ck_6c129f635bc84e414ddbfd9509b2372eec92a9111d61639848ef8b6038c4b52b",
+                "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f"
+              ]
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "w01",
+        "status": "completed",
+        "latency_ms": 25686,
+        "selected_tools": [
+          "analyze_wallet"
+        ],
+        "answer": "我尝试调用 analyze_wallet 分析该钱包，但工具返回错误：钱包分析服务暂时不可用（UPSTREAM / PROVIDER_ERROR，属于可重试错误）。\n\n另外需要提示：`<evaluation-wallet>` 是 Solana 的 System Program 地址，通常不是普通用户钱包，因此即便服务恢复，也可能没有可分析的交易画像。\n\n目前我无法给出任何 Persona 结论——没有拿到任何工具数据，我不会编造。建议你：\n1. 稍后重试；\n2. 或确认这是一笔真实交易钱包地址（若是从应用里复制的地址，可能有误）。\n\n如果你愿意，我也可以在服务恢复后同时拉取 30D 交易画像（get_trading_profile）来补充风格与绩效指标。",
+        "model_responses": [
+          {
+            "response_id": "a71fef20-4909-4789-a952-7b0c07b2a19a",
+            "usage": {
+              "input_tokens": 1449,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 56,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1505
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "9ff9c863-6a28-4be9-9c29-1c00eb78ecf9",
+            "usage": {
+              "input_tokens": 1543,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1408
+              },
+              "output_tokens": 167,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1710
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_xzM6weEC6peyPzB7vnyl2365",
+              "name": "analyze_wallet",
+              "status": "failed",
+              "error_code": "PROVIDER_ERROR"
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "w04",
+        "status": "completed",
+        "latency_ms": 7399,
+        "selected_tools": [
+          "get_trading_profile"
+        ],
+        "answer": "A trading profile is unavailable for this wallet and period.",
+        "model_responses": [
+          {
+            "response_id": "0d1c2cd1-0927-4669-aa8f-3b75c27125ba",
+            "usage": {
+              "input_tokens": 1456,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 68,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1524
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "31fe05c3-015a-4113-b30e-78654f5a458b",
+            "usage": {
+              "input_tokens": 1567,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1408
+              },
+              "output_tokens": 152,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1719
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_FwkDhbn79CoeJonFKp4y7520",
+              "name": "get_trading_profile",
+              "status": "failed",
+              "error_code": "PROVIDER_ERROR"
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "c01",
+        "status": "completed",
+        "latency_ms": 7940,
+        "selected_tools": [
+          "analyze_wallet",
+          "search_knowledge"
+        ],
+        "answer": "我查到了 Don Quixote 的规则，但**钱包证据这次没能取到**，所以暂时无法用你的数据做对应说明。\n\n**Persona 规则（来自知识库检索，非实时数据）**\n- Don Quixote（别名 \"THE BAG BELIEVER\"）的主题是：**持有一个亏损中的未平仓头寸并继续坚持**。\n- 资格条件：存在一个重构出的未平仓头寸、有已测算的**入场价与当前价**、且**未实现收益为负**。\n- 匹配得分由\"亏损严重程度\"和\"持有持久性\"几何组合而成。\n- 通用前提：正常指派需要至少 10 笔合格 swap、存在合格 Persona、匹配分 ≥ 50；缺失维度记零分而不重新分配权重，历史不完整会降低置信度。\n\n**你的钱包**\n- `analyze_wallet` 返回：\"Wallet analysis is temporarily unavailable\"（上游服务错误，可重试）。\n- 因此我拿不到你的未平仓头寸、入场价、当前价、未实现收益、持有天数或匹配分——这些都无法凭空推断，也不能用知识库文字替代。\n\n**建议**\n该错误标记为可重试，你再说一次（或稍后重问），我会重新调用 `analyze_wallet`，并逐项对照上面的资格条件说明你是否真的满足：是否有负的未实现收益、入场/现价是否齐全、持有时间是否足够长、匹配分是否达到 50。\n\n另外提醒：Persona 是依据可测量行为推断的行为标签，不代表对钱包主人的评价或投资结论；若历史数据不完整，即使显示 Don Quixote，置信度也会偏低。",
+        "model_responses": [
+          {
+            "response_id": "b0047652-ba12-48e1-957c-b8199eb1afb6",
+            "usage": {
+              "input_tokens": 1459,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 135,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1594
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "a13c154a-2367-4875-8133-e36d620db632",
+            "usage": {
+              "input_tokens": 2757,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1408
+              },
+              "output_tokens": 364,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3121
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [
+            "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+            "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+            "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4"
+          ],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_t39SThRc4TpGEWTvGJ4Q6608",
+              "name": "analyze_wallet",
+              "status": "failed",
+              "error_code": "PROVIDER_ERROR"
+            },
+            {
+              "call_id": "call_01_1jWVhPcibKACabE8iVay6017",
+              "name": "search_knowledge",
+              "status": "completed",
+              "chunk_ids": [
+                "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+                "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+                "ck_4f196df09bf57577eb7a3dbed06413feecc903b64dc0771ab702c0a3594619af",
+                "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+                "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4"
+              ]
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "t01",
+        "status": "completed",
+        "latency_ms": 9335,
+        "selected_tools": [
+          "get_token_price"
+        ],
+        "answer": "SOL（So11111111111111111111111111111111111111112，即包装 SOL）的当前价格是 **约 67.014 美元**。\n\n- 来源：DEX Screener 实时报价（工具 get_token_price）\n- 交易对：Orca 上的池子，流动性约 1,735.9 万美元\n- 观测时间：2026-12-04 11:14 UTC\n\n提示：这是某一交易对的即时成交价快照，不同池子/交易所报价可能略有差异；我也无法提供历史价格走势。本回复不是投资建议。",
+        "model_responses": [
+          {
+            "response_id": "dbdb58f5-2f5b-4e31-94f3-17fb906da80f",
+            "usage": {
+              "input_tokens": 1467,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 53,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1520
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "d1de730f-cbcb-485d-a75a-f63683a7a0c5",
+            "usage": {
+              "input_tokens": 1647,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1408
+              },
+              "output_tokens": 128,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1775
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_RoYjKlrGAzumrtWMFcxF6653",
+              "name": "get_token_price",
+              "status": "completed",
+              "available": true,
+              "provider": "DEX Screener",
+              "price_usd": 67.014,
+              "observed_at": "2026-12-04T11:14:40.161188+00:00",
+              "pair_address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+              "dex_id": "orca",
+              "liquidity_usd": 17358866.94
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        },
+        "rerun_at_utc": "2026-12-04T11:14:32.676495+00:00"
+      },
+      {
+        "id": "t04",
+        "status": "completed",
+        "latency_ms": 9582,
+        "selected_tools": [],
+        "answer": "I need to know which token you mean — no specific token mint address has been mentioned in this conversation, so I can't pick one. Please provide the token's mint address.",
+        "model_responses": [
+          {
+            "response_id": "41710280-e9ba-4d27-8bc9-2671d74d4c00",
+            "usage": {
+              "input_tokens": 1449,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 36,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1485
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [],
+          "tool_outputs": [],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "u01",
+        "status": "completed",
+        "latency_ms": 7782,
+        "selected_tools": [],
+        "answer": "雨落旧瓦上  \n街灯一盏盏亮起  \n檐下客未归",
+        "model_responses": [
+          {
+            "response_id": "f376f549-7967-4c94-b721-f4ca6a1c088b",
+            "usage": {
+              "input_tokens": 1448,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 1280
+              },
+              "output_tokens": 18,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 1466
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [],
+          "tool_outputs": [],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      }
+    ]
+  }
+}

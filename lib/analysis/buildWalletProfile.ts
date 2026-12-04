@@ -3,9 +3,14 @@ import "server-only";
 import type { WalletAnalysisErrorCode, WalletProfile } from "@/lib/analysis/types";
 import { buildWalletBehaviorProfile } from "@/lib/analysis/behaviorFeatures";
 import { normalizeHoldings, normalizeTransactions } from "@/lib/analysis/normalizeTransactions";
+import { buildAnalysisDataFlow, buildAnalysisDiagnostics } from "@/lib/analysis/analysisDiagnostics";
+import { normalizeTradingEvents } from "@/lib/analysis/normalizeTradingEvents";
+import { reconstructFifoCostLedger } from "@/lib/analysis/fifoCostLedger";
+import { buildInventoryProvenance, buildOpeningInventory, normalizeTransferEvents } from "@/lib/analysis/inventoryProvenance";
 import { buildPositionPerformance } from "@/lib/analysis/positionPerformance";
 import { buildPriceCoverageValidation } from "@/lib/analysis/priceCoverageValidation";
 import { analyzeTradeSequences } from "@/lib/analysis/tradeSequences";
+import { buildTradingProfiles } from "@/lib/analysis/tradingProfile";
 import {
   applyHistoricalPricingAvailability,
   isMaterialHistoricalPricingOutage,
@@ -18,7 +23,6 @@ import type {
 import {
   fetchHeliusWalletData,
   HeliusError,
-  MAX_TRANSACTIONS,
 } from "@/lib/solana/helius";
 import { scorePersonas, resolvePersonaOutcome } from "@/lib/persona/personaScoring";
 import { buildPersonaResult } from "@/lib/persona/personaResult";
@@ -56,8 +60,28 @@ export function shouldCacheWalletProfile(profile: WalletProfile): boolean {
   return profile.dataQuality.historicalPricingStatus === "OK"
     && historicalFailures === 0
     && tokenProviderFailures === 0
+    && (!profile.analysis_diagnostics || profile.analysis_diagnostics.paginationComplete
+      || ["MAX_PAGES", "MAX_TRANSACTIONS"].includes(profile.analysis_diagnostics.paginationStopReason))
     && (profile.personaResult?.kind !== "INCONCLUSIVE"
       || profile.personaResult.reason !== "HISTORICAL_PRICING_UNAVAILABLE");
+}
+
+/** Recompute only derived trading metrics when a cached snapshot predates the metric schema. */
+function refreshCachedTradingMetrics(profile: WalletProfile): WalletProfile {
+  const saved = profile.tradingProfiles?.["30D"];
+  if (!saved || (saved.metrics.averageBuySize && saved.metrics.tradingFrequency.status
+    && saved.metrics.tradingFrequency.sampleCount !== undefined
+    && saved.dataQuality.costDiagnostics?.method === "FIFO" && profile.ledger_diagnostics)) return profile;
+  const asOf = Date.parse(saved.generatedAt) / 1000;
+  if (!Number.isFinite(asOf) || asOf <= 0) return profile;
+  const reconstruction = buildWalletBehaviorProfile(profile.transactions, {
+    historyComplete: profile.dataQuality.historyComplete,
+  }).reconstruction;
+  const ledger = reconstructFifoCostLedger(normalizeTradingEvents(profile.transactions),
+    profile.dataQuality.historyComplete && profile.transactionCount === profile.transactions.length);
+  profile.ledger_diagnostics = ledger.ledgerDiagnostics;
+  profile.tradingProfiles = buildTradingProfiles(profile, reconstruction, asOf, ledger);
+  return profile;
 }
 
 type ProfileCacheHooks = {
@@ -65,35 +89,67 @@ type ProfileCacheHooks = {
   onPending?: () => void;
   onPendingResolved?: (profile: WalletProfile) => void;
 };
+type PendingProfile = {
+  promise: Promise<WalletProfile>;
+  controller: AbortController;
+  subscribers: number;
+  settled: boolean;
+};
+
+async function awaitPendingProfile(entry: PendingProfile, signal?: AbortSignal) {
+  entry.subscribers++;
+  let onAbort: (() => void) | undefined;
+  try {
+    if (!signal) return await entry.promise;
+    if (signal.aborted) throw new WalletAnalysisError("PROVIDER_ERROR", "Analysis was cancelled.");
+    return await Promise.race([
+      entry.promise,
+      new Promise<never>((_, reject) => {
+        onAbort = () => reject(new WalletAnalysisError("PROVIDER_ERROR", "Analysis was cancelled."));
+        signal.addEventListener("abort", onAbort, { once: true });
+        if (signal.aborted) onAbort();
+      }),
+    ]);
+  } finally {
+    if (onAbort) signal?.removeEventListener("abort", onAbort);
+    entry.subscribers--;
+    if (entry.subscribers === 0 && !entry.settled) entry.controller.abort();
+  }
+}
 
 /** Shared by production and regression tests so outage/recovery exercises the real cache path. */
 export async function resolveWalletProfileWithCache(
   address: string,
-  build: () => Promise<WalletProfile>,
+  build: (signal: AbortSignal) => Promise<WalletProfile>,
   hooks: ProfileCacheHooks = {},
+  signal?: AbortSignal,
 ): Promise<WalletProfile> {
   const now = Date.now();
   const cached = profileCache.get(address);
   if (cached && cached.expiresAt > now) {
+    refreshCachedTradingMetrics(cached.profile);
     hooks.onCached?.(cached.profile);
     return cached.profile;
   }
   if (cached) profileCache.delete(address);
 
   const pending = pendingProfiles.get(address);
-  if (pending) {
+  if (pending?.controller.signal.aborted) pendingProfiles.delete(address);
+  if (pending && !pending.controller.signal.aborted) {
     hooks.onPending?.();
-    const profile = await pending;
+    const profile = await awaitPendingProfile(pending, signal);
     hooks.onPendingResolved?.(profile);
     return profile;
   }
 
-  const request = runWithColdAnalysisSlot(build)
+  const controller = new AbortController();
+  const entry: PendingProfile = { controller, subscribers: 0, settled: false, promise: null as unknown as Promise<WalletProfile> };
+  const request = runWithColdAnalysisSlot(() => build(controller.signal))
     .then((profile) => {
       // Cache successful and ordinary partial-history analyses. A historical
       // pricing outage materially removes Persona evidence, so the next request
       // must be allowed to recompute immediately after provider recovery.
-      if (shouldCacheWalletProfile(profile)) {
+      if (!controller.signal.aborted && shouldCacheWalletProfile(profile)) {
         const maximum = cacheMaxEntries();
         while (profileCache.size >= maximum) {
           const oldest = profileCache.keys().next().value as string | undefined;
@@ -104,20 +160,24 @@ export async function resolveWalletProfileWithCache(
       }
       return profile;
     })
-    .finally(() => pendingProfiles.delete(address));
+    .finally(() => {
+      entry.settled = true;
+      if (pendingProfiles.get(address) === entry) pendingProfiles.delete(address);
+    });
 
-  pendingProfiles.set(address, request);
-  return request;
+  entry.promise = request;
+  pendingProfiles.set(address, entry);
+  return awaitPendingProfile(entry, signal);
 }
 
 const analysisGlobal = globalThis as typeof globalThis & {
   __web3rpgProfileCache?: Map<string, CacheEntry>;
-  __web3rpgPendingProfiles?: Map<string, Promise<WalletProfile>>;
+  __web3rpgPendingProfilesV2?: Map<string, PendingProfile>;
 };
 // globalThis survives development hot reloads and repeated route-module loads.
 // The TTL remains unchanged, so this only removes accidental cache loss.
 const profileCache = analysisGlobal.__web3rpgProfileCache ??= new Map<string, CacheEntry>();
-const pendingProfiles = analysisGlobal.__web3rpgPendingProfiles ??= new Map<string, Promise<WalletProfile>>();
+const pendingProfiles = analysisGlobal.__web3rpgPendingProfilesV2 ??= new Map<string, PendingProfile>();
 const VALUATION_SOURCES: SwapValuationSource[] = [
   "STABLECOIN_EXECUTION",
   "SOL_HISTORICAL_PRICE",
@@ -155,6 +215,7 @@ function confidenceFor(
 }
 
 type WalletProfileBuildOptions = {
+  signal?: AbortSignal;
   onProgress?: (stage: WalletAnalysisStage) => void;
   onEvent?: (message: string) => void;
 };
@@ -191,7 +252,7 @@ async function buildUncachedWalletProfile(address: string, options: WalletProfil
   let raw;
   try {
     options.onProgress?.("FETCHING_TRANSACTIONS");
-    raw = await fetchHeliusWalletData(address, MAX_TRANSACTIONS);
+    raw = await fetchHeliusWalletData(address, undefined, { signal: options.signal });
   } catch (error) {
     if (error instanceof HeliusError) {
       throw new WalletAnalysisError(
@@ -203,6 +264,9 @@ async function buildUncachedWalletProfile(address: string, options: WalletProfil
   }
 
   if (raw.transactions.length === 0) {
+    if (!raw.historyPagination.paginationComplete) {
+      throw new WalletAnalysisError("PROVIDER_ERROR", "No reliable transaction history was returned.");
+    }
     throw new WalletAnalysisError("NO_HISTORY", "No transaction history was found for this wallet.");
   }
   options.onEvent?.("WALLET FOUND");
@@ -212,6 +276,12 @@ async function buildUncachedWalletProfile(address: string, options: WalletProfil
   const normalizedTransactions = normalizeTransactions(raw.transactions, holdings);
   const valued = await valueSwaps(normalizedTransactions);
   const transactions = valued.transactions;
+  const tradingEvents = normalizeTradingEvents(transactions);
+  const fifo = reconstructFifoCostLedger(tradingEvents,
+    raw.historyComplete && raw.transactions.length === transactions.length);
+  const transferEvents = normalizeTransferEvents(transactions, address);
+  const inventoryProvenance = buildInventoryProvenance(tradingEvents, transferEvents);
+  const openingInventory = buildOpeningInventory(tradingEvents, raw.historyComplete);
   options.onProgress?.("RECONSTRUCTING_POSITIONS");
   const behavior = buildWalletBehaviorProfile(transactions, {
     historyComplete: raw.historyComplete,
@@ -291,8 +361,36 @@ async function buildUncachedWalletProfile(address: string, options: WalletProfil
     valued.historicalPricing,
   );
 
-  return {
+  const analysisDiagnostics = buildAnalysisDiagnostics(
+    raw.transactions, transactions, reconstructed.qualifyingSwapCount,
+    valuedSwapCount, raw.historyComplete, raw.historyLimit, raw.historyPagination,
+  );
+  analysisDiagnostics.dataFlow = buildAnalysisDataFlow(
+    raw.transactions, normalizedTransactions, transactions, tradingEvents, fifo,
+    raw.historyPagination, reconstructed.qualifyingSwapCount,
+  );
+
+  const profile: WalletProfile = {
     address,
+    transfer_events: transferEvents,
+    inventory_provenance: inventoryProvenance,
+    opening_inventory: openingInventory,
+    analysis_diagnostics: analysisDiagnostics,
+    ledger_diagnostics: fifo.ledgerDiagnostics,
+    history_diagnostics: {
+      total_transactions: raw.transactions.length,
+      pages_fetched: raw.historyPagination.totalPagesFetched,
+      earliest_timestamp: raw.historyPagination.oldestTransactionTimestamp,
+      latest_timestamp: raw.historyPagination.newestTransactionTimestamp,
+      is_complete: raw.historyComplete,
+      is_truncated: raw.historyPagination.isTruncated ?? false,
+      has_gaps: raw.historyPagination.hasGaps ?? null,
+      fetch_status: raw.historyPagination.fetchStatus ?? "partial",
+      termination: raw.historyPagination.paginationStopReason === "PROVIDER_EXHAUSTED" ? "source_exhausted"
+        : raw.historyPagination.isTruncated ? "truncated"
+          : raw.historyPagination.paginationStopReason === "WINDOW_START_REACHED" ? "window_start"
+            : raw.historyPagination.paginationStopReason === "CANCELLED" ? "cancelled" : "error",
+    },
     ...(walletValueUsd === undefined ? {} : { walletValueUsd }),
     // Helius does not return a global count. When history is capped this is the
     // number known to exist inside the configured analysis window.
@@ -334,12 +432,22 @@ async function buildUncachedWalletProfile(address: string, options: WalletProfil
         : [],
     },
   };
+  profile.tradingProfiles = buildTradingProfiles(profile, reconstructed, Math.floor(Date.now() / 1000), fifo);
+  return profile;
 }
 
 export async function buildWalletProfile(address: string, options: WalletProfileBuildOptions = {}): Promise<WalletProfile> {
+  // A cap or UTC-window change must not reuse a shorter cached snapshot.
+  const cacheKey = JSON.stringify(["m4.2", address,
+    process.env.ANALYSIS_HISTORY_MAX_TRANSACTIONS ?? "",
+    process.env.ANALYSIS_HISTORY_MAX_PAGES ?? "",
+    process.env.ANALYSIS_HISTORY_PAGE_SIZE ?? "",
+    process.env.ANALYSIS_HISTORY_START_DATE ?? "",
+    process.env.ANALYSIS_HISTORY_END_DATE ?? "",
+  ]);
   return resolveWalletProfileWithCache(
-    address,
-    () => buildUncachedWalletProfile(address, options),
+    cacheKey,
+    (signal) => buildUncachedWalletProfile(address, { ...options, signal }),
     {
       onCached: (profile) => {
         options.onProgress?.("PACKING_RESULT");
@@ -351,6 +459,7 @@ export async function buildWalletProfile(address: string, options: WalletProfile
         emitStoredProfileEvents(profile, options);
       },
     },
+    options.signal,
   );
 }
 
