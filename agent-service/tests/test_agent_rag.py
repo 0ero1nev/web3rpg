@@ -339,6 +339,43 @@ def test_legacy_chat_exposes_verified_sources(tmp_path):
     assert response.json()["analysisUsed"] is False
 
 
+def test_unverified_realized_pnl_legacy_amount_is_removed():
+    from types import SimpleNamespace
+    from app.graph.workflow import _guard_unverified_realized_pnl
+    snapshot = SimpleNamespace(trading_profiles={"ALL": SimpleNamespace(
+        metrics=SimpleNamespace(gross_realized_pnl=SimpleNamespace(status="unavailable")))})
+    answer = "凯撒：45 次加仓。\n- 观察到的已实现盈亏仅 $3.73（样本 7）。\n历史不完整。"
+    cleaned = _guard_unverified_realized_pnl(answer, snapshot)
+    assert "45 次加仓" in cleaned and "历史不完整" in cleaned
+    assert "$3.73" not in cleaned and "严格 FIFO" in cleaned
+    available = SimpleNamespace(trading_profiles={"ALL": SimpleNamespace(
+        metrics=SimpleNamespace(gross_realized_pnl=SimpleNamespace(status="available", value=3.73)))})
+    assert _guard_unverified_realized_pnl(answer, available) == answer
+
+
+def test_valued_swap_ratio_cannot_be_presented_as_buy_coverage():
+    from types import SimpleNamespace
+    from app.graph.workflow import _guard_inferred_buy_coverage
+    snapshot = SimpleNamespace(data_quality=SimpleNamespace(pricing_coverage=0.6667))
+    answer = ("- 资格门槛：≥50% 有定价买入覆盖。\n"
+              "- 规则要求 ≥10 笔 swap、≥50% 定价买入覆盖、≥3 次 ADD。\n"
+              "- 买入覆盖由 valuation 显示为 66/66 已定价。\n"
+              "- 66/66 笔 swap 已估值，因此买入金额覆盖门槛通过。\n"
+              "- VALUED ACQUISITION CONCENTRATION +51.0%（≥50% 定价买入覆盖）。\n"
+              "- 已定价买入集中度：51.0%（≥50% 门槛）。\n"
+              "- ADD 加仓事件：45 次。")
+    cleaned = _guard_inferred_buy_coverage(answer, snapshot)
+    assert "≥50% 有定价买入覆盖" in cleaned
+    assert "≥10 笔 swap、≥50% 定价买入覆盖" in cleaned
+    assert "买入覆盖由 valuation" not in cleaned
+    assert "因此买入金额覆盖门槛通过" not in cleaned
+    assert "CONCENTRATION +51.0%" not in cleaned
+    assert "已定价买入集中度：51.0%" in cleaned
+    assert "51.0%（≥50% 门槛）" not in cleaned
+    assert "45 次" in cleaned
+    assert "66.7%" in cleaned and "口径不同" in cleaned
+
+
 @pytest.mark.skipif(os.getenv("RUN_LIVE_RAG_EVAL") != "1", reason="requires local BGE-M3 index")
 @pytest.mark.asyncio
 async def test_real_chroma_through_registry_is_read_only():

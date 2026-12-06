@@ -110,5 +110,6 @@ async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
         metadata={
             "contractVersion": "v1" if snapshot else None,
             "analysisError": state.get("analysis_error"),
+            "analysisJob": state.get("analysis_job_pending"),
         },
     )

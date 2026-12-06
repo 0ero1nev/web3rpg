@@ -96,6 +96,15 @@ function safeMessage(code: WalletAnalysisErrorCode): string {
   }
 }
 
+function safeFailureCategory(error: WalletAnalysisError): string {
+  const status = /Helius request failed with status (\d{3})/.exec(error.message);
+  if (status) return `HELIUS_HTTP_${status[1]}`;
+  if (error.message === "Unable to reach the Helius API.") return "HELIUS_CONNECTION_OR_TIMEOUT";
+  if (error.message === "HELIUS_API_KEY is not configured on the server.") return "HELIUS_KEY_MISSING";
+  if (error.message === "Helius returned an invalid JSON response.") return "HELIUS_INVALID_JSON";
+  return "OTHER_ANALYSIS_FAILURE";
+}
+
 type AnalyzeWallet = (address: string) => Promise<WalletProfile>;
 
 /** Exported dependency seam keeps route tests deterministic and offline. */
@@ -146,8 +155,15 @@ export async function handleInternalAnalyzeWallet(
     );
   } catch (error) {
     if (error instanceof WalletAnalysisError) {
+      console.error("[internal-analyzer] analysis failed", {
+        code: error.code,
+        category: safeFailureCategory(error),
+      });
       return errorResponse(error.code, safeMessage(error.code), statusFor(error.code));
     }
+    console.error("[internal-analyzer] unexpected analysis failure", {
+      errorType: error instanceof Error ? error.name : typeof error,
+    });
     return errorResponse("PROVIDER_ERROR", safeMessage("PROVIDER_ERROR"), 502);
   }
 }

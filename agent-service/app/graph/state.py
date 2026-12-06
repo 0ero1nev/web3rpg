@@ -36,6 +36,7 @@ class AgentState(TypedDict, total=False):
     compare_succeeded: bool
     lookup_error: dict[str, Any] | None
     analysis_error: dict[str, Any] | None
+    analysis_job_pending: dict[str, str] | None
     tool_calls: int
     tools_used: list[str]
     graph_steps: int

@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     agent_max_graph_steps: int = Field(default=16, ge=4, le=40)
     tool_execution_timeout: float = Field(default=125.0, gt=0, le=600)
     chat_db_path: str = "data/chat.sqlite3"
+    analysis_job_timeout: float = Field(default=900.0, gt=0, le=3600)
+    analysis_job_lease_seconds: float = Field(default=30.0, ge=10, le=300)
+    analysis_job_result_ttl: float = Field(default=600.0, gt=0, le=86400)
 
     log_level: str = Field(default="INFO")
 

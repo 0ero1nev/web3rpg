@@ -129,6 +129,7 @@ async def stream_message(session_id: UUID, payload: MessageInput, request: Reque
                 "personaResult": state["analysis"].persona_result.model_dump(by_alias=True, mode="json") if state.get("analysis") and state["analysis"].persona_result else None,
                 "dataQuality": state["snapshot"].data_quality.model_dump(by_alias=True, mode="json") if state.get("snapshot") else None,
                 "knowledgeSources": state.get("knowledge_sources", []),
+                "analysisJob": state.get("analysis_job_pending"),
                 "limitations": [], "status": "completed",
             }))
         except (TimeoutError, ModelRequestError, GraphRecursionError) as exc:

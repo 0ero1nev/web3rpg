@@ -7,6 +7,8 @@ from typing import Any, Awaitable, Callable
 from langgraph.graph import END, START, StateGraph
 
 from app.clients.analyzer_client import AnalyzerClientError, AnalyzerErrorKind, safe_analyzer_error
+from app.core.analysis_jobs import AnalysisPending
+from app.evidence.metrics import runtime_metric_evidence
 from app.clients.openai_client import WalletReasoningModel
 from app.core.config import Settings
 from app.graph.state import AgentState
@@ -58,6 +60,8 @@ def _prior_token_addresses(history: list[dict[str, Any]], wallet: str) -> frozen
 def _tool_evidence(name: str, output: dict[str, Any]) -> dict[str, str]:
     """Small allowlist of actual tool fields for the expandable UI activity."""
     details: dict[str, str] = {}
+    if output.get("status") in {"pending", "running"} and output.get("jobId"):
+        return {"分析任务": str(output["jobId"]), "任务状态": str(output["status"])}
     if name == "get_trading_profile":
         period = output.get("period") or {}
         quality = output.get("dataQuality") or {}
@@ -119,8 +123,85 @@ def _verified_knowledge_answer(answer: str, sources: list[dict[str, Any]]) -> st
                                else "未核实来源", answer)
 
 
+def _guard_unverified_wallet_identity(answer: str, snapshot: Any) -> str:
+    """A passive session address does not verify that it is a program or wallet owner."""
+    if snapshot is not None:
+        return answer
+    identity = r"(?:系统地址|程序地址|System Program|program address)"
+    answer = re.sub(rf"[（(][^）)]{{0,160}}{identity}[^）)]{{0,160}}[）)]", "", answer, flags=re.I)
+    lines = [line for line in answer.splitlines() if not (
+        re.search(identity, line, re.I) and re.search(r"(?:当前|会话|这个|该|1111|session|this wallet)", line, re.I))]
+    return "\n".join(lines)
+
+
 def _step(state: AgentState) -> int:
     return state.get("graph_steps", 0) + 1
+
+
+def _guard_unverified_realized_pnl(answer: str, snapshot: Any) -> str:
+    """Remove dollar PnL claims without a matching strict FIFO runtime metric."""
+    if snapshot is None:
+        return answer
+    profiles = getattr(snapshot, "trading_profiles", None) or {}
+    all_period = profiles.get("ALL")
+    metrics = getattr(all_period, "metrics", None)
+    gross = getattr(metrics, "gross_realized_pnl", None)
+    verified = getattr(gross, "value", None) if gross is not None and getattr(gross, "availability", None) != "UNAVAILABLE" else None
+    dollar = re.compile(r"\$\s*([+-]?\d[\d,]*(?:\.\d+)?)|([+-]?\d[\d,]*(?:\.\d+)?)\s*美元", re.I)
+    def unsupported(line: str) -> bool:
+        if not re.search(r"(?:已实现盈亏|已实现收益|realized\s*PnL)", line, re.I):
+            return False
+        amounts = [float((a or b).replace(",", "")) for a, b in dollar.findall(line)]
+        return bool(amounts) and (verified is None or any(abs(value - verified) > 0.01 for value in amounts))
+    lines = answer.splitlines()
+    kept = [line for line in lines if not unsupported(line)]
+    if len(kept) == len(lines):
+        return answer
+    note = "严格 FIFO 口径的已实现盈亏目前不可用，不能从旧版观察值推断。" if verified is None else "已删除与严格 FIFO 指标不一致的已实现盈亏金额。"
+    return "\n".join(kept).rstrip() + "\n\n" + note
+
+
+def _guard_inferred_buy_coverage(answer: str, snapshot: Any) -> str:
+    """Do not relabel valued Swap coverage as priced-buy coverage."""
+    if snapshot is None:
+        return answer
+    coverage = runtime_metric_evidence(snapshot)["buyValuationCoverage"]["value"] if hasattr(snapshot, "persona_ranking") else None
+    lines = answer.splitlines()
+    kept = []
+    removed = False
+    for line in lines:
+        observed_buy_coverage = bool(re.search(r"(?:买入|acquisition).{0,24}覆盖", line, re.I))
+        numeric_claim = bool(re.search(r"\d+(?:\.\d+)?%|\d+\s*/\s*\d+", line))
+        rule_statement = bool(re.search(r"资格|门槛|规则|要求|≥|至少", line))
+        swap_inference = bool(re.search(r"swap|交易", line, re.I))
+        concentration_inference = bool(re.search(r"concentration|集中度", line, re.I))
+        derived_swap_ratio = bool(re.search(r"\d+\s*/\s*\d+|\b100%", line))
+        inference_word = bool(re.search(r"因此|所以|证明|推断|说明", line))
+        if concentration_inference and re.search(r"[（(]\s*≥\s*\d+(?:\.\d+)?%[^）)]*门槛[）)]", line):
+            line = re.sub(r"[（(]\s*≥\s*\d+(?:\.\d+)?%[^）)]*门槛[）)]", "", line)
+            removed = True
+        if observed_buy_coverage and numeric_claim and (
+            concentration_inference or not rule_statement
+            or (swap_inference and (derived_swap_ratio or inference_word))
+        ):
+            percentages = [float(value) / 100 for value in re.findall(r"(\d+(?:\.\d+)?)%", line)]
+            if (coverage is not None and not concentration_inference and not swap_inference
+                and len(percentages) == 1 and abs(percentages[0] - coverage) <= 0.001):
+                kept.append(line)
+                continue
+            removed = True
+            continue
+        kept.append(line)
+    if not removed:
+        return answer
+    quality = getattr(snapshot, "data_quality", None)
+    pricing_coverage = getattr(quality, "pricing_coverage", None)
+    note = "买入估值覆盖率未单独核实；已估值 Swap 比例不能替代它。"
+    if coverage is not None:
+        note = f"已验证的买入估值覆盖率为 {coverage:.1%}；不能用 Swap 估值比例或买入集中度替代。"
+    if isinstance(pricing_coverage, (int, float)):
+        note += f" 当前整体 pricingCoverage 为 {pricing_coverage:.1%}，口径不同。"
+    return "\n".join(kept).rstrip() + "\n\n" + note
 
 
 def build_workflow(
@@ -141,6 +222,7 @@ def build_workflow(
             "tool_calls": 0,
             "analysis": None,
             "analysis_error": None,
+            "analysis_job_pending": None,
             "tool_events": [],
             "knowledge_sources": [],
             "token_reference_unverified": False,
@@ -221,6 +303,7 @@ def build_workflow(
         events = list(state.get("tool_events", []))
         knowledge_sources = list(state.get("knowledge_sources", []))
         analysis_error = None
+        analysis_job_pending = None
         compare_succeeded = state.get("compare_succeeded", False)
         for call in calls:
             started = {"callId": call.call_id, "toolName": call.name, "status": "running",
@@ -230,6 +313,10 @@ def build_workflow(
                 await sink(started)
             try:
                 output = await REGISTRY.execute(call, context, settings.tool_execution_timeout)
+            except AnalysisPending as pending:
+                analysis_job_pending = {"jobId": pending.job_id, "status": pending.status}
+                output = {"status": pending.status, "jobId": pending.job_id,
+                          "message": "Wallet analysis is running; request the result later."}
             except AnalyzerClientError as error:
                 analysis_error = safe_analyzer_error(error)
                 output = {"error": analysis_error}
@@ -261,7 +348,9 @@ def build_workflow(
                         known_ids.add(item["chunk_id"])
             finished = {"callId": call.call_id, "toolName": call.name,
                         "status": "failed" if "error" in output else "completed",
-                        "summary": "工具调用失败" if "error" in output else "工具调用完成",
+                        "summary": "工具调用失败" if "error" in output else
+                                   "分析任务已提交，等待完成" if output.get("status") in {"pending", "running"} else
+                                   "工具调用完成",
                         **({"error": output["error"].get("code") or output["error"].get("kind")}
                            if "error" in output else {}),
                         **({"details": _tool_evidence(call.name, output)} if "error" not in output else {})}
@@ -283,6 +372,7 @@ def build_workflow(
             "lookup_error": context.lookup_error,
             "compare_succeeded": compare_succeeded,
             "analysis_error": analysis_error,
+            "analysis_job_pending": analysis_job_pending,
             "tool_calls": state.get("tool_calls", 0) + len(calls),
             "tools_used": [*state.get("tools_used", []), *(call.name for call in calls)],
             "tool_events": events,
@@ -290,6 +380,10 @@ def build_workflow(
         }
 
     async def generate_response(state: AgentState) -> dict[str, Any]:
+        pending = state.get("analysis_job_pending")
+        if pending:
+            return {"graph_steps": _step(state),
+                    "answer": f"钱包分析任务已提交，任务编号 {pending['jobId']}，当前状态 {pending['status']}。请稍后再次询问钱包画像或指标，服务会读取该任务状态和结果。"}
         if state.get("token_reference_unverified") and "get_token_price" not in state.get("tools_used", []):
             return {"graph_steps": _step(state),
                     "answer": "无法确定你指的是哪个代币。请提供该代币的完整 Solana mint 地址，我才能查询实时价格；当前工具不提供近期价格走势。"}
@@ -310,6 +404,9 @@ def build_workflow(
                 answer = "I could not generate a response."
         if "search_knowledge" in state.get("tools_used", []):
             answer = _verified_knowledge_answer(answer, state.get("knowledge_sources", []))
+        answer = _guard_unverified_wallet_identity(answer, state.get("snapshot"))
+        answer = _guard_unverified_realized_pnl(answer, state.get("snapshot"))
+        answer = _guard_inferred_buy_coverage(answer, state.get("snapshot"))
         return {"graph_steps": _step(state), "answer": answer}
 
     graph = StateGraph(AgentState)
@@ -324,7 +421,8 @@ def build_workflow(
         route_after_agent,
         {"tools": "tools", "generate_response": "generate_response"},
     )
-    graph.add_edge("tools", "agent")
+    graph.add_conditional_edges("tools", lambda state: "generate_response" if state.get("analysis_job_pending") else "agent",
+                                {"generate_response": "generate_response", "agent": "agent"})
     graph.add_edge("generate_response", END)
     return graph.compile()
 

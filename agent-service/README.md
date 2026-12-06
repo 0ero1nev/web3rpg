@@ -7,8 +7,8 @@ The wallet report + persistent streaming chat integration is documented in
 
 The independent RAG ingestion CLI uses the allowlisted Markdown manifest at
 `../knowledge/sources.json`, Ollama BGE-M3 embeddings by default, and a local
-Chroma collection under `agent-service/knowledge_index`. It does not modify
-the Agent Responses loop or expose retrieval to chat yet. Configure
+Chroma collection under `agent-service/knowledge_index`. Ingestion does not modify
+the Agent Responses loop; chat integration is described below. Configure
 `KNOWLEDGE_DB_PATH`, `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL`, and
 `EMBEDDING_DIMENSION` in `.env`. For the default model, run `ollama pull bge-m3`.
 
@@ -73,7 +73,8 @@ SSE events. Scores are vector proximity, not factual confidence. See the
 
 Independent Python 3.12+ service that lets an LLM call the existing,
 deterministic TypeScript wallet analyzer and live Solana market data tools. It does not
-reimplement scoring, execute model-selected URLs, or modify Java/PostgreSQL.
+reimplement scoring or execute model-selected URLs. Java and PostgreSQL services
+are not part of this repository.
 
 ## Architecture
 
@@ -147,6 +148,23 @@ these legacy sessions. The unified UI instead uses the separate SQLite-backed
 `/api/v1/chat/sessions/*` endpoints; their sessions and messages survive Agent
 restarts when `CHAT_DB_PATH` remains on persistent storage. The two session ID
 types cannot be interchanged. Keep session IDs private.
+
+Wallet analysis in Chat now submits a SQLite-backed job and returns a pending
+`analysisJob` object when no completed result is cached. The chat request does
+not wait for the long Analyzer HTTP call. Submit or explicitly retry a failed
+job with `POST /api/v1/analysis/jobs` (`walletAddress`, `sessionId`, optional
+`retry`); read its status with `GET /api/v1/analysis/jobs/{jobId}` and cancel
+with `DELETE` using `walletAddress` and `sessionId` query parameters. These
+routes require the same `x-chat-owner` token and wallet-bound session as Chat.
+Once status is `completed`, a follow-up message can call the unchanged
+`analyze_wallet` or `get_trading_profile` tool and receive the persisted profile.
+The current UI does not poll the job endpoint automatically; users can ask
+again after completion. `ANALYSIS_JOB_TIMEOUT`, `ANALYSIS_JOB_LEASE_SECONDS`,
+and `ANALYSIS_JOB_RESULT_TTL` control execution, restart recovery, and refresh.
+The default DB is `agent-service/data/chat.sqlite3`; production needs a
+persistent volume and an upstream Analyzer route that permits the long HTTP
+request. A returned job ID does not imply full wallet history or successful
+analysis.
 
 Trading-style and trading-performance questions can invoke `get_trading_profile`
 with the bound wallet and period `30D`, `90D` or `ALL`. The response adds
@@ -260,7 +278,7 @@ cp .env.example .env
 
 Generate a strong random secret and configure the same value as
 `ANALYZER_SERVICE_TOKEN` in the TypeScript service and this service. Configure
-the existing analyzer provider keys, plus `OPENAI_API_KEY` here. Never commit
+the existing analyzer provider keys, plus the key for the selected model provider here. Never commit
 `.env` files.
 
 Start the existing application normally, then:

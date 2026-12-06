@@ -1,0 +1,101 @@
+{
+  "run_at_utc": "2026-12-04T15:24:58.850125+00:00",
+  "wallet_reference": "<real-public-evaluation-wallet>",
+  "question": "请根据当前钱包的实际交易分析我的 Persona，并结合项目知识库中的判定规则解释。明确说明历史覆盖、证据与无法验证的指标。",
+  "latency_ms": 26978,
+  "http_status": 200,
+  "event_sequence": [
+    {
+      "event": "message.started",
+      "call_id": null,
+      "tool_name": null,
+      "error": null
+    },
+    {
+      "event": "tool.started",
+      "call_id": "call_00_IbWewo7kekVBV7Z0f17d5145",
+      "tool_name": "analyze_wallet",
+      "error": null
+    },
+    {
+      "event": "tool.completed",
+      "call_id": "call_00_IbWewo7kekVBV7Z0f17d5145",
+      "tool_name": "analyze_wallet",
+      "error": null
+    },
+    {
+      "event": "tool.started",
+      "call_id": "call_01_cxsMqnaGodr3ZsTN30dG4294",
+      "tool_name": "search_knowledge",
+      "error": null
+    },
+    {
+      "event": "tool.completed",
+      "call_id": "call_01_cxsMqnaGodr3ZsTN30dG4294",
+      "tool_name": "search_knowledge",
+      "error": null
+    },
+    {
+      "event": "message.completed",
+      "call_id": null,
+      "tool_name": null,
+      "error": null
+    }
+  ],
+  "completion": {
+    "answer": "## 结论：你的 Persona 是 **JULIUS CAESAR（恺撒）— “ALL ROADS LEAD TO ONE BAG”**\n\n稀有度 RARE，匹配度 74，置信度 86（analyze_wallet）。\n\n### 知识库中的判定规则\n- 通用门槛：至少 10 笔合格 swap、Persona 可入选（eligible）、匹配度 ≥ 50；缺失维度记 0 分而非重新分配权重；历史不完整会降低置信度。\n\n### 钱包实际证据（analyze_wallet）\n- 合格 swap：66 笔（门槛 10），满足条件\n- 有定价的买入集中度：+51.0%（集中度维度）\n- 最大有定价仓位占比：+57.1%\n- ADD（加仓）事件：45 次，远超 3 次门槛\n- 被反复加仓的资产：2 个；总交易代币数：2 个\n- 每代币交易次数：33，重复交易率 +97%\n- 缺失证据列表为空，说明 Caesar 全部条件已满足\n\n也就是说：你几乎不分散，把资金反复加到一个 / 两个代币上，不断加仓，这正是“所有道路通向同一个袋子”的行为画像。\n\n### 历史覆盖与数据质量\n- `dataQuality.historyComplete = false`，整体置信标注 LOW\n- 66 笔 swap 全部被估值，估值来源全为 SOL 历史价格，历史价格请求状态 OK\n- 仓位层面：仅 1 个可重构的未平仓仓位，收盘仓位 0 个；该仓位的价格覆盖为 0，peak 信息为 LOW/不可得\n- 持仓时长中位数、再入场（REENTRY）维度为 UNKNOWN（无已平仓仓位支撑）\n\n### 无法验证 / 不应引用的指标\n- 严格基于 FIFO 的成本法已实现盈亏、胜率、成本收益率：本次未返回可用状态，属于**不可用**，我无法给出该类数值\n- 历史峰值价格、回撤（giveback）：价格覆盖为 0，未验证\n- 再入场溢价、加仓后放大倍数（RISK_EXPANSION 以外的度量）、连续盈利期等：样本缺失（完成仓位 0），无法判定\n\n### 其他候选与你的情况\n- Sisyphus 得分 87 但未入选，原因是 PnL 覆盖率仅 43.8%，未达 50% 门槛——这说明高重复交易率并不直接等于该 Persona。\n- Don Quixote 有 22 分（基于某未平仓仓位的负未实现收益率），但其构成与 Caesar 的分散/加仓规则不同，最终未被选中。这里不展开其金额细节。\n\n### 样本局限\n你的可观察行为只有 2 个代币、且只有 1 个可重构仓位，虽然条目数够多，但资产与仓位维度非常窄；历史不完整也会使置信度打折。因此这是“观测到的行为标签”，不是对账户所有者的定论，也不构成任何投资建议。\n\n买入估值覆盖率未单独核实；已估值 Swap 比例不能替代它。 当前整体 pricingCoverage 为 66.7%，口径不同。",
+    "tools_used": [
+      "analyze_wallet",
+      "search_knowledge"
+    ],
+    "analysis_used": true,
+    "data_quality": {
+      "historyComplete": false,
+      "pricingCoverage": 0.6667,
+      "confidence": "LOW",
+      "historicalPricingStatus": "OK",
+      "degradedReasons": []
+    },
+    "knowledge_chunk_ids": [
+      "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+      "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+      "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+      "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f",
+      "ck_4e55218fe44f8611b933b377a8b0c21b1495e2567475fc68c39495459bd5083d"
+    ]
+  },
+  "tool_results": [
+    {
+      "call_id": "call_00_IbWewo7kekVBV7Z0f17d5145",
+      "name": "analyze_wallet",
+      "has_output": true,
+      "error_code": null,
+      "persona_id": "caesar",
+      "history_complete": false,
+      "analyzed_transactions": null,
+      "knowledge_chunk_ids": []
+    },
+    {
+      "call_id": "call_01_cxsMqnaGodr3ZsTN30dG4294",
+      "name": "search_knowledge",
+      "has_output": true,
+      "error_code": null,
+      "persona_id": null,
+      "history_complete": null,
+      "analyzed_transactions": null,
+      "knowledge_chunk_ids": [
+        "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+        "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+        "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+        "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f",
+        "ck_4e55218fe44f8611b933b377a8b0c21b1495e2567475fc68c39495459bd5083d"
+      ]
+    }
+  ],
+  "session_restored": true,
+  "persisted_sources_match": true,
+  "call_id_association_valid": true,
+  "restart_recovery": true,
+  "restart_tool_results_match": true,
+  "restart_sources_match": true
+}

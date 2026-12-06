@@ -5,6 +5,7 @@ import {
   handleInternalAnalyzeWallet,
   INTERNAL_ANALYZER_CONTRACT_VERSION,
 } from "../../app/api/internal/v1/analyze-wallet/route";
+import { WalletAnalysisError } from "../analysis/buildWalletProfile";
 
 const VALID_ADDRESS = "11111111111111111111111111111111";
 const TOKEN = "test-only-service-token-with-enough-entropy";
@@ -110,5 +111,26 @@ test("internal analyzer rejects unknown contract versions without calling analys
     const payload = await response.json() as { error: { code: string } };
     assert.equal(payload.error.code, "UNSUPPORTED_CONTRACT_VERSION");
     assert.equal(called, false);
+  });
+});
+
+test("internal analyzer logs a safe failure category and preserves the public error contract", async () => {
+  await withToken(TOKEN, async () => {
+    const original = console.error;
+    const logged: unknown[][] = [];
+    console.error = (...parts: unknown[]) => { logged.push(parts); };
+    try {
+      const response = await handleInternalAnalyzeWallet(
+        request({ walletAddress: VALID_ADDRESS, contractVersion: "v1" }, TOKEN),
+        async () => { throw new WalletAnalysisError("PROVIDER_ERROR", "secret-provider-message"); },
+      );
+      assert.equal(response.status, 502);
+      const payload = await response.json() as { error: { code: string; message: string } };
+      assert.equal(payload.error.code, "PROVIDER_ERROR");
+      assert.doesNotMatch(JSON.stringify({ payload, logged }), /secret-provider-message/);
+      assert.match(JSON.stringify(logged), /OTHER_ANALYSIS_FAILURE/);
+    } finally {
+      console.error = original;
+    }
   });
 });

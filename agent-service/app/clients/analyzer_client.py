@@ -50,6 +50,7 @@ class AnalyzerClient:
         settings: Settings,
         *,
         transport: httpx.AsyncBaseTransport | None = None,
+        timeout: float | None = None,
     ) -> None:
         headers = {
             "Authorization": f"Bearer {settings.analyzer_service_token.get_secret_value()}",
@@ -63,7 +64,7 @@ class AnalyzerClient:
         self._client = httpx.AsyncClient(
             base_url=str(settings.analyzer_base_url).rstrip("/"),
             headers=headers,
-            timeout=httpx.Timeout(settings.analyzer_timeout),
+            timeout=httpx.Timeout(timeout if timeout is not None else settings.analyzer_timeout),
             transport=transport,
             follow_redirects=False,
         )

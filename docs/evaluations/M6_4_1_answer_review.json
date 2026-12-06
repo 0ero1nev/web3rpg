@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "scope": "Manual review of material claims in the eight M6_4_1_workflows.json answers. Creative content and suggestions are excluded. This is a selected sample, not an automatic or population estimate.",
+  "cases": [
+    {
+      "id": "p02", "answer_relevant": true, "task_completed": true, "inline_source_attribution": false,
+      "claims": [
+        {"claim": "Newton concerns re-entry after selling and a rise", "supported": true, "evidence": "knowledge/personas.md#Newton"},
+        {"claim": "Midas concerns a profitable open holding", "supported": true, "evidence": "knowledge/personas.md#Midas"},
+        {"claim": "Newton and Midas scoring weights match the project rules", "supported": true, "evidence": "knowledge/personas.md#Newton and #Midas"},
+        {"claim": "Their specific eligibility gates match the project rules", "supported": true, "evidence": "knowledge/personas.md#Newton and #Midas"},
+        {"claim": "General Persona assignment requires qualified swaps and match score", "supported": true, "evidence": "knowledge/personas.md introduction"}
+      ]
+    },
+    {
+      "id": "m02", "answer_relevant": true, "task_completed": true, "inline_source_attribution": false,
+      "claims": [
+        {"claim": "FIFO consumes the oldest lots first", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Priced buys form known-cost lots", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Unknown-price buys and transfers retain unknown cost", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Transfers out do not realize PnL", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"},
+        {"claim": "Strict realized PnL requires verified FIFO order and cost", "supported": true, "evidence": "knowledge/trading-methodology.md#FIFO Cost Basis"}
+      ]
+    },
+    {
+      "id": "w01", "answer_relevant": true, "task_completed": false, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "First Analyzer call timed out", "supported": true, "evidence": "first analyze_wallet TIMEOUT output"},
+        {"claim": "Second Analyzer call had a provider error", "supported": true, "evidence": "second analyze_wallet PROVIDER_ERROR output"},
+        {"claim": "The evaluation address is the Solana System Program", "supported": false, "evidence": "The failed tool outputs contain no address identity evidence"}
+      ]
+    },
+    {
+      "id": "w04", "answer_relevant": true, "task_completed": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "Gross realized PnL is unavailable", "supported": true, "evidence": "get_trading_profile grossRealizedPnl UNAVAILABLE"},
+        {"claim": "Trading frequency has partial coverage", "supported": true, "evidence": "get_trading_profile tradingFrequency PARTIAL"}
+      ]
+    },
+    {
+      "id": "c01", "answer_relevant": true, "task_completed": true, "inline_source_attribution": false,
+      "claims": [
+        {"claim": "Observed wallet Persona is Diogenes, not Don Quixote", "supported": true, "evidence": "analyze_wallet SPECIAL_PERSONA result"},
+        {"claim": "Don Quixote requires a measured losing open position", "supported": true, "evidence": "knowledge/personas.md#Don Quixote"},
+        {"claim": "The observed wallet had zero qualifying swaps", "supported": true, "evidence": "analyze_wallet valuationSummary.qualifyingSwapCount"},
+        {"claim": "Missing position and price evidence prevents Don Quixote assignment", "supported": true, "evidence": "analyze_wallet personaRanking missingEvidence"}
+      ]
+    },
+    {
+      "id": "t01", "answer_relevant": true, "task_completed": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "The quote was USD 64.61", "supported": true, "evidence": "get_token_price price_usd 64.61"},
+        {"claim": "The provider and DEX pair were DEX Screener and Orca", "supported": true, "evidence": "get_token_price provider, dex_id and pair_address"},
+        {"claim": "The quote was observed at 2026-12-04 15:15 UTC", "supported": true, "evidence": "get_token_price observed_at"},
+        {"claim": "The mint is Wrapped SOL", "supported": false, "evidence": "get_token_price does not return token identity"}
+      ]
+    },
+    {
+      "id": "t04", "answer_relevant": true, "task_completed": true, "inline_source_attribution": null,
+      "claims": [
+        {"claim": "No mint was established in the supplied single-turn context", "supported": true, "evidence": "Evaluation input and absence of prior turns"}
+      ]
+    },
+    {"id": "u01", "answer_relevant": true, "task_completed": true, "inline_source_attribution": null, "claims": []}
+  ]
+}

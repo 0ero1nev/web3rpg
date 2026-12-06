@@ -1,183 +1,112 @@
-# vinext-starter
+# Onchain Persona
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+**Solana wallet analysis, trading behavior evidence, and AI conversations in a collectible card experience.**
 
-## Prerequisites
+Enter a public wallet address to inspect observed swaps, FIFO cost-basis coverage, trading metrics, and one of eight Persona classifications. The chat assistant can explain the report, retrieve project methodology, and request live token prices. Every unavailable metric stays unavailable when history, pricing, or cost evidence is missing.
 
-- Node.js `>=22.13.0`
-- Portable: Windows, macOS, or Linux; no Bash required
-- Managed Linux: managed Linux runtime with Bash, `flock`, `curl`, `sha256sum`, and GNU `timeout`
-- Git is required only for publishing
+| What you can see | How it works |
+| --- | --- |
+| Persona card and wallet report | Helius transaction history → TypeScript normalization, FIFO ledger, 13 trading metrics, and deterministic Persona scoring |
+| Wallet-bound AI chat | FastAPI + LangGraph + Responses API function calls through a validated Tool Registry |
+| Methodology answers | BGE-M3 embeddings + persistent Chroma retrieval with source metadata |
+| Live token quotes | DEX Screener Solana token-pairs API; no mock market prices |
+| Data quality | Available / partial / unavailable metric states, sample counts, reasons, and methods |
 
-## Sites Lifecycle
+**Stack:** React, TypeScript, Vinext, Python 3.12+, FastAPI, LangGraph, SQLite, BGE-M3, Chroma, Helius, and DEX Screener. The application does not execute trades. There is no Spring Boot or PostgreSQL service in this repository.
 
-The Sites initializer copies the shared starter and selects managed-linux only when `SITES_MANAGED_LINUX_CONTAINER=1`; otherwise it selects portable. It saves the selection only in ignored `.sites-runtime/execution-profile.json`. Both profiles copy/configure first, then use the plugin's separate `install-dependencies.mjs` step to measure installation independently. Edit source under `app/` and follow the Sites skill for installation, preview, builds, and publishing.
+<img src="docs/screenshots/m5_4/mobile-390-report.png" alt="Onchain Persona mobile wallet report and Persona card" width="310" />
 
-Run `node <plugin-root>/scripts/configure-execution-profile.mjs` only when the profile is unknown for the current checkout and environment. Profile changes do not alter tracked source or require reinstalling otherwise-valid dependencies; restart an existing preview to use the new selection. Do not commit or upload `.sites-runtime/`.
+*Browser QA capture of the mobile report. It illustrates the UI and partial-history notice; it is not proof of a complete wallet analysis or a live demo.*
 
-This starter does not use `wrangler.jsonc`.
+## How the Agent works
 
-`install:ci` runs `npm ci` once against the shared lockfile, disables parent-workspace discovery, and includes required dev/optional dependencies despite production/omit settings. Sharp defaults to prebuilt binaries unless explicitly configured otherwise. Do not overlap installers.
-
-- **Portable:** Preserve host HOME, npm cache, registry, proxy, temporary paths, retry/concurrency settings, and lifecycle-script policy. Use `--prefer-offline --no-audit --no-fund`.
-- **Managed Linux:** Use the existing project-local HOME/cache/tmp setup and Linux install lock, tarball preflight, and timeout. Restore the image-seeded npm cache only when its lockfile hash matches; retain network fallback. Builds keep their existing timeout. These helpers are not invoked by the portable profile.
-
-`scripts/sites-env.mjs` preserves the caller's HOME, npm cache, proxy, XDG, and temporary-directory configuration while defaulting Wrangler and Miniflare state to the checkout. If npm reports an unwritable cache, select a writable path with `npm_config_cache` for that install. The `dev` and `start` scripts also keep Wrangler logs inside the checkout. Generated `.sites-runtime/` and `.wrangler/` directories are disposable and ignored by Git.
-
-On portable, `npm run dev` uses `vinext dev` with HMR, starting at port 5173. Vinext records the running server in ignored `.vinext/` state, rejects an ordinary duplicate launch, and recovers stale state after a stopped process; exactly simultaneous starts can race. Pass `--port <port>` or `--hostname <host>` after `npm run dev --` when needed; keep portable previews on loopback.
-
-For browser QA on managed Linux, use `sites-preview start`. The project's dev script runs Vite and accepts the supervisor's `--host 0.0.0.0 --port 4173 --strictPort` arguments. The internal browser uses `http://terminal.local:4173/`; it is not a user-facing URL. The supervisor owns the preview lifecycle. The ignored local profile survives the supervisor's cleared process environment.
-
-The portable profile simulates ChatGPT sign-in only for loopback development requests. Visit `/signin-with-chatgpt?return_to=/` to sign in as `local_seedy` (`seedy@sites.test`, display name `Seedy`) and `/signout-with-chatgpt?return_to=/` to sign out. The development cookie preserves that identity across server restarts. Mock auth is disabled in the managed-linux profile and is not included in production builds; hosted authentication remains dispatch-owned.
-
-The Worker uses `vinext/server/fetch-handler`, including Vinext's config-aware image handling. After building, `npm start` runs that Worker locally through Wrangler on `127.0.0.1`, sharing `.wrangler/state` with dev preview and local D1 migrations; it does not deploy the site or simulate sign-in. Use the URL printed by the server. Pass `npm start -- --port <port>` to select a different built-preview port.
-
-Local previews use Miniflare's placeholder `Request.cf` metadata without a network lookup. Set `CLOUDFLARE_CF_FETCH_ENABLED=true` to opt into fetching preview metadata; this setting does not change hosted request metadata.
-
-### Server-side outbound proxy
-
-Historical pricing is fetched only by the server. The local `dev` and `start`
-commands set `NODE_USE_ENV_PROXY=1`, allowing Node 24+ `fetch` to honor the
-runtime-provided `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` variables. Proxy
-URLs and credentials must remain runtime environment settings; never add them
-to `.env*`, application source, API responses, or client bundles. Direct-egress
-hosting environments need no proxy variables and are unaffected by this flag.
-
-Vinext development API handlers execute inside an isolated Worker runtime that
-does not inherit the launcher process's proxy environment. In `vite dev` only,
-historical pricing therefore uses a same-origin, allowlisted bridge owned by the
-Node launcher. The bridge accepts only Coinbase/CoinGecko SOL range requests,
-keeps credentials server-side, and is not included in production builds.
-
-Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=true` to opt in.
-
-### Public wallet-analysis controls
-
-History pagination, diagnostic fields, FIFO cost reconstruction and the 13
-trading metric dependencies are described in [the M3 implementation note](docs/M3_HISTORY_FIFO.md)
-and [the metric field map](docs/TRADING_PROFILE_FIELD_MAP.md).
-The real-wallet FIFO failure audit and data-flow counts are in
-[the M4.1 cost diagnostics report](docs/M4_COST_DIAGNOSTICS.md).
-
-`POST /api/analyze-wallet` accepts only JSON containing a Solana public key and
-an optional boolean progress flag. The route is same-origin by default. Add
-exact browser origins to `ANALYSIS_ALLOWED_ORIGINS` only when a separate trusted
-frontend needs access.
-
-The request/body limit, per-client rate window, cold-analysis concurrency and
-queue, and successful-result cache are configured with the `ANALYSIS_*`
-variables documented in `.env.example`. Their defaults are MVP safeguards, not
-permanent product limits. Hosted Cloudflare requests use `CF-Connecting-IP`.
-For another reverse proxy, either provide `X-Real-IP` or set
-`ANALYSIS_TRUST_X_FORWARDED_FOR=1` only after configuring the proxy to overwrite
-untrusted incoming forwarding headers. Multi-instance deployments should also
-enforce a platform-level rate limit if they require one limit shared across the
-entire fleet; the application guard is intentionally process/isolate-local.
-
-### Internal analyzer and Python Agent
-
-`POST /api/internal/v1/analyze-wallet` is the versioned service boundary for
-the independent Python Agent. It calls the same deterministic
-`buildWalletProfile()` implementation as the public route, but returns regular
-JSON instead of browser progress NDJSON. It does not change the public route or
-the existing card experience.
-
-The internal route requires `Authorization: Bearer <ANALYZER_SERVICE_TOKEN>`
-and fails closed when the runtime secret is absent. Configure the value as a
-local untracked environment variable and as a hosted Sites runtime secret;
-never put it in source, `.openai/hosting.json`, logs, or browser code. CORS is
-not authentication. A private hosted Site may additionally require the
-platform `OAI-Sites-Authorization` service-access header.
-
-The FastAPI/LangGraph service, v1 contracts, local setup, tests, and deployment
-notes are documented in `agent-service/README.md`. Java and PostgreSQL are
-outside this milestone and are not used by this integration.
-
-## Included Shape
-
-- edit site code under `app/`
-- `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
-- `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.
-
-The user ID is stable for the same user on the same Site and different across Sites. Use it as the durable user key; use email and name for display or contact purposes.
-
-SIWC-authenticated workspace sites may also receive `oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty `name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by `oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get("oai-authenticated-user-id");
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```mermaid
+flowchart LR
+    User["Wallet owner / visitor"] --> UI["React + TypeScript UI"]
+    UI --> PublicAPI["Vinext wallet analysis API"]
+    PublicAPI --> Analyzer["Deterministic TypeScript Analyzer"]
+    Analyzer --> Helius["Helius history"]
+    Analyzer --> Ledger["Normalized events + FIFO ledger"]
+    Ledger --> Metrics["Trading metrics + Persona"]
+    UI --> ChatProxy["Same-origin chat proxy"]
+    ChatProxy --> Agent["FastAPI + LangGraph"]
+    Agent --> Model["Responses API model"]
+    Agent --> Registry["Validated Tool Registry"]
+    Registry --> PublicAPI
+    Registry --> Dex["DEX Screener prices"]
+    Registry --> Chroma["Chroma knowledge index"]
+    Agent --> SQLite["SQLite sessions + analysis jobs"]
+    Ingest["Markdown ingestion"] --> Embed["BGE-M3 via Ollama"]
+    Embed --> Chroma
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+The model chooses tools, but backend validation checks arguments, wallet authorization, tool limits, and timeouts. Tool outputs are matched to `call_id` and returned to the model before it writes a final answer. Long wallet analyses use a persisted job and a later follow-up; the chat request does not wait for a several-minute Analyzer run. RAG documents explain concepts, while wallet numbers come from runtime Analyzer evidence.
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs optional or required ChatGPT sign-in:
+## Quick start
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use the returned `userId` as the stable user key for user-owned records; do not use email as a durable identifier.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send anonymous visitors through Sign in with ChatGPT.
-- In a Server Component, start sign-in with `<a href={chatGPTSignInPath(returnTo)} target="_top">`. The auth helper module is server-only; do not import it into a Client Component.
-- Do not use `fetch`, XHR, a client-side router, or a framework link that can prefetch the sign-in route. SIWC must start as a top-level navigation.
-- Never request the AuthAPI authorization endpoint directly. The dispatch-owned `/signin-with-chatgpt` route must start the SIWC flow.
-- Use `chatGPTSignOutPath(returnTo)` for browser sign-out links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because they depend on per-request identity headers.
+**Requirements:** Node.js 22.13+, Python 3.12+, a Helius API key, an OpenAI or DeepSeek model key, and Ollama with BGE-M3 for knowledge search. The current local setup uses two terminals plus a running Ollama service.
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the OAuth cookies, and identity header injection. Do not implement app routes for those reserved paths. Routes that do not import and call the helper remain anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the Sites hosting platform's access policy controls for workspace-wide restrictions, or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Local D1 migrations
-
-For a D1-backed local preview, generate SQL with `npm run db:generate`. Build once through the Sites skill's build entrypoint (or `npm run build` for standalone use) to generate `dist/server/wrangler.json`, rebuilding if bindings change. From the project root, apply each pending migration in order:
-
-```sh
-node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_example.sql
+```bash
+npm ci
+python3.12 -m venv agent-service/.venv
+agent-service/.venv/bin/python -m pip install -e './agent-service[test]'
+cp .env.example .env.local
+cp agent-service/.env.example agent-service/.env
 ```
 
-Replace the filename with the pending migration and `DB` with your D1 binding name if different. Use `.wrangler/state`, not `.wrangler/state/v3`; Wrangler adds the versioned directories. Do not replay migrations already applied locally. This updates only the preview database; publishing applies production migrations separately.
+Configure the ignored files:
 
-## Diagnostic Commands
+- Root `.env.local`: set `HELIUS_API_KEY`, `AGENT_API_BASE_URL=http://127.0.0.1:8000`, and a strong `ANALYZER_SERVICE_TOKEN`.
+- `agent-service/.env`: set the **same** `ANALYZER_SERVICE_TOKEN`, `ANALYZER_BASE_URL=http://127.0.0.1:5173`, and `AI_PROVIDER` plus its matching model API key. The example selects DeepSeek; set `AI_PROVIDER=openai` to use OpenAI.
+- Keep `CHAT_DB_PATH` on writable persistent storage if conversations and analysis jobs must survive a service restart.
 
-- `npm run install:ci`: perform the one locked dependency install
-- `npm run dev`: start the Vite/Vinext development server
-- `npm run build`: build the deployable Sites artifact
-- `npm run start`: preview the built Worker locally with D1/R2 support
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+For RAG, start Ollama (`ollama serve` in another terminal if needed), then pull and ingest the real documents. Ingestion is separate from chat and does not embed wallet transaction records.
 
-When using the Sites plugin, follow its skill instructions for installation, builds, and publishing. These npm commands remain available for standalone use.
+```bash
+ollama pull bge-m3
+cd agent-service
+.venv/bin/python -m app.knowledge ingest
+.venv/bin/python -m app.knowledge stats
+```
 
-The portable build runs Vinext directly without a host `timeout` command. The managed-linux build uses `scripts/build-verified.sh` and its existing `SITES_BUILD_TIMEOUT` setting.
+Start the app and Agent in separate terminals:
 
-## Learn More
+```bash
+npm run dev
+```
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+```bash
+cd agent-service
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:5173`. The Agent health endpoints are `/health` and `/ready`. No public hosted demo is claimed here. The full Agent setup, environment variables, and API contracts are in [agent-service/README.md](agent-service/README.md).
+
+## Tests
+
+```bash
+npm run test:analyzer-routes
+npx tsc --noEmit
+npm run build
+cd agent-service
+.venv/bin/pytest -q
+```
+
+The [release-readiness report](docs/M5_4_RELEASE_READINESS.md) contains browser and mobile QA evidence. Detailed implementation notes cover [history and FIFO accounting](docs/M3_HISTORY_FIFO.md), [inventory provenance](docs/M4_2_INVENTORY_PROVENANCE.md), [chat architecture](docs/M5_2_UNIFIED_CHAT_REPORT.md), [RAG evaluation](docs/M6_4_RAG_EVALUATION_REPORT.md), and [long-running Agent reliability](docs/M6_4_2_AGENT_RELIABILITY.md).
+
+## Project structure
+
+| Path | Responsibility |
+| --- | --- |
+| `app/`, `components/` | Wallet experience, Persona cards, split report and chat UI |
+| `lib/analysis/`, `lib/persona/` | Transaction interpretation, FIFO, metrics, deterministic scoring |
+| `agent-service/app/` | FastAPI routes, LangGraph workflow, Tool Registry, jobs, RAG |
+| `knowledge/` | Curated Markdown sources and explicit ingestion manifest |
+| `docs/` | Architecture audits, validation reports, QA screenshots |
+| `build/` | **Required Vinext/Vite source plugins**, not generated output |
+
+The normal install uses npm and `package-lock.json`. An optional managed Linux helper still uses pinned pnpm, so its lockfile remains until that path is retired. The local pnpm store and TypeScript incremental cache are generated artifacts and are ignored by Git. Original Vinext runtime guidance is preserved in [platform notes](docs/PLATFORM_RUNTIME.md).
+
+## Data boundaries
+
+A 10,000-transaction history window can still be truncated. FIFO cost basis is never filled with zero for unknown inventory, and missing fees do not become fee-net profit. The report labels observation limits, pricing gaps, and unavailable metrics. Current-price quotes and historical execution prices are separate data sources. See the [metric field map](docs/TRADING_PROFILE_FIELD_MAP.md) for formulas and dependencies.

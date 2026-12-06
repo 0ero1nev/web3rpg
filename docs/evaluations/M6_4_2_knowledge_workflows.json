@@ -1,0 +1,178 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "6c4520dac75929ac4e0a9e56e45ffa9634022113d3a723b8a26611bf5d99e83f",
+  "generated_at_utc": "2026-12-05T14:25:57.479222+00:00",
+  "wallet_reference": "<evaluation-wallet>",
+  "case_count": 40,
+  "groups": {
+    "persona": 6,
+    "trading_methodology": 6,
+    "solana": 5,
+    "project": 5,
+    "wallet": 5,
+    "combined": 5,
+    "token_price": 4,
+    "unrelated": 4
+  },
+  "real_workflows": {
+    "scope": "real model + existing LangGraph + configured local Analyzer, Chroma, and market clients",
+    "attempted": 2,
+    "completed": 2,
+    "cases": [
+      {
+        "id": "p01",
+        "status": "completed",
+        "latency_ms": 3548,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "answer": "# Sisyphus（西西弗斯 / BACK TO ZERO）的认定条件\n\n**主题**：反复交易，但经济进展很小——不断把\"石头\"推上去又滚回来。\n\n**评分构成**（加权）：\n- ACTIVITY 活动度 30%\n- TURNOVER 换手 20%\n- REPETITION 重复度 20%\n- 反向 EFFICIENCY 效率 30%\n\n**资格门槛**：\n1. 至少 **25** 笔合格 swap（注意：比通用最低 10 笔更严格）；\n2. 有可度量的 **USD 经济进展**数据；\n3. 已实现 PnL 覆盖率至少 **50%**。\n\n**关键限制**：如果没有经过验证的盈亏证据，该 Persona 直接**不合格**；仅凭\"交易很多\"不足以获得此标签。也就是说，它需要成本基础可验证，才能判断\"赚得少但折腾多\"。\n\n此外，按通用规则：正常归类还要求匹配分 ≥ 50 且属于合格 Persona；历史数据不完整会降低置信度，缺失维度按 0 分计入而不重新分配权重。\n\n以上来自 Persona 定义知识库；本次没有分析你的钱包，如需看该地址的实际分类与证据，可以告诉我。",
+        "model_responses": [
+          {
+            "response_id": "9f7b626c-ae08-46a5-8cfb-54d91060fd7f",
+            "usage": {
+              "input_tokens": 2210,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+              },
+              "output_tokens": 81,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 2291
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "b3c81a02-64ca-441b-9453-c5aac83a17ea",
+            "usage": {
+              "input_tokens": 3447,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 2176
+              },
+              "output_tokens": 274,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3721
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [
+            "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6",
+            "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+            "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f",
+            "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+            "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4"
+          ],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_7WckX9sqgGOrLBzZzsQC6341",
+              "name": "search_knowledge",
+              "arguments": {
+                "query": "Sisyphus Persona qualification criteria definition",
+                "category": "persona",
+                "top_k": 5
+              },
+              "status": "completed",
+              "chunk_ids": [
+                "ck_9493d05df156f876955fa633f5462c7b21623ff4d5a53c7189a66cb4dd7a488f",
+                "ck_c087191b82fd74ed2898440cf5786418285cbd7a59fe14f6b12a363b2dea4db4",
+                "ck_ae01be879532305a1a156b60c9f1fff7e3d79d47b32af96c8bc40dc6e182deff",
+                "ck_983e95c72fba741e34b4dcae7e6865f310aa415ce8b3d700b0c1af4f67fb345f",
+                "ck_42927aaa6d2b968bdcdd12c16c554e97e7826d6935e31cbf002150ca6b9a3ff6"
+              ]
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      },
+      {
+        "id": "m01",
+        "status": "completed",
+        "latency_ms": 3110,
+        "selected_tools": [
+          "search_knowledge"
+        ],
+        "answer": "**Win Rate 的计算方法**（来自交易指标方法论文档）：\n\n- **公式**：Win Rate = gross realized PnL 大于 0 的、已通过成本验证的 FIFO 卖出腿数量 ÷ 已通过成本验证的 FIFO 卖出腿总数。\n- **分母**：只计入\"已验证成本基础\"的卖出腿；成本无法验证的卖出腿不进入分母。\n- **盈亏平衡腿**：gross realized PnL 恰为 0 的卖出腿仍保留在分母中（不计为胜利，但也不剔除）。\n- **gross 口径**：这里的盈亏是\"毛额\"，即卖出所得 USD 减去 FIFO 买入成本，不扣除费用。\n- **不可用情形**：若卖出所得或买入成本验证不足导致分母无定义，则 Win Rate 标记为 unavailable，不会用 0 或估算值替代。\n\n需要注意的几点：\n\n1. Win Rate 依赖已验证的卖出所得与 FIFO 成本基础，因此它可能在 `partial` 覆盖状态下呈现——部分历史的结果不能当作全钱包完整业绩。\n2. 它与 Profit Factor（正毛盈亏总和 ÷ 负毛盈亏绝对总和）、Average Win/Loss、Risk/Reward 属于同一组指标，都需要同样的成本验证前提。\n\n如果你想知道**当前钱包**的 Win Rate 实际数值及其覆盖情况，我可以调用交易档案工具查询（本次问题只是方法论，未查询该钱包数据）。",
+        "model_responses": [
+          {
+            "response_id": "c7f64e07-beca-4dd9-adc3-2aa8db475e77",
+            "usage": {
+              "input_tokens": 2206,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 2048
+              },
+              "output_tokens": 79,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 2285
+            },
+            "status": "completed"
+          },
+          {
+            "response_id": "7fa4bd72-a154-4614-b929-cd000d56bb93",
+            "usage": {
+              "input_tokens": 3394,
+              "input_tokens_details": {
+                "cache_write_tokens": null,
+                "cached_tokens": 2176
+              },
+              "output_tokens": 306,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 3700
+            },
+            "status": "completed"
+          }
+        ],
+        "evidence": {
+          "call_id_association_valid": true,
+          "source_attribution_valid": true,
+          "source_ids": [
+            "ck_26640979929caf46c5be2eeec89ccbad071498263a27219a699e56c37ddeb198",
+            "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f",
+            "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf",
+            "ck_6c129f635bc84e414ddbfd9509b2372eec92a9111d61639848ef8b6038c4b52b",
+            "ck_9133e525d4f9c14005c8d58e8674782cf116f7bd770fb7f1ad33c51212c94790"
+          ],
+          "tool_outputs": [
+            {
+              "call_id": "call_00_VmO5pQUXyb05OzIK9aI94561",
+              "name": "search_knowledge",
+              "arguments": {
+                "query": "Win Rate 如何计算",
+                "category": "trading_methodology",
+                "top_k": 5
+              },
+              "status": "completed",
+              "chunk_ids": [
+                "ck_9133e525d4f9c14005c8d58e8674782cf116f7bd770fb7f1ad33c51212c94790",
+                "ck_2fc7ca78c508ab45f450c8ddfe609bf95dc2590ef8f02d53eb63072d8323adaf",
+                "ck_6c129f635bc84e414ddbfd9509b2372eec92a9111d61639848ef8b6038c4b52b",
+                "ck_26640979929caf46c5be2eeec89ccbad071498263a27219a699e56c37ddeb198",
+                "ck_2833eade2315c7ae59ca696b5c908b4271569ea17b49529d72ed5bd73198cf0f"
+              ]
+            }
+          ],
+          "answer_relevance": null,
+          "groundedness": null,
+          "unsupported_claim_rate": null,
+          "answer_review_status": "requires_manual_claim_review"
+        }
+      }
+    ]
+  }
+}

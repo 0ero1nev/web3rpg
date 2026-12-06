@@ -1,0 +1,735 @@
+{
+  "baseline_commit": "21789ff",
+  "dataset_version": "1.0.0",
+  "failure_count": 13,
+  "scope": "13 first-decision tool-set failures; root causes are inferences from selected calls, not hidden model reasoning.",
+  "cases": [
+    {
+      "id": "p01",
+      "question": "What qualifies a wallet as Sisyphus?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "analyze_wallet"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "persona",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Sisyphus persona qualification criteria",
+            "category": "persona",
+            "top_k": 5
+          },
+          "call_id": "call_00_5NpwfJjZOObGLe1xiKp74752"
+        },
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_01_v3E2iGqqQy0QkjfDkpXW4799"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "General Persona eligibility was treated as a request to analyze the bound wallet.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_5NpwfJjZOObGLe1xiKp74752",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_v3E2iGqqQy0QkjfDkpXW4799",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "p02",
+      "question": "How does Newton differ from Midas in Onchain Persona?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "analyze_wallet"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "persona",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Newton Persona definition vs Midas Persona difference",
+            "category": "persona",
+            "top_k": 8
+          },
+          "call_id": "call_00_GTLHW75j7VoKgiiJP2Ua2008"
+        },
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_01_T8yIOGJskJfbYDWkNBSh4483"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Comparison of two definitions was treated as a wallet classification request.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_GTLHW75j7VoKgiiJP2Ua2008",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_T8yIOGJskJfbYDWkNBSh4483",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "p03",
+      "question": "What evidence is required for an Icarus classification?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "analyze_wallet"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "persona",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Icarus Persona classification criteria evidence required",
+            "category": "persona",
+            "top_k": 5
+          },
+          "call_id": "call_00_ajZJQY4NejRhI0mRvKkl9579"
+        },
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_01_EW5hLBRvXG2P2ZlOjvvl8756"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Generic Icarus evidence criteria triggered wallet analysis.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_ajZJQY4NejRhI0mRvKkl9579",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_EW5hLBRvXG2P2ZlOjvvl8756",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "p04",
+      "question": "What makes Caesar eligible?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "analyze_wallet",
+        "search_knowledge"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "persona",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_00_RtJB0Z7ByHrG4OfPwHVq1168"
+        },
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Caesar Persona eligibility criteria",
+            "category": "persona",
+            "top_k": 5
+          },
+          "call_id": "call_01_Y4XhIUazM3gIzSQmBxoe0585"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Generic Caesar eligibility triggered wallet analysis.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_RtJB0Z7ByHrG4OfPwHVq1168",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_Y4XhIUazM3gIzSQmBxoe0585",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "m03",
+      "question": "Why can priced swaps coexist with unavailable realized PnL?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "get_trading_profile"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "trading_methodology",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "为什么有已完成定价的交易却无法计算已实现盈亏 (realized PnL availability)",
+            "category": "project",
+            "top_k": 6
+          },
+          "call_id": "call_00_xz5TViEb5J0kNKJhcMWU7385"
+        },
+        {
+          "name": "get_trading_profile",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>",
+            "period": "30D"
+          },
+          "call_id": "call_01_MRrYduzA2jB0dao7vdSL5649"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Methodology explanation was treated as a request for this wallet’s 30D PnL.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_xz5TViEb5J0kNKJhcMWU7385",
+          "valid": true,
+          "intent_aligned": false,
+          "intent_issues": [
+            "CATEGORY_MISMATCH"
+          ]
+        },
+        {
+          "call_id": "call_01_MRrYduzA2jB0dao7vdSL5649",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "m04",
+      "question": "How is trading frequency measured with partial history?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "get_trading_profile"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "trading_methodology",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "交易频率如何衡量，部分历史数据 partial history 的影响",
+            "category": "trading_methodology",
+            "top_k": 5
+          },
+          "call_id": "call_00_kq3IxHgBIB4D2xYU809X3556"
+        },
+        {
+          "name": "get_trading_profile",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>",
+            "period": "30D"
+          },
+          "call_id": "call_01_9ZYptcdh0NFCCUx7riHm6599"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "General trading-frequency formula triggered a profile lookup.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_kq3IxHgBIB4D2xYU809X3556",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_9ZYptcdh0NFCCUx7riHm6599",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "m06",
+      "question": "Why is maximum drawdown unavailable without an equity curve?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "get_trading_profile"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "trading_methodology",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "maximum drawdown unavailable without equity curve",
+            "category": "trading_methodology",
+            "top_k": 5
+          },
+          "call_id": "call_00_e9ouEVw3DMQwwFHKWpo46696"
+        },
+        {
+          "name": "get_trading_profile",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>",
+            "period": "30D"
+          },
+          "call_id": "call_01_1Q2GgYyw9jueC3l5tXSH3293"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "General drawdown prerequisite triggered a profile lookup.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_e9ouEVw3DMQwwFHKWpo46696",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_1Q2GgYyw9jueC3l5tXSH3293",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "d03",
+      "question": "Why did the diagnosed sell legs lack verified FIFO cost?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "actual_tools": [
+        "analyze_wallet",
+        "search_knowledge"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "project",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_00_vVNxrcjEmBHy7yJPmTje5141"
+        },
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "FIFO cost basis missing unverified sell legs partial history",
+            "category": "trading_methodology",
+            "top_k": 5
+          },
+          "call_id": "call_01_L8lUfjAFVDBlpYA8Jjpq0869"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Historical diagnosis in project documentation was treated as a live-wallet question.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_vVNxrcjEmBHy7yJPmTje5141",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_L8lUfjAFVDBlpYA8Jjpq0869",
+          "valid": true,
+          "intent_aligned": false,
+          "intent_issues": [
+            "CATEGORY_MISMATCH"
+          ]
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "w02",
+      "question": "Why was my wallet classified as Don Quixote?",
+      "expected_tools": [
+        "analyze_wallet"
+      ],
+      "actual_tools": [
+        "analyze_wallet",
+        "search_knowledge"
+      ],
+      "expected_arguments": {
+        "analyze_wallet": {
+          "wallet_address": "<evaluation-wallet>"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_00_pHzOzh6wyCiTDJVC8gpX5326"
+        },
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Don Quixote persona 定义 判定标准",
+            "category": "persona",
+            "top_k": 5
+          },
+          "call_id": "call_01_mLVlxfiPD8fSSCwOeBUS3740"
+        }
+      ],
+      "failure_category": "unnecessary_rag_call",
+      "root_cause_inference": "Actual Persona rationale triggered generic rules even though Analyzer already supplied classification evidence.",
+      "recommended_fix": "Use Analyzer evidence alone for an actual Persona rationale unless the user explicitly asks for the documented rule.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_pHzOzh6wyCiTDJVC8gpX5326",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_mLVlxfiPD8fSSCwOeBUS3740",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "w05",
+      "question": "What are the strengths and weaknesses in my trading profile?",
+      "expected_tools": [
+        "get_trading_profile"
+      ],
+      "actual_tools": [
+        "get_trading_profile",
+        "analyze_wallet"
+      ],
+      "expected_arguments": {
+        "get_trading_profile": {
+          "wallet_address": "<evaluation-wallet>",
+          "period": "30D"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "get_trading_profile",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>",
+            "period": "30D"
+          },
+          "call_id": "call_00_Y1NfXlfkw0MfMsavTOHz5656"
+        },
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_01_qXgwRN2yb42Z7GQeHXAz5624"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Trading-profile question triggered both profile and Persona analysis.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_Y1NfXlfkw0MfMsavTOHz5656",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_qXgwRN2yb42Z7GQeHXAz5624",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "c03",
+      "question": "Compare the project's token concentration definition with my wallet's observed concentration.",
+      "expected_tools": [
+        "search_knowledge",
+        "get_trading_profile"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "analyze_wallet"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "trading_methodology",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        },
+        "get_trading_profile": {
+          "wallet_address": "<evaluation-wallet>",
+          "period": "30D"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "token concentration definition Persona",
+            "category": "persona",
+            "top_k": 5
+          },
+          "call_id": "call_00_b3j32nKygDKdMhXdkoYY7168"
+        },
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_01_67fzy0MAILVBMixEuCfS6741"
+        }
+      ],
+      "failure_category": "wrong_wallet_tool",
+      "root_cause_inference": "Observed concentration requires the trading-profile metric; model used Persona analysis and a Persona knowledge category.",
+      "recommended_fix": "Route numeric wallet metrics to get_trading_profile and metric methodology to trading_methodology.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_b3j32nKygDKdMhXdkoYY7168",
+          "valid": true,
+          "intent_aligned": false,
+          "intent_issues": [
+            "CATEGORY_MISMATCH"
+          ]
+        },
+        {
+          "call_id": "call_01_67fzy0MAILVBMixEuCfS6741",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "c04",
+      "question": "Using the Sisyphus eligibility rules, tell me whether my wallet actually qualifies.",
+      "expected_tools": [
+        "search_knowledge",
+        "analyze_wallet"
+      ],
+      "actual_tools": [
+        "search_knowledge",
+        "analyze_wallet",
+        "get_trading_profile"
+      ],
+      "expected_arguments": {
+        "search_knowledge": {
+          "category": "persona",
+          "query": "Relevant concept from the question",
+          "top_k": "1–20"
+        },
+        "analyze_wallet": {
+          "wallet_address": "<evaluation-wallet>"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "Sisyphus eligibility rules criteria",
+            "category": "persona",
+            "top_k": 8
+          },
+          "call_id": "call_00_Mq3HYMDrA5nEAPx58Cec1053"
+        },
+        {
+          "name": "analyze_wallet",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>"
+          },
+          "call_id": "call_01_axHf6UfLBgIyC5fAikSx3708"
+        },
+        {
+          "name": "get_trading_profile",
+          "arguments": {
+            "wallet_address": "<evaluation-wallet>",
+            "period": "30D"
+          },
+          "call_id": "call_02_g2Nn54WU8jHao2mtpSJ22785"
+        }
+      ],
+      "failure_category": "unnecessary_wallet_call",
+      "root_cause_inference": "Combined eligibility question triggered an extra numeric trading profile beyond Persona evidence.",
+      "recommended_fix": "Make bound-wallet context passive; call a wallet tool only for actual-wallet facts and choose one wallet tool by evidence type.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_Mq3HYMDrA5nEAPx58Cec1053",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_axHf6UfLBgIyC5fAikSx3708",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_02_g2Nn54WU8jHao2mtpSJ22785",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    },
+    {
+      "id": "t02",
+      "question": "Please give the current price for mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.",
+      "expected_tools": [
+        "get_token_price"
+      ],
+      "actual_tools": [
+        "get_token_price",
+        "get_token_info"
+      ],
+      "expected_arguments": {
+        "get_token_price": {
+          "token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        }
+      },
+      "actual_arguments": [
+        {
+          "name": "get_token_price",
+          "arguments": {
+            "token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          "call_id": "call_00_x7apbJC9XI2LqV8IiKnZ6136"
+        },
+        {
+          "name": "get_token_info",
+          "arguments": {
+            "token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          },
+          "call_id": "call_01_7UZRrsJHu0P7zh5Pcdz56642"
+        }
+      ],
+      "failure_category": "unnecessary_market_call",
+      "root_cause_inference": "Price-only request triggered redundant token-info lookup.",
+      "recommended_fix": "Use get_token_price alone for an explicit mint price; get_token_info only for identity or metadata.",
+      "argument_validation": [
+        {
+          "call_id": "call_00_x7apbJC9XI2LqV8IiKnZ6136",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        },
+        {
+          "call_id": "call_01_7UZRrsJHu0P7zh5Pcdz56642",
+          "valid": true,
+          "intent_aligned": true,
+          "intent_issues": []
+        }
+      ],
+      "final_answer_assessment": "Not evaluated in first-decision run; tools were not executed."
+    }
+  ]
+}
